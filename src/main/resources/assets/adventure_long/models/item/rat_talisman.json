@@ -1,0 +1,6 @@
+{
+  "parent": "adventure_long:item/talisman_handheld",
+  "textures": {
+    "layer0": "adventure_long:item/rat_talisman"
+  }
+}

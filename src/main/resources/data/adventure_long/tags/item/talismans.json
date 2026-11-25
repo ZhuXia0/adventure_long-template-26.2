@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "adventure_long:rat_talisman",
+    "adventure_long:ox_talisman",
+    "adventure_long:tiger_talisman",
+    "adventure_long:rabbit_talisman",
+    "adventure_long:dragon_talisman",
+    "adventure_long:snake_talisman",
+    "adventure_long:horse_talisman",
+    "adventure_long:goat_talisman",
+    "adventure_long:monkey_talisman",
+    "adventure_long:rooster_talisman",
+    "adventure_long:dog_talisman",
+    "adventure_long:pig_talisman"
+  ]
+}

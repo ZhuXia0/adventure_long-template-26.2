@@ -1,0 +1,7 @@
+{
+  "message_id": "dragon_blast",
+  "scaling": "never",
+  "exhaustion": 0.1,
+  "effects": "burning",
+  "death_message_type": "default"
+}

@@ -1,0 +1,38 @@
+{
+	"required": true,
+	"package": "com.adventure_long.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"ExampleMixin",
+		"OxMiningProgressMixin",
+		"OxBreakDropsMixin",
+		"OxBreakDropsMixin$Spawn",
+		"OxBreakDropsMixin$Loot",
+		"HeldEntityMixin",
+		"HeldEntityMixin$Ai",
+		"HandPlayerMixin",
+		"SnakeEffectMixin",
+		"SnakeSplashMixin",
+		"HorseEffectMixin",
+		"HorseEffectMixin$Instant",
+		"DogDamageMixin",
+		"GoatInteractionMixin",
+		"MonkeyFireMixin",
+		"MonkeyBodyMixin",
+		"MonkeyBodyMixin$Traits",
+		"MonkeyBodyMixin$Climbing",
+		"TalismanHuntMixins$Chest",
+		"TalismanHuntMixins$Vault",
+		"TalismanHuntMixins$Dragon",
+		"TalismanHuntMixins$DropProtection",
+		"StructureTemplateLocation"
+		,"ShieldReturnMixin$Break"
+		,"ShieldReturnMixin$Expire"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

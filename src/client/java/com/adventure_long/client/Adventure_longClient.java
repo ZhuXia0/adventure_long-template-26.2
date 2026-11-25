@@ -1,0 +1,47 @@
+package com.adventure_long.client;
+
+import net.fabricmc.api.ClientModInitializer;
+import com.adventure_long.Adventure_long;
+import com.adventure_long.BandolierMenu;
+import com.adventure_long.BandolierNetworking;
+import com.adventure_long.TalismanWorkbenchMenu;
+import com.adventure_long.DaiGuiContent;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.gui.screens.MenuScreens;
+import org.lwjgl.glfw.GLFW;
+
+public class Adventure_longClient implements ClientModInitializer {
+	private boolean checkedKeyConflicts;
+	@Override
+	public void onInitializeClient() {
+		AbilityEffectsClient.register();
+		KeyMapping.Category talismanKeys = KeyMapping.Category.register(Adventure_long.id("adventure_long"));
+		GoatCamera.register(talismanKeys);
+		MonkeyFormClient.register();
+		TalismanCooldownClient.register();
+		PigFiringClient.register();
+		MenuScreens.register(BandolierMenu.TYPE, BandolierScreen::new);
+		MenuScreens.register(TalismanWorkbenchMenu.TYPE, TalismanWorkbenchScreen::new);
+		EntityRenderers.register(DaiGuiContent.DAI_GUI, DaiGuiRenderer::new);
+		KeyMapping key = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+			"key.adventure_long.open_bandolier", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B,
+			talismanKeys));
+		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			if (!checkedKeyConflicts && client.options != null) {
+				checkedKeyConflicts = true;
+				for (KeyMapping other : client.options.keyMappings) {
+					if (other != key && (other.same(key) || other.getDefaultKey().equals(key.getDefaultKey())))
+						Adventure_long.LOGGER.warn("Bandolier key conflicts with {}", other.getName());
+				}
+			}
+			while (key.consumeClick()) {
+				if (client.player != null) ClientPlayNetworking.send(new BandolierNetworking.OpenRequest());
+			}
+		});
+	}
+}

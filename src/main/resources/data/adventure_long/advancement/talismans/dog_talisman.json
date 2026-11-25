@@ -1,0 +1,23 @@
+{
+  "parent": "adventure_long:talismans/root",
+  "display": {
+    "icon": {
+      "id": "adventure_long:dog_talisman"
+    },
+    "title": {
+      "translate": "advancement.adventure_long.talismans.dog.title"
+    },
+    "description": {
+      "translate": "advancement.adventure_long.talismans.dog.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

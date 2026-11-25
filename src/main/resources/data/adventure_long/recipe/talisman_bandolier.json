@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["OYO", "Y Y", "OYO"],
+  "key": {
+    "O": "minecraft:obsidian",
+    "Y": "minecraft:yellow_dye"
+  },
+  "result": {
+    "id": "adventure_long:talisman_bandolier",
+    "count": 1
+  }
+}

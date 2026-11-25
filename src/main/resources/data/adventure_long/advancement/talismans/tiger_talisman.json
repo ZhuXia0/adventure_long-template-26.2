@@ -1,0 +1,23 @@
+{
+  "parent": "adventure_long:talismans/root",
+  "display": {
+    "icon": {
+      "id": "adventure_long:tiger_talisman"
+    },
+    "title": {
+      "translate": "advancement.adventure_long.talismans.tiger.title"
+    },
+    "description": {
+      "translate": "advancement.adventure_long.talismans.tiger.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

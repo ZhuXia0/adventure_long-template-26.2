@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "adventure_long",
+	"version": "${version}",
+	"name": "成龙历险记",
+	"description": "探索世界，寻找《成龙历险记》中的十二枚符咒。",
+	"authors": [
+		"ZhuXia0"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/adventure_long/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.adventure_long.Adventure_long"
+		],
+		"client": [
+			"com.adventure_long.client.Adventure_longClient"
+		],
+		"fabric-datagen": [
+			"com.adventure_long.client.Adventure_longDataGenerator"
+		]
+	},
+	"mixins": [
+		"adventure_long.mixins.json",
+		{
+			"config": "adventure_long.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
