@@ -2,6 +2,7 @@ package com.adventure_long.client;
 
 import com.adventure_long.PigFiring;
 import com.adventure_long.TalismanItems;
+import com.adventure_long.TalismanContext;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
@@ -28,11 +29,14 @@ public final class PigFiringClient {
 		if (player == null || client.gui.screen() != null || client.isPaused() || !client.isWindowActive()
 			|| !player.isAlive() || player.isSpectator() || player.isUsingItem() || GoatCamera.active()
 			|| !ClientPlayNetworking.canSend(PigFiring.Shot.TYPE)) return false;
-		// Let vanilla put the talisman into a regular or glowing item frame.
-		if (client.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof ItemFrame) return false;
+		boolean fromBandolier = TalismanContext.wearingBandolier(player)
+			&& TalismanContext.selected(player) == TalismanItems.PIG_TALISMAN
+			&& TalismanContext.activeIs(player, TalismanItems.PIG_TALISMAN);
+		// A selected shoulder ability keeps priority; a directly held talisman can still be framed.
+		if (!fromBandolier && client.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof ItemFrame) return false;
 		boolean main = player.getMainHandItem().is(TalismanItems.PIG_TALISMAN);
 		boolean off = player.getMainHandItem().isEmpty() && player.getOffhandItem().is(TalismanItems.PIG_TALISMAN);
-		if (!main && !off) return false;
+		if (!main && !off && !fromBandolier) return false;
 		// Repeat at a steady input rate; the Pig Talisman has no cooldown.
 		if (lastPlayer != player || player.tickCount - lastRequest >= 2) {
 			lastPlayer = player;

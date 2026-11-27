@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FSF",
+    "SCS",
+    " L "
+  ],
+  "key": {
+    "F": "adventure_long:kun_rune_fragment",
+    "S": "#minecraft:flowers",
+    "C": "adventure_long:dai_gui_core",
+    "L": "#minecraft:logs"
+  },
+  "result": {
+    "id": "adventure_long:flower_demon_chi",
+    "count": 1
+  }
+}

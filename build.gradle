@@ -3,7 +3,25 @@ plugins {
 	id 'maven-publish'
 }
 
+tasks.register('compileDaiGuiVerification', JavaCompile) {
+	source = fileTree('tools/verification') { include '*.java' }
+	classpath = sourceSets.main.runtimeClasspath + sourceSets.client.runtimeClasspath
+	destinationDirectory = layout.buildDirectory.dir('verification/classes')
+	options.release = 25
+}
+
+tasks.register('verifyDaiGuiResources', JavaExec) {
+	dependsOn 'compileDaiGuiVerification', 'clientClasses'
+	classpath = files(layout.buildDirectory.dir('verification/classes')) + sourceSets.main.runtimeClasspath + sourceSets.client.runtimeClasspath
+	mainClass = 'DaiGuiAssetCheck'
+	args projectDir.absolutePath
+}
+
 repositories {
+	exclusiveContent {
+		forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+		filter { includeGroup 'maven.modrinth' }
+	}
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
@@ -27,6 +45,14 @@ fabricApi {
 		client = true
 		modId = "adventure_long"
 	}
+	configureTests {
+		createSourceSet = true
+		modId = 'adventure_long_test'
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = false
+		clearRunDirectory = false
+	}
 }
 
 dependencies {
@@ -36,14 +62,25 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "maven.modrinth:geckolib:${project.geckolib_modrinth_version}" // Pin the Fabric 26.2 release.
 }
 
 processResources {
 	def version = project.version
+	def geckoVersion = project.geckolib_version
 	inputs.property "version", version
+	inputs.property "geckolib_version", geckoVersion
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand "version": version, "geckolib_version": geckoVersion
+	}
+}
+
+tasks.named('processGametestResources', ProcessResources) {
+	def testModVersion = project.version.toString()
+	inputs.property 'version', testModVersion
+	filesMatching('fabric.mod.json') {
+		expand 'version': testModVersion
 	}
 }
 

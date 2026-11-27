@@ -17,9 +17,15 @@ public class Adventure_long implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		KunSummoningBlocks.register();
+		PankuBoxItem.register();
+		FlowerDemonChiItem.register();
+		ImmortalArmor.register();
+		PankuMechanismBlock.register();
 		TalismanConfig.load();
 		AbilityEffects.register();
 		TalismanItems.bootstrap();
+		BandolierComponents.register();
 		ShieldComponents.register();
 		LudwigShieldItem.register();
 		TalismanWorkbenchBlock.register();
@@ -30,10 +36,14 @@ public class Adventure_long implements ModInitializer {
 		BandolierItem.register();
 		BandolierMenu.register();
 		BandolierNetworking.register();
+		BandolierSelectionNetworking.register();
+		BandolierUseNetworking.register();
 		TalismanCreativeTab.register();
 		TalismanHunt.register();
 		TalismanAdvancements.register();
 		DaiGuiContent.register();
+		com.adventure_long.worldgen.KunPalaceStructure.register();
+		com.adventure_long.arena.KunArenaManager.register();
 	}
 
 	public static Identifier id(String path) {

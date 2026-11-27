@@ -28,8 +28,9 @@ public final class PigFiring {
 	static void tryFire(ServerPlayer player, InteractionHand hand) {
 		if (!player.isAlive() || player.isSpectator() || GoatAbility.active(player)
 			|| player.containerMenu != player.inventoryMenu || !TalismanConfig.pig.enabled()
-			|| !player.getItemInHand(hand).is(TalismanItems.PIG_TALISMAN)) return;
-		if (hand == InteractionHand.OFF_HAND && !player.getMainHandItem().isEmpty()) return;
+			|| !TalismanContext.activeIs(player, TalismanItems.PIG_TALISMAN)) return;
+		if (!player.getMainHandItem().is(TalismanItems.PIG_TALISMAN)
+			&& !TalismanContext.bandolierHas(player, TalismanItems.PIG_TALISMAN)) return;
 		TalismanAbilities.use("pig_talisman", new TalismanAbility.Context(player, hand, null));
 	}
 }

@@ -31,8 +31,8 @@ public final class TalismanWorkbenchMenu extends AbstractContainerMenu {
 	private final SimpleContainer inputs = new SimpleContainer(2) {
 		@Override public void setChanged() { TalismanWorkbenchMenu.this.slotsChanged(this); }
 	};
-	private final SimpleContainer result = new SimpleContainer(1);
-	private final ContainerData status = new SimpleContainerData(1);
+	private final SimpleContainer result = new SimpleContainer(2);
+	private final ContainerData state = new SimpleContainerData(2);
 	private boolean closing;
 
 	public static ExtendedMenuProvider<OpenData> provider(BlockPos pos) {
@@ -55,59 +55,93 @@ public final class TalismanWorkbenchMenu extends AbstractContainerMenu {
 			@Override public int getMaxStackSize() { return 1; }
 		});
 		addSlot(new Slot(inputs, 1, 80, 35) {
-			@Override public boolean mayPlace(ItemStack stack) { return stack.is(BandolierItem.TALISMANS); }
+			@Override public boolean isActive() { return mode() == 0; }
+			@Override public boolean mayPlace(ItemStack stack) { return mode() == 0 && stack.is(BandolierItem.TALISMANS); }
 			@Override public int getMaxStackSize() { return 1; }
 		});
 		addSlot(new Slot(result, 0, 134, 35) {
 			@Override public boolean mayPlace(ItemStack stack) { return false; }
-			@Override public boolean mayPickup(Player player) { return TalismanWorkbenchMenu.this.canCombine(); }
+			@Override public boolean isActive() { return mode() == 0 || mode() == 1; }
+			@Override public boolean mayPickup(Player player) { return mode() == 0 ? canCombine() : canDisassemble(); }
 			@Override public void onTake(Player player, ItemStack stack) {
-				if (player.level().isClientSide() || !TalismanWorkbenchMenu.this.canCombine()) return;
-				// Both inputs move to one output in the same server menu transaction.
-				ItemStack shield = inputs.removeItemNoUpdate(0);
-				ItemStack talisman = inputs.removeItemNoUpdate(1);
-				// The preview contains no talisman. Move the actual input stack only after
-				// vanilla has handed this result stack to the player.
-				stack.set(ShieldComponents.BOUND_TALISMAN, talisman);
-				shield.shrink(1);
-				result.setItem(0, ItemStack.EMPTY);
-				TalismanWorkbenchMenu.this.slotsChanged(inputs);
+				if (player.level().isClientSide()) return;
+				if (mode() == 0 && canCombine()) {
+					ItemStack shield = inputs.removeItemNoUpdate(0);
+					ItemStack talisman = inputs.removeItemNoUpdate(1);
+					stack.set(ShieldComponents.BOUND_TALISMAN, talisman);
+					shield.shrink(1);
+					result.clearContent();
+					slotsChanged(inputs);
+				} else if (mode() == 1 && canDisassemble()) {
+					finishDisassembly(player, 0);
+				}
+			}
+		});
+		addSlot(new Slot(result, 1, 98, 35) {
+			@Override public boolean mayPlace(ItemStack stack) { return false; }
+			@Override public boolean isActive() { return mode() == 1; }
+			@Override public boolean mayPickup(Player player) { return mode() == 1 && canDisassemble(); }
+			@Override public void onTake(Player player, ItemStack stack) {
+				if (!player.level().isClientSide() && mode() == 1 && canDisassemble()) finishDisassembly(player, 1);
 			}
 		});
 		addStandardInventorySlots(inventory, 8, 84);
-		addDataSlots(status);
+		addDataSlots(state);
 	}
-	public int status() { return status.get(0); }
+	public int status() { return state.get(1); }
+	public int mode() { return state.get(0); }
 	private boolean canCombine() {
 		ItemStack shield = inputs.getItem(0), talisman = inputs.getItem(1);
 		return shield.is(LudwigShieldItem.ITEM) && shield.get(ShieldComponents.BOUND_TALISMAN) == null
 			&& talisman.is(BandolierItem.TALISMANS)
 			&& LudwigShieldItem.ALLOWED_TALISMANS.contains(talisman.getItem());
 	}
+	private boolean canDisassemble() {
+		ItemStack shield = inputs.getItem(0);
+		return shield.is(LudwigShieldItem.ITEM)
+			&& shield.get(ShieldComponents.BOUND_TALISMAN) instanceof ItemStack bound
+			&& !bound.isEmpty();
+	}
+	private void finishDisassembly(Player player, int takenSlot) {
+		ItemStack bound = inputs.getItem(0).get(ShieldComponents.BOUND_TALISMAN);
+		if (!(bound instanceof ItemStack talisman) || talisman.isEmpty()) return;
+		ItemStack other = result.getItem(1 - takenSlot).copy();
+		inputs.removeItemNoUpdate(0);
+		result.clearContent();
+		if (!other.isEmpty() && !player.getInventory().add(other) && !other.isEmpty()) player.drop(other, false);
+		slotsChanged(inputs);
+	}
 	@Override public void slotsChanged(Container container) {
 		if (closing) return;
 		ItemStack shield = inputs.getItem(0), talisman = inputs.getItem(1);
 		int reason = 0;
 		if (!shield.isEmpty() && !shield.is(LudwigShieldItem.ITEM)) reason = 1;
-		else if (!talisman.isEmpty() && !talisman.is(BandolierItem.TALISMANS)) reason = 2;
-		else if (!shield.isEmpty() && shield.get(ShieldComponents.BOUND_TALISMAN) != null && !talisman.isEmpty()) reason = 3;
-		else if (!talisman.isEmpty() && !LudwigShieldItem.ALLOWED_TALISMANS.contains(talisman.getItem())) reason = 4;
-		status.set(0, reason);
-		result.setItem(0, ItemStack.EMPTY);
-		if (canCombine()) {
-			result.setItem(0, shield.copy());
+		else if (mode() == 0 && !talisman.isEmpty() && !talisman.is(BandolierItem.TALISMANS)) reason = 2;
+		else if (mode() == 0 && !shield.isEmpty() && shield.get(ShieldComponents.BOUND_TALISMAN) != null && !talisman.isEmpty()) reason = 3;
+		else if (mode() == 0 && !talisman.isEmpty() && !LudwigShieldItem.ALLOWED_TALISMANS.contains(talisman.getItem())) reason = 4;
+		else if (mode() == 1 && !shield.isEmpty() && !canDisassemble()) reason = 5;
+		state.set(1, reason);
+		result.clearContent();
+		if (mode() == 0 && canCombine()) {
+			ItemStack assembled = shield.copy();
+			assembled.set(ShieldComponents.BOUND_TALISMAN, talisman.copy());
+			result.setItem(0, assembled);
+		} else if (mode() == 1 && canDisassemble()) {
+			ItemStack unbound = shield.copy();
+			unbound.remove(ShieldComponents.BOUND_TALISMAN);
+			result.setItem(0, unbound);
+			result.setItem(1, shield.get(ShieldComponents.BOUND_TALISMAN).copy());
 		}
 		super.slotsChanged(container);
 	}
 	@Override public boolean clickMenuButton(Player player, int id) {
-		if (id != 0 || player.level().isClientSide() || !stillValid(player)) return false;
-		ItemStack shield = inputs.getItem(0);
-		if (!shield.is(LudwigShieldItem.ITEM) || !inputs.getItem(1).isEmpty()) return false;
-		ItemStack bound = shield.get(ShieldComponents.BOUND_TALISMAN);
-		if (bound == null || bound.isEmpty()) return false;
-		// Transfer the component stack into the right slot; keep the same shield in the left.
-		shield.remove(ShieldComponents.BOUND_TALISMAN);
-		inputs.setItem(1, bound);
+		if ((id != 0 && id != 1) || player.level().isClientSide() || !stillValid(player)) return false;
+		if (mode() == id) return true;
+		state.set(0, id);
+		ItemStack hiddenTalisman = inputs.getItem(1);
+		if (!hiddenTalisman.isEmpty() && !player.getInventory().add(hiddenTalisman.copy())
+			&& !hiddenTalisman.isEmpty()) player.drop(hiddenTalisman.copy(), false);
+		inputs.setItem(1, ItemStack.EMPTY);
 		slotsChanged(inputs);
 		return true;
 	}
@@ -127,7 +161,7 @@ public final class TalismanWorkbenchMenu extends AbstractContainerMenu {
 			ItemStack stack = inputs.removeItemNoUpdate(slot);
 			if (!stack.isEmpty() && !player.getInventory().add(stack) && !stack.isEmpty()) player.drop(stack, false);
 		}
-		result.setItem(0, ItemStack.EMPTY);
+		result.clearContent();
 	}
 	public static void register() { }
 	// TODO: 后续扩展其他符咒与盾牌组合

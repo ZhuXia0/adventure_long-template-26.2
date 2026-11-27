@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "BHB",
+    "L L"
+  ],
+  "key": {
+    "B": "minecraft:lapis_block",
+    "H": "adventure_long:dai_gui_horn",
+    "L": "minecraft:lapis_lazuli"
+  },
+  "result": {
+    "id": "adventure_long:immortal_helmet",
+    "count": 1
+  }
+}

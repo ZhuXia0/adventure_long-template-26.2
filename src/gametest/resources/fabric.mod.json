@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "adventure_long_test",
+  "version": "${version}",
+  "name": "Dai Gui combat verification",
+  "environment": "*",
+  "entrypoints": {"fabric-gametest": ["com.adventure_long.DaiGuiCombatTests", "com.adventure_long.KunArenaTests", "com.adventure_long.FlowerDemonChiTests", "com.adventure_long.ImmortalArmorTests", "com.adventure_long.KunPalaceLootTests", "com.adventure_long.RightClickPriorityTests"]},
+  "depends": {"adventure_long": "*", "fabric-gametest-api-v1": "*"}
+}

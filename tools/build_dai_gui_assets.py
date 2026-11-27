@@ -14,10 +14,7 @@ palette = {
     'dai_gui_horn': ('#344b32', '#bf9a46'),
     'kun_rune_fragment': ('#9d704c', '#e0ba66'),
     'earth_core_crystal': ('#67533e', '#e1bd72'),
-    'dai_gui_thick_hide': ('#853629', '#bd7450'),
-    'dai_gui_skirt_fragment': ('#244438', '#c19d4d'),
     'dai_gui_core': ('#503d2c', '#dcb25a'),
-    'dai_gui_spawn_egg': ('#773a30', '#3a4d34'),
 }
 for name, (base, bright) in palette.items():
     im = Image.new('RGBA', (16, 16))
@@ -41,22 +38,16 @@ for name, (base, bright) in palette.items():
 translations = {
     'zh_cn': {
         'entity.adventure_long.dai_gui': '地魁',
-        'item.adventure_long.dai_gui_spawn_egg': '地魁刷怪蛋',
         'item.adventure_long.dai_gui_horn': '地魁之角',
         'item.adventure_long.kun_rune_fragment': '坤卦符石碎片',
         'item.adventure_long.earth_core_crystal': '土核结晶',
-        'item.adventure_long.dai_gui_thick_hide': '砖红厚皮',
-        'item.adventure_long.dai_gui_skirt_fragment': '墨绿战裙残片',
         'item.adventure_long.dai_gui_core': '地魁之核',
     },
     'en_us': {
         'entity.adventure_long.dai_gui': 'Dai Gui',
-        'item.adventure_long.dai_gui_spawn_egg': 'Dai Gui Spawn Egg',
         'item.adventure_long.dai_gui_horn': 'Dai Gui Horn',
         'item.adventure_long.kun_rune_fragment': 'Kun Rune Fragment',
         'item.adventure_long.earth_core_crystal': 'Earth Core Crystal',
-        'item.adventure_long.dai_gui_thick_hide': 'Brick-Red Thick Hide',
-        'item.adventure_long.dai_gui_skirt_fragment': 'Dark Green Skirt Fragment',
         'item.adventure_long.dai_gui_core': 'Dai Gui Core',
     }
 }
@@ -70,3 +61,4 @@ for lang, entries in translations.items():
 # Keep this last so the item asset script cannot restore an old entity texture.
 import runpy
 runpy.run_path(str(Path(__file__).with_name('build_dai_gui_model.py')), run_name='__main__')
+runpy.run_path(str(Path(__file__).with_name('refine_workbench_dai_gui_art.py')), run_name='__main__')

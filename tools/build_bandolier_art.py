@@ -2,8 +2,8 @@
 
 Requires Pillow. All artwork is drawn locally with hard pixel edges and alpha.
 """
-from math import cos, pi, sin
 from pathlib import Path
+from shutil import copyfile
 
 from PIL import Image, ImageDraw
 
@@ -41,25 +41,10 @@ def case(draw, cx, cy, lit, radius=5, rear=False):
 
 
 def draw_item():
-    sprite = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(sprite)
-    # A horizontal oval, seen from slightly above, with a real transparent opening.
-    nodes = []
-    for index in range(12):
-        angle = 2 * pi * index / 12
-        nodes.append((round(32 + 24 * cos(angle)), round(32 + 15 * sin(angle))))
-    for index, point in enumerate(nodes):
-        other = nodes[(index + 1) % 12]
-        draw.line((point, other), fill=INK, width=5)
-        draw.line((point, other), fill=GOLD_DARK, width=3)
-        draw.line((point, other), fill=GOLD_LIGHT, width=1)
-    # Upper row is farther away; lower row overlaps it to suggest a laid-flat ring.
-    for index in sorted(range(12), key=lambda i: nodes[i][1]):
-        x, y = nodes[index]
-        case(draw, x, y, lit=False, radius=4, rear=y < 32)
-    sprite.resize((128, 128), Image.Resampling.NEAREST).save(
-        ASSETS / "textures/item/talisman_bandolier.png"
-    )
+	# The pixel-art-studio source is canonical for the item icon; this script
+	# continues to rebuild the 13 wearable equipment variants below.
+	source = Path(__file__).resolve().parents[1] / "pixel-art/bandolier-item/bandolier_icon.png"
+	copyfile(source, ASSETS / "textures/item/talisman_bandolier.png")
 
 
 def draw_equipment(count):

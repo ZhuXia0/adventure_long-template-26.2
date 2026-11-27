@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "G G",
+    "LCL",
+    "LBL"
+  ],
+  "key": {
+    "G": "minecraft:gold_block",
+    "L": "minecraft:lapis_lazuli",
+    "C": "adventure_long:earth_core_crystal",
+    "B": "minecraft:lapis_block"
+  },
+  "result": {
+    "id": "adventure_long:immortal_chestplate",
+    "count": 1
+  }
+}

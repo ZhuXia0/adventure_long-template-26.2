@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " D ",
+    "LGL",
+    " D "
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "L": "minecraft:lapis_lazuli",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "adventure_long:panku_box",
+    "count": 1
+  }
+}

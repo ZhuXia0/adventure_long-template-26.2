@@ -41,10 +41,7 @@ public final class HandAbilities {
 			this.enabled = enabled;
 		}
 		boolean heldBy(Player player) {
-			return player.isAlive() && !player.isSpectator() && enabled.getAsBoolean()
-				&& (player.getMainHandItem().is(item.get()) || player.getOffhandItem().is(item.get())
-					|| this == ROOSTER && (LudwigShieldItem.holdsRooster(player.getMainHandItem())
-						|| LudwigShieldItem.holdsRooster(player.getOffhandItem())));
+			return enabled.getAsBoolean() && TalismanContext.available(player, item.get());
 		}
 	}
 

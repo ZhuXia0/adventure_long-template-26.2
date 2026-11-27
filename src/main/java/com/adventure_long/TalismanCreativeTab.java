@@ -30,13 +30,17 @@ public final class TalismanCreativeTab {
 				output.accept(LudwigShieldItem.ITEM);
 				output.accept(TalismanWorkbenchBlock.ITEM);
 				output.accept(BandolierItem.ITEM);
-				output.accept(DaiGuiContent.SPAWN_EGG);
+				output.accept(PankuBoxItem.ITEM);
+				output.accept(KunSummoningBlocks.KUN_STONE_ITEM);
 				output.accept(DaiGuiContent.HORN);
 				output.accept(DaiGuiContent.KUN_FRAGMENT);
 				output.accept(DaiGuiContent.EARTH_CORE_CRYSTAL);
-				output.accept(DaiGuiContent.THICK_HIDE);
-				output.accept(DaiGuiContent.SKIRT_FRAGMENT);
 				output.accept(DaiGuiContent.CORE);
+				output.accept(DaiGuiContent.FLOWER_DEMON_CHI);
+				output.accept(ImmortalArmor.HELMET);
+				output.accept(ImmortalArmor.CHESTPLATE);
+				output.accept(ImmortalArmor.LEGGINGS);
+				output.accept(ImmortalArmor.BOOTS);
 			})
 			.build());
 

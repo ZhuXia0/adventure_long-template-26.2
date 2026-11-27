@@ -1,21 +1,16 @@
 package com.adventure_long.client;
 
-import com.adventure_long.Adventure_long;
 import com.adventure_long.DaiGuiEntity;
+import com.geckolib.renderer.GeoEntityRenderer;
+import com.geckolib.renderer.base.GeoRenderState;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
-public final class DaiGuiRenderer extends MobRenderer<DaiGuiEntity, DaiGuiRenderState, DaiGuiModel> {
-	private static final Identifier TEXTURE = Adventure_long.id("textures/entity/dai_gui.png");
-	public DaiGuiRenderer(EntityRendererProvider.Context context) { super(context, new DaiGuiModel(DaiGuiModel.layer().bakeRoot()), 1.25f); }
-	@Override public DaiGuiRenderState createRenderState() { return new DaiGuiRenderState(); }
-	@Override public Identifier getTextureLocation(DaiGuiRenderState state) { return TEXTURE; }
-	@Override public void extractRenderState(DaiGuiEntity entity, DaiGuiRenderState state, float partialTick) {
-		super.extractRenderState(entity, state, partialTick);
-		state.state = entity.state().ordinal();
-		state.stateAge = entity.stateAge() + partialTick;
-		state.enraged = entity.enraged();
-		state.swingVariant = entity.swingVariant();
+public final class DaiGuiRenderer extends GeoEntityRenderer<DaiGuiEntity, LivingEntityRenderState> {
+	public DaiGuiRenderer(EntityRendererProvider.Context context) {
+		super(context, new DaiGuiGeoModel());
+		shadowRadius = 1.25f;
 	}
+	// The authored collapse animation already rotates and lowers the body.
+	@Override protected float getDeathMaxRotation(GeoRenderState state) { return 0; }
 }

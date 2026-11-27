@@ -21,8 +21,8 @@ public final class TalismanAbilities {
 		if (usesHandLifecycle) ability = HandAbilities.active(id);
 		ServerPlayer player = context.player();
 		if (GoatAbility.active(player)) return InteractionResult.PASS;
-		if (ability == null || player.level().isClientSide() || !player.getItemInHand(context.hand()).is(
-			net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Adventure_long.id(id)))) return InteractionResult.PASS;
+		var talisman = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Adventure_long.id(id));
+		if (ability == null || player.level().isClientSide() || !TalismanContext.available(player, talisman)) return InteractionResult.PASS;
 		if (usesHandLifecycle) {
 			try {
 				HandAbilities.reconcile(player);
@@ -58,7 +58,7 @@ public final class TalismanAbilities {
 		}
 		if (result.consumesAction()) {
 			byItem.put(id, now + cooldown);
-			player.getCooldowns().addCooldown(player.getItemInHand(context.hand()), cooldown);
+			player.getCooldowns().addCooldown(TalismanContext.cooldownStack(player, talisman, context.hand()), cooldown);
 		}
 		return result;
 	}

@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.world.level.block.Blocks;
@@ -34,18 +36,29 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.Mth;
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animatable.manager.AnimatableManager;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.util.GeckoLibUtil;
+import static com.adventure_long.DaiGuiTimings.*;
+import com.adventure_long.arena.KunArenaManager;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 /** One server-owned attack state at a time; no terrain is actually destroyed. */
-public final class DaiGuiEntity extends Monster {
-	public static final float MAX_HEALTH = 100, MELEE_DAMAGE = 10, SKILL_DAMAGE = 6;
-	public static final int BASE_MELEE_INTERVAL = 24, ENRAGED_MELEE_INTERVAL = 15;
+public final class DaiGuiEntity extends Monster implements GeoEntity {
+	public static final float MAX_HEALTH = 1000, MELEE_DAMAGE = 20, SKILL_DAMAGE = 14;
 	private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(DaiGuiEntity.class, EntityDataSerializers.INT);
-	private static final EntityDataAccessor<Integer> STATE_AGE = SynchedEntityData.defineId(DaiGuiEntity.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Long> STATE_AGE = SynchedEntityData.defineId(DaiGuiEntity.class, EntityDataSerializers.LONG);
 	private static final EntityDataAccessor<Boolean> ENRAGED = SynchedEntityData.defineId(DaiGuiEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Integer> SWING_VARIANT = SynchedEntityData.defineId(DaiGuiEntity.class, EntityDataSerializers.INT);
 	public enum State { SPAWN, IDLE, ALERT, CHASE, MELEE_SWING, CRACK_TELEGRAPH, PILLAR_TELEGRAPH,
 		ROCK_TELEGRAPH, BURROW_TELEGRAPH, CRACK_EXECUTE, PILLAR_EXECUTE, ROCK_EXECUTE,
-		BURROW_ENTER, BURROW_MOVE, EMERGE, STAGGER, DEATH }
+		BURROW_ENTER, BURROW_MOVE, EMERGE, STAGGER, DEATH, ENRAGE }
+	private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
 	private static final int[] COOLDOWNS = {100, 120, 75, 180};
 	private final int[] readyAt = new int[4];
 	private final Map<LivingEntity, Threat> threat = new HashMap<>();
@@ -60,6 +73,38 @@ public final class DaiGuiEntity extends Monster {
 	private Vec3 rockPosition = Vec3.ZERO, rockVelocity = Vec3.ZERO;
 	private Vec3 burrowSafePosition = Vec3.ZERO;
 	private int rockTicks;
+	private float attackYaw;
+	private boolean enragePending;
+	private int comboStep;
+	private boolean freshSpawn = true;
+	private UUID arenaId, encounterId;
+	public UUID arenaId() { return arenaId; }
+	public UUID encounterId() { return encounterId; }
+	public void setSummonSource(UUID arena,UUID encounter) {
+		arenaId=arena;encounterId=encounter;
+		setPersistenceRequired();
+	}
+	@Override protected void addAdditionalSaveData(ValueOutput out) {
+		super.addAdditionalSaveData(out);
+		out.store("KunPendingDrops",ItemStack.CODEC.listOf(),pendingDeathDrops);
+		if(arenaId!=null) {
+			out.putString("KunArena",arenaId.toString());out.putString("KunEncounter",encounterId.toString());
+		}
+	}
+	@Override protected void readAdditionalSaveData(ValueInput in) {
+		super.readAdditionalSaveData(in);
+		freshSpawn=false;
+		pendingDeathDrops.clear();pendingDeathDrops.addAll(in.read("KunPendingDrops",ItemStack.CODEC.listOf()).orElse(List.of()));
+		arenaId=null;encounterId=null;
+		// Legacy KunArena/KunEncounter identify the summoning transaction, never movement bounds.
+		try {
+			String source=in.getStringOr("KunArena","");
+			if(!source.isEmpty()){arenaId=UUID.fromString(source);encounterId=UUID.fromString(in.getStringOr("KunEncounter",""));}
+		} catch(IllegalArgumentException ignored){arenaId=null;encounterId=null;}
+		// Reload into a neutral pose, never replay an interrupted attack or its damage event.
+		enter(isDeadOrDying()?State.DEATH:State.IDLE);
+		if(isDeadOrDying())entityData.set(STATE_AGE,level().getGameTime()-deathTime);
+	}
 
 	public DaiGuiEntity(EntityType<? extends Monster> type, Level level) {
 		super(type, level);
@@ -72,16 +117,66 @@ public final class DaiGuiEntity extends Monster {
 	}
 	@Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
-		builder.define(STATE, State.SPAWN.ordinal()).define(STATE_AGE, 0).define(ENRAGED, false).define(SWING_VARIANT, 0);
+		builder.define(STATE, State.SPAWN.ordinal()).define(STATE_AGE, 0L).define(ENRAGED, false).define(SWING_VARIANT, 0);
 	}
 	public State state() { return State.values()[Math.min(State.values().length - 1, entityData.get(STATE))]; }
-	public int stateAge() { return Math.max(0, tickCount - entityData.get(STATE_AGE)); }
+	public int stateAge() { return (int)Math.max(0, Math.min(Integer.MAX_VALUE, level().getGameTime() - entityData.get(STATE_AGE))); }
 	public boolean enraged() { return entityData.get(ENRAGED); }
 	public int swingVariant() { return entityData.get(SWING_VARIANT); }
 	private void enter(State state) {
+		attackYaw = getYRot();
 		entityData.set(STATE, state.ordinal());
-		entityData.set(STATE_AGE, tickCount);
+		entityData.set(STATE_AGE, level().getGameTime());
 		stateStart = tickCount;
+		if (state != State.IDLE && state != State.CHASE && state != State.BURROW_MOVE) {
+			getNavigation().stop();
+			setDeltaMovement(0, getDeltaMovement().y, 0);
+		}
+	}
+	@Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animationCache; }
+	@Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+		controllers.add(new DaiGuiAnimationController());
+		RawAnimation look = RawAnimation.begin().thenLoop("animation.dai_gui.look");
+		controllers.add(new AnimationController<DaiGuiEntity>("look", 3,
+			test -> test.animatable().lookWeight(test.renderState().getPartialTick()) > 0
+				? test.setAndContinue(look) : com.geckolib.animation.object.PlayState.STOP).additiveAnimations());
+	}
+	public boolean hasActionAnimation() { return state() != State.IDLE && state() != State.CHASE && state() != State.BURROW_MOVE; }
+	public int animationAge() {
+		return stateAge() + switch (state()) {
+			case CRACK_EXECUTE -> CRACK_WINDUP;
+			case PILLAR_EXECUTE -> PILLAR_WINDUP;
+			case ROCK_EXECUTE -> ROCK_WINDUP;
+			case BURROW_ENTER -> BURROW_WINDUP;
+			default -> 0;
+		};
+	}
+	public String animationName(boolean moving) {
+		return switch (state()) {
+			case SPAWN -> "spawn";
+			case ALERT -> "alert";
+			case MELEE_SWING -> switch (swingVariant()) { case 0 -> "melee_right"; case 1 -> "melee_left"; default -> "melee_horn"; };
+			case CRACK_TELEGRAPH, CRACK_EXECUTE -> "crack";
+			case PILLAR_TELEGRAPH, PILLAR_EXECUTE -> "pillar";
+			case ROCK_TELEGRAPH, ROCK_EXECUTE -> "rock";
+			case BURROW_TELEGRAPH, BURROW_ENTER -> "burrow";
+			case BURROW_MOVE -> "burrow_move";
+			case EMERGE -> "emerge";
+			case STAGGER -> "stagger";
+			case DEATH -> "death";
+			case ENRAGE -> "enrage";
+			default -> moving ? "walk" : "idle";
+		};
+	}
+	/** Look is faded out before each strike, so the attack direction remains readable. */
+	public float lookWeight(float partialTick) {
+		float age = stateAge() + partialTick;
+		return switch (state()) {
+			case IDLE, CHASE, ALERT -> 1;
+			case MELEE_SWING -> Mth.clamp((meleeHit() - 3 - age) / 3f, 0, 1);
+			case CRACK_TELEGRAPH, PILLAR_TELEGRAPH, ROCK_TELEGRAPH -> Mth.clamp((windupLength() - 5 - age) / 4f, 0, 1);
+			default -> 0;
+		};
 	}
 	@Override protected void registerGoals() {
 		goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.65) {
@@ -90,8 +185,14 @@ public final class DaiGuiEntity extends Monster {
 				return DaiGuiEntity.this.getTarget() == null && super.canContinueToUse();
 			}
 		});
-		goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 18));
-		goalSelector.addGoal(9, new RandomLookAroundGoal(this));
+		goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 18) {
+			@Override public boolean canUse() { return state() == State.IDLE && super.canUse(); }
+			@Override public boolean canContinueToUse() { return state() == State.IDLE && super.canContinueToUse(); }
+		});
+		goalSelector.addGoal(9, new RandomLookAroundGoal(this) {
+			@Override public boolean canUse() { return state() == State.IDLE && super.canUse(); }
+			@Override public boolean canContinueToUse() { return state() == State.IDLE && super.canContinueToUse(); }
+		});
 	}
 	@Override public void startSeenByPlayer(ServerPlayer player) {
 		super.startSeenByPlayer(player);
@@ -125,7 +226,8 @@ public final class DaiGuiEntity extends Monster {
 	}
 	@Override protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
-		if (tickCount == 1) {
+		if (tickCount == 1 && freshSpawn) {
+			enter(State.SPAWN);
 			level.sendParticles(ParticleTypes.CLOUD, getX(), getY(), getZ(), 18, 0.7, 0.1, 0.7, 0.04);
 			playSound(SoundEvents.GRAVEL_BREAK, 1.4f, 0.7f);
 		}
@@ -138,10 +240,7 @@ public final class DaiGuiEntity extends Monster {
 			return false;
 		});
 		bossBar.setProgress(getHealth() / MAX_HEALTH);
-		if (getHealth() < MAX_HEALTH / 2 && !enraged()) {
-			entityData.set(ENRAGED, true);
-			playSound(SoundEvents.RAVAGER_ROAR, 2.5f, 0.62f);
-		}
+		if (getHealth() < MAX_HEALTH / 2 && !enraged()) enragePending = true;
 		if (getTarget() != null && tickCount % 12 == 0 && getDeltaMovement().horizontalDistanceSqr() > 0.003)
 			playSound(SoundEvents.GRAVEL_STEP, 1.7f, 0.55f);
 		if (tickCount >= nextTargetScan) {
@@ -149,31 +248,36 @@ public final class DaiGuiEntity extends Monster {
 			chooseTarget(level);
 		}
 		LivingEntity target = getTarget();
-		if (target == null) {
-			if (state() == State.BURROW_MOVE) finishBurrow(level);
-			if (state() == State.SPAWN && tickCount - stateStart >= 24) enter(State.IDLE);
-			else if (state() != State.IDLE && state() != State.SPAWN) { enter(State.IDLE); getNavigation().stop(); }
-			return;
+		if (enragePending && (state() == State.CHASE || state() == State.IDLE)) {
+			enragePending = false;
+			entityData.set(ENRAGED, true);
+			enter(State.ENRAGE);
+			playSound(SoundEvents.RAVAGER_ROAR, 2.5f, 0.62f);
 		}
 		int elapsed = tickCount - stateStart;
+		if (state() != State.IDLE && state() != State.CHASE && state() != State.BURROW_MOVE) {
+			getNavigation().stop();
+			Vec3 motion = getDeltaMovement();
+			setDeltaMovement(motion.x * 0.45, motion.y, motion.z * 0.45);
+			updateAttackFacing(target, elapsed);
+		}
 		switch (state()) {
-			case SPAWN -> { if (elapsed >= 24) enter(State.ALERT); }
-			case IDLE -> { enter(State.ALERT); playSound(SoundEvents.RAVAGER_AMBIENT, 1.5f, 0.7f); }
-			case ALERT -> { getNavigation().stop(); if (elapsed >= 9) enter(State.CHASE); }
-			case STAGGER -> { if (elapsed >= 12) enter(State.CHASE); }
-			case MELEE_SWING -> {
-				if (elapsed == 9 && inRange(target, 4)) {
-					strike(level, target, MELEE_DAMAGE, false);
-					playSound(swingVariant() == 2 ? SoundEvents.STONE_HIT : SoundEvents.PLAYER_ATTACK_STRONG, 1.8f, 0.65f);
-				}
-				if (elapsed >= 17) enter(State.CHASE);
+			case SPAWN -> { if (elapsed >= SPAWN_LENGTH) enter(target == null ? State.IDLE : State.ALERT); }
+			case IDLE -> { if (target != null) { enter(State.ALERT); playSound(SoundEvents.RAVAGER_AMBIENT, 1.5f, 0.7f); } }
+			case ALERT -> { if (elapsed >= ALERT_LENGTH) finishAction(); }
+			case STAGGER -> { if (elapsed >= STAGGER_LENGTH) finishAction(); }
+			case ENRAGE -> { if (elapsed == 16) groundImpact(level, 1.8); if (elapsed >= ENRAGE_LENGTH) finishAction(); }
+			case MELEE_SWING -> tickMelee(level, target, elapsed);
+			case CRACK_TELEGRAPH -> { telegraph(level, elapsed); if (elapsed >= CRACK_WINDUP) enter(State.CRACK_EXECUTE); }
+			case PILLAR_TELEGRAPH -> { telegraph(level, elapsed); if (elapsed >= PILLAR_WINDUP) enter(State.PILLAR_EXECUTE); }
+			case ROCK_TELEGRAPH -> { if (elapsed % 4 == 0) heldRock(level); if (elapsed >= ROCK_WINDUP) enter(State.ROCK_EXECUTE); }
+			case BURROW_TELEGRAPH -> { if (elapsed >= BURROW_WINDUP) enter(State.BURROW_ENTER); }
+			case BURROW_ENTER -> {
+				if (elapsed % 3 == 0) groundImpact(level, 1.3);
+				if (elapsed >= BURROW_ENTER_LENGTH) { burrowSafePosition = position(); noPhysics = true; enter(State.BURROW_MOVE); }
 			}
-			case CRACK_TELEGRAPH -> { if (elapsed >= 17) { enter(State.CRACK_EXECUTE); executeCrack(level); } }
-			case PILLAR_TELEGRAPH -> { if (elapsed >= 20) { enter(State.PILLAR_EXECUTE); executePillar(level); } }
-			case ROCK_TELEGRAPH -> { if (elapsed >= 23) { enter(State.ROCK_EXECUTE); executeRock(level); } }
-			case BURROW_TELEGRAPH -> { if (elapsed >= 15) enter(State.BURROW_ENTER); }
-			case BURROW_ENTER -> { if (elapsed >= 8) { burrowSafePosition = position(); noPhysics = true; enter(State.BURROW_MOVE); } }
 			case BURROW_MOVE -> {
+				if (target == null) { finishBurrow(level); break; }
 				Vec3 to = target.position().subtract(position());
 				Vec3 step = to.horizontalDistanceSqr() > 0.001 ? new Vec3(to.x, 0, to.z).normalize().scale(0.85) : Vec3.ZERO;
 				var surface = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
@@ -183,11 +287,103 @@ public final class DaiGuiEntity extends Monster {
 				if (elapsed % 6 == 0) playSound(SoundEvents.GRAVEL_STEP, 1.1f, 0.6f);
 				if (to.horizontalDistanceSqr() < 5 || elapsed > 35) finishBurrow(level);
 			}
-			case EMERGE -> { if (elapsed == 7) executeEmerge(level); if (elapsed >= 18) enter(State.CHASE); }
-			case CRACK_EXECUTE, PILLAR_EXECUTE, ROCK_EXECUTE -> { if (elapsed >= 13) enter(State.CHASE); }
-			case CHASE -> combatChoice(level, target);
+			case EMERGE -> { if (elapsed == EMERGE_HIT) executeEmerge(level); if (elapsed >= EMERGE_LENGTH) finishAction(); }
+			case CRACK_EXECUTE -> {
+				if (elapsed == CRACK_HIT - CRACK_WINDUP) { executeCrack(level); groundImpact(level, 2); }
+				if (elapsed >= CRACK_LENGTH - CRACK_WINDUP) finishAction();
+			}
+			case PILLAR_EXECUTE -> {
+				if (elapsed == PILLAR_HIT - PILLAR_WINDUP) executePillar(level);
+				if (elapsed >= PILLAR_LENGTH - PILLAR_WINDUP) finishAction();
+			}
+			case ROCK_EXECUTE -> {
+				if (elapsed < ROCK_HIT - ROCK_WINDUP && elapsed % 2 == 0) heldRock(level);
+				if (elapsed == ROCK_HIT - ROCK_WINDUP) executeRock(level);
+				if (elapsed >= ROCK_LENGTH - ROCK_WINDUP) finishAction();
+			}
+			case CHASE -> { if (target == null) { enter(State.IDLE); getNavigation().stop(); } else combatChoice(level, target); }
 			case DEATH -> { }
 		}
+	}
+	private void finishAction() {
+		comboStep = 0;
+		enter(getTarget() == null ? State.IDLE : State.CHASE);
+	}
+	private int meleeHit() { return switch (swingVariant()) { case 0 -> RIGHT_HIT; case 1 -> LEFT_HIT; default -> HORN_HIT; }; }
+	private int meleeLength() { return switch (swingVariant()) { case 0 -> RIGHT_LENGTH; case 1 -> LEFT_LENGTH; default -> HORN_LENGTH; }; }
+	private int windupLength() { return switch (state()) { case CRACK_TELEGRAPH -> CRACK_WINDUP; case PILLAR_TELEGRAPH -> PILLAR_WINDUP; case ROCK_TELEGRAPH -> ROCK_WINDUP; default -> 0; }; }
+	private void updateAttackFacing(LivingEntity target, int elapsed) {
+		boolean tracking = state() == State.ALERT || state() == State.MELEE_SWING && elapsed < meleeHit() - 4
+			|| telegraphing() && elapsed < windupLength() - 5;
+		if (tracking && target != null) {
+			Vec3 to = target.position().subtract(position());
+			float wanted = (float)(Math.atan2(to.z, to.x) * 180 / Math.PI) - 90;
+			attackYaw = Mth.approachDegrees(getYRot(), wanted, 12);
+			getLookControl().setLookAt(target, 20, 15);
+			// Ground-targeted skills show their final location before the strike.
+			if (telegraphing()) attackPoint = target.position();
+		}
+		setYRot(attackYaw);
+		yBodyRot = attackYaw;
+		if (!tracking) setYHeadRot(attackYaw);
+	}
+	private void startMelee(int variant, LivingEntity target) {
+		entityData.set(SWING_VARIANT, variant);
+		attackTarget = target;
+		attackYaw = getYRot();
+		enter(State.MELEE_SWING);
+	}
+	private void tickMelee(ServerLevel level, LivingEntity target, int elapsed) {
+		int hit = meleeHit();
+		if (elapsed == hit - 2) {
+			double radians = Math.toRadians(attackYaw);
+			setDeltaMovement(-Math.sin(radians) * 0.38, getDeltaMovement().y, Math.cos(radians) * 0.38);
+			playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.5f, 0.7f);
+		}
+		if (elapsed == hit) {
+			if (target != null && inRange(target, 4) && hasLineOfSight(target)) {
+				Vec3 to = target.position().subtract(position());
+				double yaw = Math.toRadians(attackYaw);
+				Vec3 forward = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
+				Vec3 flat = new Vec3(to.x, 0, to.z).normalize();
+				if (flat.dot(forward) > 0.15 || to.horizontalDistanceSqr() < 0.3) strike(level, target, MELEE_DAMAGE, swingVariant() == 2);
+			}
+			playSound(swingVariant() == 2 ? SoundEvents.STONE_HIT : SoundEvents.PLAYER_ATTACK_STRONG, 1.8f, 0.65f);
+		}
+		int chain = swingVariant() == 0 ? RIGHT_CHAIN : LEFT_CHAIN;
+		if (swingVariant() < 2 && elapsed == chain && target != null && inRange(target, 5)
+				&& hasLineOfSight(target) && !enragePending && comboStep < (enraged() ? 2 : 1)) {
+			comboStep++;
+			if (swingVariant() == 1 && readyAt[0] <= tickCount && enraged()) {
+				prepare(State.CRACK_TELEGRAPH, 0, target);
+			} else startMelee(swingVariant() + 1, target);
+			return;
+		}
+		if (elapsed >= meleeLength()) {
+			nextMelee = tickCount + (enraged() ? 7 : 14);
+			finishAction();
+		}
+	}
+	private void telegraph(ServerLevel level, int elapsed) {
+		if (elapsed % 3 != 0) return;
+		for (int i = 0; i < 12; i++) {
+			double a = i * Math.PI / 6, r = state() == State.CRACK_TELEGRAPH ? 2.5 : 1.5;
+			level.sendParticles(ParticleTypes.SMOKE, attackPoint.x + Math.cos(a)*r, attackPoint.y + 0.1,
+				attackPoint.z + Math.sin(a)*r, 1, 0, 0.02, 0, 0);
+		}
+	}
+	private void heldRock(ServerLevel level) {
+		Vec3 hand = throwingHand();
+		level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState()),
+			hand.x, hand.y, hand.z, 6, 0.2, 0.2, 0.2, 0);
+	}
+	private Vec3 throwingHand() {
+		double a = Math.toRadians(attackYaw);
+		return position().add(-Math.sin(a)*0.5 + Math.cos(a)*1.2, 3.7, Math.cos(a)*0.5 + Math.sin(a)*1.2);
+	}
+	private void groundImpact(ServerLevel level, double radius) {
+		level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DIRT.defaultBlockState()),
+			getX(), getY()+0.1, getZ(), 24, radius, 0.15, radius, 0.08);
 	}
 	private void chooseTarget(ServerLevel level) {
 		threat.entrySet().removeIf(e -> !e.getKey().isAlive() || e.getKey().level() != level || tickCount - e.getValue().lastHit > 200);
@@ -215,12 +411,11 @@ public final class DaiGuiEntity extends Monster {
 			prepare(State.PILLAR_TELEGRAPH, 1, target); return;
 		}
 		if (distance < 18 && tickCount >= nextMelee) {
-				entityData.set(SWING_VARIANT, (swingVariant() + 1) % 3);
-			nextMelee = tickCount + (enraged() ? ENRAGED_MELEE_INTERVAL : BASE_MELEE_INTERVAL);
-			enter(State.MELEE_SWING);
-			playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.5f, 0.7f);
+			comboStep = 0;
+			startMelee(getRandom().nextFloat() < 0.25f ? 2 : 0, target);
 			return;
 		}
+		getLookControl().setLookAt(target, 20, 15);
 		getNavigation().moveTo(target, 1.15);
 	}
 	private void prepare(State state, int index, LivingEntity target) {
@@ -260,8 +455,8 @@ public final class DaiGuiEntity extends Monster {
 	}
 	private void executeRock(ServerLevel level) {
 		if (attackTarget == null || !attackTarget.isAlive() || distanceToSqr(attackTarget) > 40 * 40) return;
-		rockPosition = position().add(0, 3.5, 0);
-		Vec3 aim = attackTarget.position().add(0, attackTarget.getBbHeight() * 0.5, 0).subtract(rockPosition);
+		rockPosition = throwingHand();
+		Vec3 aim = attackPoint.add(0, attackTarget.getBbHeight() * 0.5, 0).subtract(rockPosition);
 		rockVelocity = aim.normalize().scale(1.35);
 		rockTicks = Math.min(45, (int)Math.ceil(aim.length() / 1.35) + 4);
 		playSound(SoundEvents.STONE_BREAK, 1.6f, 0.55f);
@@ -271,6 +466,7 @@ public final class DaiGuiEntity extends Monster {
 		rockTicks--;
 		Vec3 previous = rockPosition;
 		rockPosition = rockPosition.add(rockVelocity);
+
 		level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState()),
 			rockPosition.x, rockPosition.y, rockPosition.z, 18, 0.34, 0.34, 0.34, 0.01);
 		for (LivingEntity candidate : level.getEntitiesOfClass(LivingEntity.class,
@@ -294,6 +490,7 @@ public final class DaiGuiEntity extends Monster {
 			e -> e != this && (e instanceof Player || threat.containsKey(e)))) strike(level, entity, SKILL_DAMAGE, true);
 	}
 	private void finishBurrow(ServerLevel level) {
+
 		Vec3 center = position();
 		boolean found = false;
 		for (int radius = 0; radius <= 4 && !found; radius++) {
@@ -315,9 +512,6 @@ public final class DaiGuiEntity extends Monster {
 		pendingDeathDrops.add(new ItemStack(DaiGuiContent.HORN));
 		pendingDeathDrops.add(new ItemStack(DaiGuiContent.KUN_FRAGMENT, 1 + getRandom().nextInt(2)));
 		pendingDeathDrops.add(new ItemStack(DaiGuiContent.EARTH_CORE_CRYSTAL, 2 + getRandom().nextInt(3)));
-		int hide = getRandom().nextInt(3);
-		if (hide > 0) pendingDeathDrops.add(new ItemStack(DaiGuiContent.THICK_HIDE, hide));
-		if (getRandom().nextFloat() < 0.12f) pendingDeathDrops.add(new ItemStack(DaiGuiContent.SKIRT_FRAGMENT));
 		if (getRandom().nextFloat() < 0.04f) pendingDeathDrops.add(new ItemStack(DaiGuiContent.CORE));
 	}
 	@Override public void die(DamageSource source) {
@@ -328,19 +522,24 @@ public final class DaiGuiEntity extends Monster {
 		getNavigation().stop();
 	}
 	@Override protected void tickDeath() {
+		++deathTime;
 		if (level() instanceof ServerLevel server) {
 			if (deathTime % 4 == 0) server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,
 				Blocks.STONE.defaultBlockState()), getX(), getY() + 2.0 - deathTime * 0.08, getZ(),
 					14, 1.0, 1.2, 1.0, 0.08);
-			if (deathTime == 18) {
+			if (deathTime == DEATH_IMPACT) {
 				server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DIRT.defaultBlockState()),
 					getX(), getY() + 0.2, getZ(), 90, 1.1, 0.25, 1.1, 0.16);
 				playSound(SoundEvents.GRAVEL_BREAK, 2.5f, 0.5f);
 				for (ItemStack stack : pendingDeathDrops) spawnAtLocation(server, stack);
 				pendingDeathDrops.clear();
 			}
+			if (deathTime >= DEATH_LENGTH && !isRemoved()) {
+				KunArenaManager.deathFinished(server,this);
+				server.broadcastEntityEvent(this, (byte)60);
+				remove(RemovalReason.KILLED);
+			}
 		}
-		super.tickDeath();
 	}
 	@Override protected SoundEvent getAmbientSound() { return SoundEvents.RAVAGER_AMBIENT; }
 	@Override protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.RAVAGER_HURT; }

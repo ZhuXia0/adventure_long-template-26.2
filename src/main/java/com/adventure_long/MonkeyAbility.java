@@ -21,6 +21,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
 import net.minecraft.world.entity.player.Player;
 
@@ -57,6 +59,16 @@ public final class MonkeyAbility implements TalismanAbility {
 		return id == null ? null : BuiltInRegistries.ENTITY_TYPE.getValue(id);
 	}
 
+	/**
+	 * True when {@code player} currently wears the same creature shape as {@code other}, which is what
+	 * makes a morphed player read as a member of that species instead of a player-shaped target.
+	 */
+	public static boolean wearsFormOf(Player player, Entity other) {
+		if (player == null || other == null || player == other) return false;
+		var type = form(player);
+		return type != null && type == other.getType();
+	}
+
 	public static EntityType<?> traitForm(Player player) {
 		return player.isAlive() && !player.isSpectator()
 			&& (player.getMainHandItem().is(TalismanItems.MONKEY_TALISMAN)
@@ -81,6 +93,15 @@ public final class MonkeyAbility implements TalismanAbility {
 		else player.setAttached(FORM, id);
 		player.refreshDimensions();
 		RoosterAbility.reconcileFlight(player);
+		if (id != null) dropAggro(player);
+	}
+
+	/** Drops targets that a mob locked onto before the player put on this shape. */
+	private static void dropAggro(ServerPlayer player) {
+		var area = player.getBoundingBox().inflate(48.0);
+		for (var mob : player.level().getEntitiesOfClass(Mob.class, area, mob -> mob.getTarget() == player)) {
+			mob.setTarget(null);
+		}
 	}
 
 	private static void restore(ServerPlayer player) {

@@ -1,0 +1,19 @@
+{
+  "end_shape": "square",
+  "sides": {
+    "upper": 4,
+    "lower": 4
+  },
+  "end_trigrams": {
+    "top": 4,
+    "bottom": 4
+  },
+  "mid_width": 10.8,
+  "end_width": 5.2043081021400175,
+  "slope_degrees": 25,
+  "cubes": 260,
+  "native_atlas": [
+    2048,
+    2048
+  ]
+}

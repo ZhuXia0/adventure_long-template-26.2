@@ -3,7 +3,7 @@
 	"id": "adventure_long",
 	"version": "${version}",
 	"name": "成龙历险记",
-	"description": "探索世界，寻找《成龙历险记》中的十二枚符咒。",
+	"description": "1.1 · 地魁出世：探索沙漠坤位地宫，以潘库宝盒开启坤门，挑战地魁，打造花之魔气与不死神明装备，寻找十二枚符咒。",
 	"authors": [
 		"ZhuXia0"
 	],
@@ -36,6 +36,7 @@
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.2",
 		"java": ">=25",
-		"fabric-api": "*"
+		"fabric-api": "*",
+		"geckolib": ">=${geckolib_version} <5.6"
 	}
 }

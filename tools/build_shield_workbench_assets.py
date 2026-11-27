@@ -1,7 +1,12 @@
 from pathlib import Path
 import json
 import math
+import sys
+
 from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_shield_plate_texture import build as build_shield_plate
 
 root = Path(__file__).resolve().parents[1] / 'src/main/resources'
 SHIELD_RECIPE_MATERIAL = 'minecraft:gold_ingot'
@@ -24,22 +29,22 @@ for angle in range(0, 360, 45):
     d.point((round(x), round(y)), fill='#fff0a6')
 d.ellipse((6, 6, 9, 9), fill='#fff0a6', outline='#a76814')
 texture.save(assets / 'textures/item/ludwig_golden_shield.png')
-write(assets / 'models/item/ludwig_golden_shield.json', {
-    'parent': 'minecraft:item/handheld',
-    'textures': {'layer0': 'adventure_long:item/ludwig_golden_shield'}
-})
-write(assets / 'models/item/ludwig_golden_shield_blocking.json', {
-    'parent': 'minecraft:item/handheld',
-    'textures': {'layer0': 'adventure_long:item/ludwig_golden_shield'},
-    'display': {
-        'firstperson_righthand': {'rotation': [0, -90, 0], 'translation': [2, 1, 0], 'scale': [1.4, 1.4, 1.4]},
-        'firstperson_lefthand': {'rotation': [0, 90, 0], 'translation': [-2, 1, 0], 'scale': [1.4, 1.4, 1.4]}
+# The shield's plate geometry and its vanilla display transforms are hand authored in
+# models/item/ludwig_golden_shield*.json; only the plate texture is generated.
+# tools/build_shield_plate_texture.py owns the UV layout those models point at.
+build_shield_plate()
+def shield_model(blocking):
+    suffix = '_blocking' if blocking else ''
+    return {
+        'type': 'minecraft:condition', 'property': 'minecraft:has_component',
+        'component': 'adventure_long:bound_talisman',
+        'on_true': {'type': 'minecraft:model', 'model': f'adventure_long:item/ludwig_golden_shield_rooster{suffix}'},
+        'on_false': {'type': 'minecraft:model', 'model': f'adventure_long:item/ludwig_golden_shield{suffix}'},
     }
-})
+
 write(assets / 'items/ludwig_golden_shield.json', {'model': {
     'type': 'minecraft:condition', 'property': 'minecraft:using_item',
-    'on_true': {'type': 'minecraft:model', 'model': 'adventure_long:item/ludwig_golden_shield_blocking'},
-    'on_false': {'type': 'minecraft:model', 'model': 'adventure_long:item/ludwig_golden_shield'}
+    'on_true': shield_model(True), 'on_false': shield_model(False),
 }})
 
 side = Image.new('RGBA', (16, 16), '#4a3322')
@@ -108,3 +113,8 @@ for language, entries in translations.items():
     current = json.loads(path.read_text(encoding='utf-8-sig'))
     current.update(entries)
     write(path, current)
+
+# Keep the high-resolution block and smithing-style screen art after the
+# legacy metadata/recipe generation above.
+import runpy
+runpy.run_path(str(Path(__file__).with_name('refine_workbench_dai_gui_art.py')), run_name='__main__')

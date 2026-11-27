@@ -184,7 +184,7 @@ public final class RoosterAbility implements TalismanAbility {
 		LIFTED.put(target, new Lift(player, level, Math.min(target.getY() + MAX_RISE,
 			level.getMaxY() - target.getBbHeight() - 0.05), until));
 		NEXT_LIFT.put(player, player.tickCount + 60);
-		player.getCooldowns().addCooldown(player.getItemInHand(context.hand()), 60);
+		player.getCooldowns().addCooldown(TalismanContext.cooldownStack(player, TalismanItems.ROOSTER_TALISMAN, context.hand()), 60);
 		Vec3 motion = target.getDeltaMovement();
 		target.setDeltaMovement(motion.x, velocity, motion.z);
 		target.hurtMarked = true;

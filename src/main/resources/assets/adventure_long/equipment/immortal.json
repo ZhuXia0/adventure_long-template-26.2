@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "adventure_long:immortal"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "adventure_long:immortal"
+      }
+    ]
+  }
+}

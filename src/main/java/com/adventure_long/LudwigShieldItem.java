@@ -1,5 +1,7 @@
 package com.adventure_long;
 
+import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
 import net.minecraft.core.Registry;
@@ -11,6 +13,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -20,6 +24,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -33,8 +38,18 @@ public final class LudwigShieldItem extends ShieldItem {
 		new LudwigShieldItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ID))
 			.durability(DURABILITY).enchantable(1).repairable(REPAIR_MATERIAL)
 			.equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.OFFHAND)
-			.delayedComponent(DataComponents.BLOCKS_ATTACKS, provider -> Items.SHIELD.components().get(DataComponents.BLOCKS_ATTACKS))
-			.delayedComponent(DataComponents.BREAK_SOUND, provider -> Items.SHIELD.components().get(DataComponents.BREAK_SOUND))));
+			// Copying Items.SHIELD.components() here would read a holder that is not bound yet
+			// (item components are only bound after every initializer ran), which crashed the
+			// server resource reload and left world creation hanging. Rebuild the vanilla numbers
+			// instead, taking the damage-type tag from the initializer's lookup provider.
+			.delayedComponent(DataComponents.BLOCKS_ATTACKS, provider -> new BlocksAttacks(
+				0.25F, 1.0F,
+				List.of(new BlocksAttacks.DamageReduction(90.0F, Optional.empty(), 0.0F, 1.0F)),
+				new BlocksAttacks.ItemDamageFunction(3.0F, 1.0F, 1.0F),
+				Optional.of(provider.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)),
+				Optional.of(SoundEvents.SHIELD_BLOCK),
+				Optional.of(SoundEvents.SHIELD_BREAK)))
+			.component(DataComponents.BREAK_SOUND, SoundEvents.SHIELD_BREAK)));
 
 	private LudwigShieldItem(Properties properties) { super(properties); }
 	public static void register() { }

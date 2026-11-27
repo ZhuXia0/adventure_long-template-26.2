@@ -3,12 +3,18 @@
     "type": "minecraft:condition",
     "property": "minecraft:using_item",
     "on_true": {
-      "type": "minecraft:model",
-      "model": "adventure_long:item/ludwig_golden_shield_blocking"
+      "type": "minecraft:condition",
+      "property": "minecraft:has_component",
+      "component": "adventure_long:bound_talisman",
+      "on_true": {"type": "minecraft:model", "model": "adventure_long:item/ludwig_golden_shield_rooster_blocking"},
+      "on_false": {"type": "minecraft:model", "model": "adventure_long:item/ludwig_golden_shield_blocking"}
     },
     "on_false": {
-      "type": "minecraft:model",
-      "model": "adventure_long:item/ludwig_golden_shield"
+      "type": "minecraft:condition",
+      "property": "minecraft:has_component",
+      "component": "adventure_long:bound_talisman",
+      "on_true": {"type": "minecraft:model", "model": "adventure_long:item/ludwig_golden_shield_rooster"},
+      "on_false": {"type": "minecraft:model", "model": "adventure_long:item/ludwig_golden_shield"}
     }
   }
 }

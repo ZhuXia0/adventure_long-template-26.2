@@ -3,7 +3,7 @@
 	"package": "com.adventure_long.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"ExampleMixin",
+		"ImmortalEffectAccessor",
 		"OxMiningProgressMixin",
 		"OxBreakDropsMixin",
 		"OxBreakDropsMixin$Spawn",
@@ -21,6 +21,7 @@
 		"MonkeyBodyMixin",
 		"MonkeyBodyMixin$Traits",
 		"MonkeyBodyMixin$Climbing",
+		"MonkeyTargetingMixin",
 		"TalismanHuntMixins$Chest",
 		"TalismanHuntMixins$Vault",
 		"TalismanHuntMixins$Dragon",

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "L L",
+    "O O"
+  ],
+  "key": {
+    "L": "minecraft:lapis_lazuli",
+    "O": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "adventure_long:immortal_boots",
+    "count": 1
+  }
+}

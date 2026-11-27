@@ -3,6 +3,8 @@
 	"package": "com.adventure_long.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"TalismanSelectionMixin",
+		"BandolierUseMixin",
 		"ExampleClientMixin",
 		"TalismanCooldownMixin",
 		"PigUseInputMixin",
