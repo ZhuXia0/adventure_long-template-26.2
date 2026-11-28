@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "adventure_long:block/gen_stone"
+    }
+  }
+}

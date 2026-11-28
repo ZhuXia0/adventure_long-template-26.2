@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "adventure_long:dai_gui_core"
+    },
+    "title": {
+      "translate": "advancement.adventure_long.demons.defeat_dai_gui.title"
+    },
+    "description": {
+      "translate": "advancement.adventure_long.demons.defeat_dai_gui.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "defeated": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "minecraft:entity_type": "adventure_long:dai_gui"
+        }
+      }
+    }
+  },
+  "parent": "adventure_long:demons/summon_dai_gui"
+}

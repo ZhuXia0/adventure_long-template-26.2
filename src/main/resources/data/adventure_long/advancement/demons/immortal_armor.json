@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "id": "adventure_long:immortal_chestplate"
+    },
+    "title": {
+      "translate": "advancement.adventure_long.demons.immortal_armor.title"
+    },
+    "description": {
+      "translate": "advancement.adventure_long.demons.immortal_armor.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "immortal_helmet": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "adventure_long:immortal_helmet"
+      }
+    },
+    "immortal_chestplate": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "adventure_long:immortal_chestplate"
+      }
+    },
+    "immortal_leggings": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "adventure_long:immortal_leggings"
+      }
+    },
+    "immortal_boots": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "adventure_long:immortal_boots"
+      }
+    }
+  },
+  "parent": "adventure_long:demons/root",
+  "requirements": [
+    [
+      "immortal_helmet"
+    ],
+    [
+      "immortal_chestplate"
+    ],
+    [
+      "immortal_leggings"
+    ],
+    [
+      "immortal_boots"
+    ]
+  ]
+}

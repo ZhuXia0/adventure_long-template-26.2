@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "adventure_long:panku_box"
+    },
+    "title": {
+      "translate": "advancement.adventure_long.demons.root.title"
+    },
+    "description": {
+      "translate": "advancement.adventure_long.demons.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  },
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "adventure_long:panku_box"
+      }
+    }
+  }
+}

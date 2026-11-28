@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:ender_dragon",
+    "minecraft:wither",
+    "adventure_long:dai_gui",
+    "adventure_long:po_kong"
+  ]
+}

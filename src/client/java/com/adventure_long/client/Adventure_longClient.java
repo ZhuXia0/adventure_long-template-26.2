@@ -24,6 +24,8 @@ public class Adventure_longClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		AbilityEffectsClient.register();
+		DrumDemonChiRenderer.register();
+		if(Boolean.getBoolean("adventure_long.clientSmokeTest"))DrumClientSmokeTest.register();
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(
             com.adventure_long.PankuMechanismBlock.TYPE,PankuMechanismRenderer::new);
 		KeyMapping.Category talismanKeys = KeyMapping.Category.register(Adventure_long.id("adventure_long"));
@@ -35,6 +37,7 @@ public class Adventure_longClient implements ClientModInitializer {
 		MenuScreens.register(BandolierMenu.TYPE, BandolierScreen::new);
 		MenuScreens.register(TalismanWorkbenchMenu.TYPE, TalismanWorkbenchScreen::new);
 		EntityRenderers.register(DaiGuiContent.DAI_GUI, DaiGuiRenderer::new);
+		EntityRenderers.register(com.adventure_long.PoKongContent.PO_KONG, PoKongRenderer::new);
 		KeyMapping key = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 			"key.adventure_long.open_bandolier", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B,
 			talismanKeys));

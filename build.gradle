@@ -17,6 +17,20 @@ tasks.register('verifyDaiGuiResources', JavaExec) {
 	args projectDir.absolutePath
 }
 
+tasks.register('compilePoKongVerification', JavaCompile) {
+	source = fileTree('tools/verification') { include 'PoKongAssetCheck.java' }
+	classpath = sourceSets.main.runtimeClasspath + sourceSets.client.runtimeClasspath
+	destinationDirectory = layout.buildDirectory.dir('verification/pokong-classes')
+	options.release = 25
+}
+
+tasks.register('verifyPoKongResources', JavaExec) {
+	dependsOn 'compilePoKongVerification', 'clientClasses'
+	classpath = files(layout.buildDirectory.dir('verification/pokong-classes')) + sourceSets.main.runtimeClasspath + sourceSets.client.runtimeClasspath
+	mainClass = 'PoKongAssetCheck'
+	args projectDir.absolutePath
+}
+
 repositories {
 	exclusiveContent {
 		forRepository { maven { url = 'https://api.modrinth.com/maven' } }
@@ -31,6 +45,14 @@ repositories {
 
 loom {
 	splitEnvironmentSourceSets()
+	if (project.hasProperty('clientSmokeTest')) {
+		runs {
+			client {
+				vmArg '-Dadventure_long.clientSmokeTest=true'
+				runDir 'run-client-smoke'
+			}
+		}
+	}
 
 	mods {
 		"adventure_long" {

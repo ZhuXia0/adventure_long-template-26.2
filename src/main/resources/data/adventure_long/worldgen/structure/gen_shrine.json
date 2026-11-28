@@ -1,0 +1,7 @@
+{
+  "type": "adventure_long:gen_shrine",
+  "biomes": "#adventure_long:has_structure/gen_shrine",
+  "step": "top_layer_modification",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

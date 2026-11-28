@@ -27,8 +27,14 @@ public final class PankuBoxItem extends Item {
         return level.getBlockState(pos).is(KunSummoningBlocks.KUN_STONE) || level.getBlockState(pos).is(Blocks.LODESTONE);
     }
     private static InteractionResult onUseBlock(Player player,Level level,InteractionHand hand,net.minecraft.world.phys.BlockHitResult hit) {
-        if(hand!=InteractionHand.MAIN_HAND || !player.getItemInHand(hand).is(ITEM) || !isCore(level,hit.getBlockPos()))
+        if(hand!=InteractionHand.MAIN_HAND || !player.getItemInHand(hand).is(ITEM))
             return InteractionResult.PASS;
+        if (level.getBlockState(hit.getBlockPos()).is(PoKongContent.GEN_STONE)) {
+            if (level instanceof ServerLevel server) return PoKongSummoning.activate(server, hit.getBlockPos(), player)
+                ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+            return InteractionResult.SUCCESS;
+        }
+        if(!isCore(level,hit.getBlockPos())) return InteractionResult.PASS;
         if(level instanceof ServerLevel server)
             return KunArenaManager.activate(server,hit.getBlockPos(),player)?InteractionResult.SUCCESS:InteractionResult.FAIL;
         return InteractionResult.SUCCESS;

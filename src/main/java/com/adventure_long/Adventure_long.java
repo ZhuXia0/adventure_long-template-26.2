@@ -17,9 +17,16 @@ public class Adventure_long implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		// Both sides need the same range for real health and synchronized attributes.
+		var health = (net.minecraft.world.entity.ai.attributes.RangedAttribute)
+			net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH.value();
+		((com.adventure_long.mixin.MaxHealthAttributeAccessor) health)
+			.adventureLong$setMaxValue(Math.max(health.getMaxValue(), PoKongEntity.MAX_HEALTH));
 		KunSummoningBlocks.register();
+		PoKongContent.register();
 		PankuBoxItem.register();
 		FlowerDemonChiItem.register();
+		DrumDemonChiItem.register();
 		ImmortalArmor.register();
 		PankuMechanismBlock.register();
 		TalismanConfig.load();
@@ -43,6 +50,7 @@ public class Adventure_long implements ModInitializer {
 		TalismanAdvancements.register();
 		DaiGuiContent.register();
 		com.adventure_long.worldgen.KunPalaceStructure.register();
+		com.adventure_long.worldgen.GenShrineStructure.register();
 		com.adventure_long.arena.KunArenaManager.register();
 	}
 

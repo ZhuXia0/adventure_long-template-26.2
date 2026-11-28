@@ -22,7 +22,7 @@
   "elements": [
     {
       "name": "body_0",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         0
@@ -33,14 +33,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -13,
-        47,
-        -8
+        -13.015,
+        46.985,
+        -8.015
       ],
       "to": [
-        13,
-        59,
-        10
+        13.015,
+        59.015,
+        10.015
       ],
       "origin": [
         0,
@@ -108,7 +108,7 @@
     },
     {
       "name": "body_1",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         0
@@ -119,14 +119,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -11,
-        39,
-        -7
+        -11.0152,
+        38.9848,
+        -7.0152
       ],
       "to": [
-        11,
-        47,
-        9
+        11.0152,
+        47.0152,
+        9.0152
       ],
       "origin": [
         0,
@@ -194,7 +194,7 @@
     },
     {
       "name": "body_2",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -205,14 +205,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -7,
-        29,
-        -6
+        -7.0154,
+        28.9846,
+        -6.0154
       ],
       "to": [
-        7,
-        39,
-        8
+        7.0154,
+        39.0154,
+        8.0154
       ],
       "origin": [
         0,
@@ -280,7 +280,7 @@
     },
     {
       "name": "body_3",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -291,14 +291,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -11,
-        53,
-        4
+        -11.0156,
+        52.9844,
+        3.9844
       ],
       "to": [
-        11,
-        62,
-        13
+        11.0156,
+        62.0156,
+        13.0156
       ],
       "origin": [
         0,
@@ -366,7 +366,7 @@
     },
     {
       "name": "body_4",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -377,14 +377,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -9,
-        49,
-        11
+        -9.0158,
+        48.9842,
+        10.9842
       ],
       "to": [
-        9,
-        61,
-        18
+        9.0158,
+        61.0158,
+        18.0158
       ],
       "origin": [
         0,
@@ -452,7 +452,7 @@
     },
     {
       "name": "body_5",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -463,14 +463,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -7,
-        42,
-        14
+        -7.016,
+        41.984,
+        13.984
       ],
       "to": [
-        7,
-        52,
-        19
+        7.016,
+        52.016,
+        19.016
       ],
       "origin": [
         0,
@@ -538,7 +538,7 @@
     },
     {
       "name": "body_6",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -549,14 +549,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -5,
-        35,
-        12
+        -5.0162,
+        34.9838,
+        11.9838
       ],
       "to": [
-        5,
-        42,
-        16
+        5.0162,
+        42.0162,
+        16.0162
       ],
       "origin": [
         0,
@@ -624,7 +624,7 @@
     },
     {
       "name": "body_7",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         0
@@ -635,14 +635,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        12,
-        54,
-        -8
+        11.9836,
+        53.9836,
+        -8.0164
       ],
       "to": [
-        20,
-        61,
-        12
+        20.0164,
+        61.0164,
+        12.0164
       ],
       "origin": [
         0,
@@ -710,7 +710,7 @@
     },
     {
       "name": "body_8",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -721,14 +721,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        12,
-        50,
-        -8
+        11.9834,
+        49.9834,
+        -8.0166
       ],
       "to": [
-        20,
-        55,
-        11
+        20.0166,
+        55.0166,
+        11.0166
       ],
       "origin": [
         0,
@@ -796,7 +796,7 @@
     },
     {
       "name": "body_9",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         0
@@ -807,14 +807,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        19,
-        50,
-        -6
+        18.9832,
+        49.9832,
+        -6.0168
       ],
       "to": [
-        22,
-        59,
-        11
+        22.0168,
+        59.0168,
+        11.0168
       ],
       "origin": [
         0,
@@ -882,7 +882,7 @@
     },
     {
       "name": "body_10",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         0
@@ -893,14 +893,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -20,
-        54,
-        -8
+        -20.017,
+        53.983,
+        -8.017
       ],
       "to": [
-        -12,
-        61,
-        12
+        -11.983,
+        61.017,
+        12.017
       ],
       "origin": [
         0,
@@ -968,7 +968,7 @@
     },
     {
       "name": "body_11",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -979,14 +979,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -20,
-        50,
-        -8
+        -20.0172,
+        49.9828,
+        -8.0172
       ],
       "to": [
-        -12,
-        55,
-        11
+        -11.9828,
+        55.0172,
+        11.0172
       ],
       "origin": [
         0,
@@ -1054,7 +1054,7 @@
     },
     {
       "name": "body_12",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         0
@@ -1065,14 +1065,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -22,
-        50,
-        -6
+        -22.0174,
+        49.9826,
+        -6.0174
       ],
       "to": [
-        -19,
-        59,
-        11
+        -18.9826,
+        59.0174,
+        11.0174
       ],
       "origin": [
         0,
@@ -1140,7 +1140,7 @@
     },
     {
       "name": "body_13",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -1151,14 +1151,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        13,
-        45,
-        -7
+        12.9824,
+        44.9824,
+        -7.0176
       ],
       "to": [
-        18,
-        58,
-        9
+        18.0176,
+        58.0176,
+        9.0176
       ],
       "origin": [
         0,
@@ -1226,7 +1226,7 @@
     },
     {
       "name": "body_14",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -1237,14 +1237,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -18,
-        45,
-        -7
+        -18.0178,
+        44.9822,
+        -7.0178
       ],
       "to": [
-        -13,
-        58,
-        9
+        -12.9822,
+        58.0178,
+        9.0178
       ],
       "origin": [
         0,
@@ -1312,7 +1312,7 @@
     },
     {
       "name": "body_15",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         0
@@ -1323,14 +1323,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -11,
-        48,
-        -13
+        -11.018,
+        47.982,
+        -13.018
       ],
       "to": [
-        -2,
-        57,
-        -8
+        -1.982,
+        57.018,
+        -7.982
       ],
       "origin": [
         0,
@@ -1398,7 +1398,7 @@
     },
     {
       "name": "body_16",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         0
@@ -1409,14 +1409,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        2,
-        48,
-        -13
+        1.9818,
+        47.9818,
+        -13.0182
       ],
       "to": [
-        11,
-        57,
-        -8
+        11.0182,
+        57.0182,
+        -7.9818
       ],
       "origin": [
         0,
@@ -1484,7 +1484,7 @@
     },
     {
       "name": "body_17",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -1495,14 +1495,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -1,
-        48,
-        -14
+        -1.0184,
+        47.9816,
+        -14.0184
       ],
       "to": [
-        1,
-        57,
-        -11
+        1.0184,
+        57.0184,
+        -10.9816
       ],
       "origin": [
         0,
@@ -1570,7 +1570,7 @@
     },
     {
       "name": "body_18",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -1581,14 +1581,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -13,
-        47,
-        -7
+        -13.0186,
+        46.9814,
+        -7.0186
       ],
       "to": [
-        -10,
-        58,
-        9
+        -9.9814,
+        58.0186,
+        9.0186
       ],
       "origin": [
         0,
@@ -1656,7 +1656,7 @@
     },
     {
       "name": "body_19",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -1667,14 +1667,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        10,
-        47,
-        -7
+        9.9812,
+        46.9812,
+        -7.0188
       ],
       "to": [
-        13,
-        58,
-        9
+        13.0188,
+        58.0188,
+        9.0188
       ],
       "origin": [
         0,
@@ -1742,7 +1742,7 @@
     },
     {
       "name": "body_20",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -1753,14 +1753,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -11,
-        46,
-        -12
+        -11.019,
+        45.981,
+        -12.019
       ],
       "to": [
-        11,
-        48,
-        -8
+        11.019,
+        48.019,
+        -7.981
       ],
       "origin": [
         0,
@@ -1828,7 +1828,7 @@
     },
     {
       "name": "body_21",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         0
@@ -1839,14 +1839,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -6,
-        35,
-        -10
+        -6.0192,
+        34.9808,
+        -10.0192
       ],
       "to": [
-        -1,
-        39,
-        -6
+        -0.9808,
+        39.0192,
+        -5.9808
       ],
       "origin": [
         0,
@@ -1914,7 +1914,7 @@
     },
     {
       "name": "body_22",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         0
@@ -1925,14 +1925,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -6,
-        30,
-        -10
+        -6.0194,
+        29.9806,
+        -10.0194
       ],
       "to": [
-        -1,
-        34,
-        -6
+        -0.9806,
+        34.0194,
+        -5.9806
       ],
       "origin": [
         0,
@@ -2000,7 +2000,7 @@
     },
     {
       "name": "body_23",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         0
@@ -2011,14 +2011,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -6,
-        25,
-        -10
+        -6.0196,
+        24.9804,
+        -10.0196
       ],
       "to": [
-        -1,
-        29,
-        -6
+        -0.9804,
+        29.0196,
+        -5.9804
       ],
       "origin": [
         0,
@@ -2086,7 +2086,7 @@
     },
     {
       "name": "body_24",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         0
@@ -2097,14 +2097,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        1,
-        35,
-        -10
+        0.9802,
+        34.9802,
+        -10.0198
       ],
       "to": [
-        6,
-        39,
-        -6
+        6.0198,
+        39.0198,
+        -5.9802
       ],
       "origin": [
         0,
@@ -2172,7 +2172,7 @@
     },
     {
       "name": "body_25",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         0
@@ -2183,14 +2183,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        1,
-        30,
-        -10
+        0.98,
+        29.98,
+        -10.02
       ],
       "to": [
-        6,
-        34,
-        -6
+        6.02,
+        34.02,
+        -5.98
       ],
       "origin": [
         0,
@@ -2258,7 +2258,7 @@
     },
     {
       "name": "body_26",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         0
@@ -2269,14 +2269,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        1,
-        25,
-        -10
+        0.9798,
+        24.9798,
+        -10.0202
       ],
       "to": [
-        6,
-        29,
-        -6
+        6.0202,
+        29.0202,
+        -5.9798
       ],
       "origin": [
         0,
@@ -2344,7 +2344,7 @@
     },
     {
       "name": "body_27",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -2355,14 +2355,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -9,
-        56,
-        7
+        -9.0204,
+        55.9796,
+        6.9796
       ],
       "to": [
-        -1,
-        63,
-        13
+        -0.9796,
+        63.0204,
+        13.0204
       ],
       "origin": [
         0,
@@ -2430,7 +2430,7 @@
     },
     {
       "name": "body_28",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         256
@@ -2441,14 +2441,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        1,
-        56,
-        7
+        0.9794,
+        55.9794,
+        6.9794
       ],
       "to": [
-        7,
-        63,
-        13
+        7.0206,
+        63.0206,
+        13.0206
       ],
       "origin": [
         0,
@@ -2516,7 +2516,7 @@
     },
     {
       "name": "body_29",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         256
@@ -2527,14 +2527,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -13,
-        51,
-        9
+        -13.0208,
+        50.9792,
+        8.9792
       ],
       "to": [
-        -8,
-        57,
-        13
+        -7.9792,
+        57.0208,
+        13.0208
       ],
       "origin": [
         0,
@@ -2602,7 +2602,7 @@
     },
     {
       "name": "body_30",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -2613,14 +2613,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        8,
-        51,
-        9
+        7.979,
+        50.979,
+        8.979
       ],
       "to": [
-        13,
-        57,
-        13
+        13.021,
+        57.021,
+        13.021
       ],
       "origin": [
         0,
@@ -2688,7 +2688,7 @@
     },
     {
       "name": "body_31",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -2699,14 +2699,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -8,
-        24,
-        -9
+        -8.0212,
+        23.9788,
+        -9.0212
       ],
       "to": [
-        8,
-        29,
-        10
+        8.0212,
+        29.0212,
+        10.0212
       ],
       "origin": [
         0,
@@ -2774,7 +2774,7 @@
     },
     {
       "name": "body_32",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         256
@@ -2785,14 +2785,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -8,
-        20,
-        -6
+        -8.0214,
+        19.9786,
+        -6.0214
       ],
       "to": [
-        8,
-        24,
-        8
+        8.0214,
+        24.0214,
+        8.0214
       ],
       "origin": [
         0,
@@ -2860,7 +2860,7 @@
     },
     {
       "name": "body_33",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -2871,14 +2871,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -6,
-        27,
-        -10
+        -6.0216,
+        26.9784,
+        -10.0216
       ],
       "to": [
-        -5,
-        28,
-        -9
+        -4.9784,
+        28.0216,
+        -8.9784
       ],
       "origin": [
         0,
@@ -2946,7 +2946,7 @@
     },
     {
       "name": "body_34",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -2957,14 +2957,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -2,
-        27,
-        -10
+        -2.0218,
+        26.9782,
+        -10.0218
       ],
       "to": [
-        -1,
-        28,
-        -9
+        -0.9782,
+        28.0218,
+        -8.9782
       ],
       "origin": [
         0,
@@ -3032,7 +3032,7 @@
     },
     {
       "name": "body_35",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -3043,14 +3043,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        2,
-        27,
-        -10
+        1.978,
+        26.978,
+        -10.022
       ],
       "to": [
-        3,
-        28,
-        -9
+        3.022,
+        28.022,
+        -8.978
       ],
       "origin": [
         0,
@@ -3118,7 +3118,7 @@
     },
     {
       "name": "body_36",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -3129,14 +3129,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        5,
-        27,
-        -10
+        4.9778,
+        26.9778,
+        -10.0222
       ],
       "to": [
-        6,
-        28,
-        -9
+        6.0222,
+        28.0222,
+        -8.9778
       ],
       "origin": [
         0,
@@ -3204,7 +3204,7 @@
     },
     {
       "name": "body_37",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -3215,14 +3215,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -14,
-        54,
-        -12
+        -14.0224,
+        53.9776,
+        -12.0224
       ],
       "to": [
-        14,
-        61,
-        -7
+        14.0224,
+        61.0224,
+        -6.9776
       ],
       "origin": [
         0,
@@ -3290,7 +3290,7 @@
     },
     {
       "name": "body_38",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -3301,14 +3301,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -13,
-        52,
-        6
+        -13.0226,
+        51.9774,
+        5.9774
       ],
       "to": [
-        13,
-        62,
-        12
+        13.0226,
+        62.0226,
+        12.0226
       ],
       "origin": [
         0,
@@ -3376,7 +3376,7 @@
     },
     {
       "name": "body_39",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -3387,14 +3387,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        14,
-        43,
-        -8
+        13.9772,
+        42.9772,
+        -8.0228
       ],
       "to": [
-        20,
-        60,
-        12
+        20.0228,
+        60.0228,
+        12.0228
       ],
       "origin": [
         0,
@@ -3462,7 +3462,7 @@
     },
     {
       "name": "body_40",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -3473,14 +3473,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -20,
-        43,
-        -8
+        -20.023,
+        42.977,
+        -8.023
       ],
       "to": [
-        -14,
-        60,
-        12
+        -13.977,
+        60.023,
+        12.023
       ],
       "origin": [
         0,
@@ -3548,7 +3548,7 @@
     },
     {
       "name": "body_41",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -3559,14 +3559,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        14,
-        56,
-        -3
+        13.9768,
+        55.9768,
+        -3.0232
       ],
       "to": [
-        19,
-        62,
-        7
+        19.0232,
+        62.0232,
+        7.0232
       ],
       "origin": [
         0,
@@ -3634,7 +3634,7 @@
     },
     {
       "name": "body_42",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -3645,14 +3645,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -19,
-        56,
-        -3
+        -19.0234,
+        55.9766,
+        -3.0234
       ],
       "to": [
-        -14,
-        62,
-        7
+        -13.9766,
+        62.0234,
+        7.0234
       ],
       "origin": [
         0,
@@ -3720,7 +3720,7 @@
     },
     {
       "name": "body_43",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -3731,14 +3731,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -17,
-        60,
-        -4
+        -17.0236,
+        59.9764,
+        -4.0236
       ],
       "to": [
-        -14,
-        66,
-        0
+        -13.9764,
+        66.0236,
+        0.0236
       ],
       "origin": [
         0,
@@ -3806,7 +3806,7 @@
     },
     {
       "name": "body_44",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -3817,14 +3817,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -10,
-        60,
-        -4
+        -10.0238,
+        59.9762,
+        -4.0238
       ],
       "to": [
-        -7,
-        66,
-        0
+        -6.9762,
+        66.0238,
+        0.0238
       ],
       "origin": [
         0,
@@ -3892,7 +3892,7 @@
     },
     {
       "name": "body_45",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -3903,14 +3903,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        7,
-        60,
-        -4
+        6.976,
+        59.976,
+        -4.024
       ],
       "to": [
-        10,
-        66,
-        0
+        10.024,
+        66.024,
+        0.024
       ],
       "origin": [
         0,
@@ -3978,7 +3978,7 @@
     },
     {
       "name": "body_46",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -3989,14 +3989,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        14,
-        60,
-        -4
+        13.9758,
+        59.9758,
+        -4.0242
       ],
       "to": [
-        17,
-        66,
-        0
+        17.0242,
+        66.0242,
+        0.0242
       ],
       "origin": [
         0,
@@ -4064,7 +4064,7 @@
     },
     {
       "name": "body_47",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -4075,14 +4075,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -8,
-        45,
-        -10
+        -8.0244,
+        44.9756,
+        -10.0244
       ],
       "to": [
-        8,
-        56,
-        -2
+        8.0244,
+        56.0244,
+        -1.9756
       ],
       "origin": [
         0,
@@ -4150,7 +4150,7 @@
     },
     {
       "name": "body_48",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -4161,14 +4161,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        10,
-        47,
-        -10
+        9.9754,
+        46.9754,
+        -10.0246
       ],
       "to": [
-        17,
-        62,
-        0
+        17.0246,
+        62.0246,
+        0.0246
       ],
       "origin": [
         0,
@@ -4236,7 +4236,7 @@
     },
     {
       "name": "body_49",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -4247,14 +4247,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        14,
-        47,
-        -8
+        13.9752,
+        46.9752,
+        -8.0248
       ],
       "to": [
-        20,
-        57,
-        1
+        20.0248,
+        57.0248,
+        1.0248
       ],
       "origin": [
         0,
@@ -4322,7 +4322,7 @@
     },
     {
       "name": "body_50",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -4333,14 +4333,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        17,
-        47,
-        -6
+        16.975,
+        46.975,
+        -6.025
       ],
       "to": [
-        22,
-        53,
-        2
+        22.025,
+        53.025,
+        2.025
       ],
       "origin": [
         0,
@@ -4408,7 +4408,7 @@
     },
     {
       "name": "body_51",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         384
@@ -4419,14 +4419,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        10,
-        62,
-        -9
+        9.9748,
+        61.9748,
+        -9.0252
       ],
       "to": [
-        16,
-        66,
-        -1
+        16.0252,
+        66.0252,
+        -0.9748
       ],
       "origin": [
         0,
@@ -4494,7 +4494,7 @@
     },
     {
       "name": "body_52",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -4505,14 +4505,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -17,
-        47,
-        -10
+        -17.0254,
+        46.9746,
+        -10.0254
       ],
       "to": [
-        -10,
-        62,
-        0
+        -9.9746,
+        62.0254,
+        0.0254
       ],
       "origin": [
         0,
@@ -4580,7 +4580,7 @@
     },
     {
       "name": "body_53",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -4591,14 +4591,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -20,
-        47,
-        -8
+        -20.0256,
+        46.9744,
+        -8.0256
       ],
       "to": [
-        -14,
-        57,
-        1
+        -13.9744,
+        57.0256,
+        1.0256
       ],
       "origin": [
         0,
@@ -4666,7 +4666,7 @@
     },
     {
       "name": "body_54",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -4677,14 +4677,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -22,
-        47,
-        -6
+        -22.0258,
+        46.9742,
+        -6.0258
       ],
       "to": [
-        -17,
-        53,
-        2
+        -16.9742,
+        53.0258,
+        2.0258
       ],
       "origin": [
         0,
@@ -4752,7 +4752,7 @@
     },
     {
       "name": "body_55",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         384
@@ -4763,14 +4763,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -16,
-        62,
-        -9
+        -16.026,
+        61.974,
+        -9.026
       ],
       "to": [
-        -10,
-        66,
-        -1
+        -9.974,
+        66.026,
+        -0.974
       ],
       "origin": [
         0,
@@ -4838,7 +4838,7 @@
     },
     {
       "name": "head_0",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         128
@@ -4849,14 +4849,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -7,
-        60,
-        -24
+        -7.0262,
+        59.9738,
+        -24.0262
       ],
       "to": [
-        7,
-        71,
-        -14
+        7.0262,
+        71.0262,
+        -13.9738
       ],
       "origin": [
         0,
@@ -4924,7 +4924,7 @@
     },
     {
       "name": "head_1",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         128
@@ -4935,14 +4935,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -6,
-        71,
-        -22
+        -6.0264,
+        70.9736,
+        -22.0264
       ],
       "to": [
-        6,
-        73,
-        -14
+        6.0264,
+        73.0264,
+        -13.9736
       ],
       "origin": [
         0,
@@ -5010,7 +5010,7 @@
     },
     {
       "name": "head_2",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -5021,14 +5021,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -4,
-        54,
-        -30
+        -4.0266,
+        53.9734,
+        -30.0266
       ],
       "to": [
-        4,
-        61,
-        -23
+        4.0266,
+        61.0266,
+        -22.9734
       ],
       "origin": [
         0,
@@ -5096,7 +5096,7 @@
     },
     {
       "name": "head_4",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -5107,14 +5107,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -3,
-        59,
-        -31
+        -3.0268,
+        58.9732,
+        -31.0268
       ],
       "to": [
-        3,
-        61,
-        -30
+        3.0268,
+        61.0268,
+        -29.9732
       ],
       "origin": [
         0,
@@ -5182,7 +5182,7 @@
     },
     {
       "name": "head_5",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         384
@@ -5193,14 +5193,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -2,
-        59,
-        -32
+        -2.027,
+        58.973,
+        -32.027
       ],
       "to": [
-        -1,
-        60,
-        -31
+        -0.973,
+        60.027,
+        -30.973
       ],
       "origin": [
         0,
@@ -5268,7 +5268,7 @@
     },
     {
       "name": "head_6",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         384
@@ -5279,14 +5279,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        1,
-        59,
-        -32
+        0.9728,
+        58.9728,
+        -32.0272
       ],
       "to": [
-        2,
-        60,
-        -31
+        2.0272,
+        60.0272,
+        -30.9728
       ],
       "origin": [
         0,
@@ -5354,7 +5354,7 @@
     },
     {
       "name": "head_7",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -5365,14 +5365,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -7,
-        64,
-        -25
+        -7.0274,
+        63.9726,
+        -25.0274
       ],
       "to": [
-        7,
-        67,
-        -22
+        7.0274,
+        67.0274,
+        -21.9726
       ],
       "origin": [
         0,
@@ -5440,7 +5440,7 @@
     },
     {
       "name": "head_8",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         128
@@ -5451,14 +5451,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -5,
-        67,
-        -24
+        -5.0276,
+        66.9724,
+        -24.0276
       ],
       "to": [
-        5,
-        72,
-        -23
+        5.0276,
+        72.0276,
+        -22.9724
       ],
       "origin": [
         0,
@@ -5526,7 +5526,7 @@
     },
     {
       "name": "head_9",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         128
@@ -5537,14 +5537,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -7,
-        65,
-        -26
+        -7.0278,
+        64.9722,
+        -26.0278
       ],
       "to": [
-        7,
-        66,
-        -25
+        7.0278,
+        66.0278,
+        -24.9722
       ],
       "origin": [
         0,
@@ -5612,7 +5612,7 @@
     },
     {
       "name": "head_10",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         384
@@ -5623,14 +5623,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -7,
-        64,
-        -25
+        -7.028,
+        63.972,
+        -25.028
       ],
       "to": [
-        7,
-        65,
-        -24
+        7.028,
+        65.028,
+        -23.972
       ],
       "origin": [
         0,
@@ -5698,7 +5698,7 @@
     },
     {
       "name": "head_11",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -5709,14 +5709,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -1,
-        66,
-        -26
+        -1.0282,
+        65.9718,
+        -26.0282
       ],
       "to": [
-        1,
-        71,
-        -25
+        1.0282,
+        71.0282,
+        -24.9718
       ],
       "origin": [
         0,
@@ -5784,7 +5784,7 @@
     },
     {
       "name": "head_12",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         128
@@ -5795,14 +5795,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -1,
-        71,
-        -26
+        -1.0284,
+        70.9716,
+        -26.0284
       ],
       "to": [
-        1,
-        73,
-        -25
+        1.0284,
+        73.0284,
+        -24.9716
       ],
       "origin": [
         0,
@@ -5870,7 +5870,7 @@
     },
     {
       "name": "head_13",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         384
@@ -5881,14 +5881,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -7,
-        61,
-        -25
+        -7.0286,
+        60.9714,
+        -25.0286
       ],
       "to": [
-        -3,
-        64,
-        -24
+        -2.9714,
+        64.0286,
+        -23.9714
       ],
       "origin": [
         0,
@@ -5956,7 +5956,7 @@
     },
     {
       "name": "head_14",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         384
@@ -5967,14 +5967,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        3,
-        61,
-        -25
+        2.9712,
+        60.9712,
+        -25.0288
       ],
       "to": [
-        7,
-        64,
-        -24
+        7.0288,
+        64.0288,
+        -23.9712
       ],
       "origin": [
         0,
@@ -6042,7 +6042,7 @@
     },
     {
       "name": "head_15",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         384
@@ -6053,14 +6053,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -6,
-        63,
-        -26
+        -6.029,
+        62.971,
+        -26.029
       ],
       "to": [
-        -3,
-        64,
-        -25
+        -2.971,
+        64.029,
+        -24.971
       ],
       "origin": [
         0,
@@ -6128,7 +6128,7 @@
     },
     {
       "name": "head_16",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         384
@@ -6139,14 +6139,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -6,
-        62,
-        -26
+        -6.0292,
+        61.9708,
+        -26.0292
       ],
       "to": [
-        -2,
-        63,
-        -25
+        -1.9708,
+        63.0292,
+        -24.9708
       ],
       "origin": [
         0,
@@ -6214,7 +6214,7 @@
     },
     {
       "name": "head_17",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         384
@@ -6225,14 +6225,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -3,
-        61,
-        -26
+        -3.0294,
+        60.9706,
+        -26.0294
       ],
       "to": [
-        -2,
-        62,
-        -25
+        -1.9706,
+        62.0294,
+        -24.9706
       ],
       "origin": [
         0,
@@ -6300,7 +6300,7 @@
     },
     {
       "name": "head_18",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         384
@@ -6311,14 +6311,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        3,
-        63,
-        -26
+        2.9704,
+        62.9704,
+        -26.0296
       ],
       "to": [
-        6,
-        64,
-        -25
+        6.0296,
+        64.0296,
+        -24.9704
       ],
       "origin": [
         0,
@@ -6386,7 +6386,7 @@
     },
     {
       "name": "head_19",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         384
@@ -6397,14 +6397,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        2,
-        62,
-        -26
+        1.9702,
+        61.9702,
+        -26.0298
       ],
       "to": [
-        6,
-        63,
-        -25
+        6.0298,
+        63.0298,
+        -24.9702
       ],
       "origin": [
         0,
@@ -6472,7 +6472,7 @@
     },
     {
       "name": "head_20",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         384
@@ -6483,14 +6483,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        2,
-        61,
-        -26
+        1.97,
+        60.97,
+        -26.03
       ],
       "to": [
-        3,
-        62,
-        -25
+        3.03,
+        62.03,
+        -24.97
       ],
       "origin": [
         0,
@@ -6558,7 +6558,7 @@
     },
     {
       "name": "head_21",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         384
@@ -6569,14 +6569,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -3,
-        55,
-        -31
+        -3.0302,
+        54.9698,
+        -31.0302
       ],
       "to": [
-        3,
-        59,
-        -30
+        3.0302,
+        59.0302,
+        -29.9698
       ],
       "origin": [
         0,
@@ -6644,7 +6644,7 @@
     },
     {
       "name": "head_22",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         128
@@ -6655,14 +6655,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -4,
-        59,
-        -32
+        -4.0304,
+        58.9696,
+        -32.0304
       ],
       "to": [
-        4,
-        60,
-        -31
+        4.0304,
+        60.0304,
+        -30.9696
       ],
       "origin": [
         0,
@@ -6730,7 +6730,7 @@
     },
     {
       "name": "head_24",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         128
@@ -6741,14 +6741,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -4,
-        55,
-        -32
+        -4.0306,
+        54.9694,
+        -32.0306
       ],
       "to": [
-        -3,
-        59,
-        -31
+        -2.9694,
+        59.0306,
+        -30.9694
       ],
       "origin": [
         0,
@@ -6816,7 +6816,7 @@
     },
     {
       "name": "head_25",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         128
@@ -6827,14 +6827,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        3,
-        55,
-        -32
+        2.9692,
+        54.9692,
+        -32.0308
       ],
       "to": [
-        4,
-        59,
-        -31
+        4.0308,
+        59.0308,
+        -30.9692
       ],
       "origin": [
         0,
@@ -6902,7 +6902,7 @@
     },
     {
       "name": "head_26",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         256
@@ -6913,14 +6913,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -2,
-        58,
-        -32
+        -2.031,
+        57.969,
+        -32.031
       ],
       "to": [
-        -1,
-        59,
-        -31
+        -0.969,
+        59.031,
+        -30.969
       ],
       "origin": [
         0,
@@ -6988,7 +6988,7 @@
     },
     {
       "name": "head_27",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         256
@@ -6999,14 +6999,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -1,
-        58,
-        -32
+        -1.0312,
+        57.9688,
+        -32.0312
       ],
       "to": [
-        0,
-        59,
-        -31
+        0.0312,
+        59.0312,
+        -30.9688
       ],
       "origin": [
         0,
@@ -7074,7 +7074,7 @@
     },
     {
       "name": "head_28",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         256
@@ -7085,14 +7085,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        0,
-        58,
-        -32
+        -0.0314,
+        57.9686,
+        -32.0314
       ],
       "to": [
-        1,
-        59,
-        -31
+        1.0314,
+        59.0314,
+        -30.9686
       ],
       "origin": [
         0,
@@ -7160,7 +7160,7 @@
     },
     {
       "name": "head_29",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         256
@@ -7171,14 +7171,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        1,
-        58,
-        -32
+        0.9684,
+        57.9684,
+        -32.0316
       ],
       "to": [
-        2,
-        59,
-        -31
+        2.0316,
+        59.0316,
+        -30.9684
       ],
       "origin": [
         0,
@@ -7246,7 +7246,7 @@
     },
     {
       "name": "head_30",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         256
@@ -7257,14 +7257,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -4,
-        57,
-        -32
+        -4.0318,
+        56.9682,
+        -32.0318
       ],
       "to": [
-        -2,
-        60,
-        -31
+        -1.9682,
+        60.0318,
+        -30.9682
       ],
       "origin": [
         0,
@@ -7332,7 +7332,7 @@
     },
     {
       "name": "head_31",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         256
@@ -7343,14 +7343,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        2,
-        57,
-        -32
+        1.968,
+        56.968,
+        -32.032
       ],
       "to": [
-        4,
-        60,
-        -31
+        4.032,
+        60.032,
+        -30.968
       ],
       "origin": [
         0,
@@ -7418,7 +7418,7 @@
     },
     {
       "name": "head_32",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         256
@@ -7429,14 +7429,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -1,
-        55,
-        -32
+        -1.0322,
+        54.9678,
+        -32.0322
       ],
       "to": [
-        0,
-        56,
-        -31
+        0.0322,
+        56.0322,
+        -30.9678
       ],
       "origin": [
         0,
@@ -7504,7 +7504,7 @@
     },
     {
       "name": "head_33",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         256
@@ -7515,14 +7515,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        0,
-        55,
-        -32
+        -0.0324,
+        54.9676,
+        -32.0324
       ],
       "to": [
-        1,
-        56,
-        -31
+        1.0324,
+        56.0324,
+        -30.9676
       ],
       "origin": [
         0,
@@ -7590,7 +7590,7 @@
     },
     {
       "name": "head_34",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         256
@@ -7601,14 +7601,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        1,
-        55,
-        -32
+        0.9674,
+        54.9674,
+        -32.0326
       ],
       "to": [
-        2,
-        56,
-        -31
+        2.0326,
+        56.0326,
+        -30.9674
       ],
       "origin": [
         0,
@@ -7676,7 +7676,7 @@
     },
     {
       "name": "head_35",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         256
@@ -7687,14 +7687,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -4,
-        54,
-        -32
+        -4.0328,
+        53.9672,
+        -32.0328
       ],
       "to": [
-        -3,
-        56,
-        -31
+        -2.9672,
+        56.0328,
+        -30.9672
       ],
       "origin": [
         0,
@@ -7762,7 +7762,7 @@
     },
     {
       "name": "head_36",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         256
@@ -7773,14 +7773,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        3,
-        54,
-        -32
+        2.967,
+        53.967,
+        -32.033
       ],
       "to": [
-        4,
-        56,
-        -31
+        4.033,
+        56.033,
+        -30.967
       ],
       "origin": [
         0,
@@ -7848,7 +7848,7 @@
     },
     {
       "name": "head_39",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -7859,14 +7859,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -9,
-        56,
-        -14
+        -9.0332,
+        55.9668,
+        -14.0332
       ],
       "to": [
-        9,
-        72,
-        -4
+        9.0332,
+        72.0332,
+        -3.9668
       ],
       "origin": [
         0,
@@ -7934,7 +7934,7 @@
     },
     {
       "name": "head_40",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -7945,14 +7945,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -7,
-        56,
-        -5
+        -7.0334,
+        55.9666,
+        -5.0334
       ],
       "to": [
-        7,
-        70,
-        1
+        7.0334,
+        70.0334,
+        1.0334
       ],
       "origin": [
         0,
@@ -8020,7 +8020,7 @@
     },
     {
       "name": "head_41",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -8031,14 +8031,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        9,
-        63,
-        -13
+        8.9664,
+        62.9664,
+        -13.0336
       ],
       "to": [
-        12,
-        69,
-        -6
+        12.0336,
+        69.0336,
+        -5.9664
       ],
       "origin": [
         0,
@@ -8106,7 +8106,7 @@
     },
     {
       "name": "head_42",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -8117,14 +8117,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        10,
-        56,
-        -12
+        9.9662,
+        55.9662,
+        -12.0338
       ],
       "to": [
-        13,
-        63,
-        -6
+        13.0338,
+        63.0338,
+        -5.9662
       ],
       "origin": [
         0,
@@ -8192,7 +8192,7 @@
     },
     {
       "name": "head_44",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -8203,14 +8203,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -12,
-        63,
-        -13
+        -12.034,
+        62.966,
+        -13.034
       ],
       "to": [
-        -9,
-        69,
-        -6
+        -8.966,
+        69.034,
+        -5.966
       ],
       "origin": [
         0,
@@ -8278,7 +8278,7 @@
     },
     {
       "name": "head_45",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -8289,14 +8289,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -13,
-        56,
-        -12
+        -13.0342,
+        55.9658,
+        -12.0342
       ],
       "to": [
-        -10,
-        63,
-        -6
+        -9.9658,
+        63.0342,
+        -5.9658
       ],
       "origin": [
         0,
@@ -8364,7 +8364,7 @@
     },
     {
       "name": "head_3",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         128
@@ -8375,14 +8375,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -3,
-        53,
-        -29
+        -3.0344,
+        52.9656,
+        -29.0344
       ],
       "to": [
-        3,
-        55,
-        -24
+        3.0344,
+        55.0344,
+        -23.9656
       ],
       "origin": [
         0,
@@ -8450,7 +8450,7 @@
     },
     {
       "name": "head_23",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         128
@@ -8461,14 +8461,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -4,
-        54,
-        -32
+        -4.0346,
+        53.9654,
+        -32.0346
       ],
       "to": [
-        4,
-        55,
-        -31
+        4.0346,
+        55.0346,
+        -30.9654
       ],
       "origin": [
         0,
@@ -8536,7 +8536,7 @@
     },
     {
       "name": "head_37",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         128
@@ -8547,14 +8547,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -6,
-        48,
-        -18
+        -6.0348,
+        47.9652,
+        -18.0348
       ],
       "to": [
-        6,
-        60,
-        -11
+        6.0348,
+        60.0348,
+        -10.9652
       ],
       "origin": [
         0,
@@ -8622,7 +8622,7 @@
     },
     {
       "name": "head_38",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         128
@@ -8633,14 +8633,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -5,
-        50,
-        -23
+        -5.035,
+        49.965,
+        -23.035
       ],
       "to": [
-        5,
-        55,
-        -14
+        5.035,
+        55.035,
+        -13.965
       ],
       "origin": [
         0,
@@ -8708,7 +8708,7 @@
     },
     {
       "name": "head_43",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -8719,14 +8719,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        9,
-        50,
-        -11
+        8.9648,
+        49.9648,
+        -11.0352
       ],
       "to": [
-        12,
-        56,
-        -6
+        12.0352,
+        56.0352,
+        -5.9648
       ],
       "origin": [
         0,
@@ -8794,7 +8794,7 @@
     },
     {
       "name": "head_46",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         256
@@ -8805,14 +8805,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -12,
-        50,
-        -11
+        -12.0354,
+        49.9646,
+        -11.0354
       ],
       "to": [
-        -9,
-        56,
-        -6
+        -8.9646,
+        56.0354,
+        -5.9646
       ],
       "origin": [
         0,
@@ -8880,7 +8880,7 @@
     },
     {
       "name": "left_horn_0",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         128
@@ -8891,14 +8891,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        3,
-        64,
-        -10
+        2.9644,
+        63.9644,
+        -10.0356
       ],
       "to": [
-        8,
-        70,
-        -3
+        8.0356,
+        70.0356,
+        -2.9644
       ],
       "origin": [
         5,
@@ -8966,7 +8966,7 @@
     },
     {
       "name": "left_horn_1",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         128
@@ -8977,14 +8977,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        4,
-        70,
-        -10
+        3.9642,
+        69.9642,
+        -10.0358
       ],
       "to": [
-        9,
-        75,
-        -3
+        9.0358,
+        75.0358,
+        -2.9642
       ],
       "origin": [
         5,
@@ -9052,7 +9052,7 @@
     },
     {
       "name": "left_horn_2",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         128
@@ -9063,14 +9063,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        5,
-        75,
-        -9
+        4.964,
+        74.964,
+        -9.036
       ],
       "to": [
-        9,
-        80,
-        -3
+        9.036,
+        80.036,
+        -2.964
       ],
       "origin": [
         5,
@@ -9138,7 +9138,7 @@
     },
     {
       "name": "left_horn_3",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         128
@@ -9149,14 +9149,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        5,
-        80,
-        -8
+        4.9638,
+        79.9638,
+        -8.0362
       ],
       "to": [
-        8,
-        85,
-        -4
+        8.0362,
+        85.0362,
+        -3.9638
       ],
       "origin": [
         5,
@@ -9224,7 +9224,7 @@
     },
     {
       "name": "left_horn_4",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         128
@@ -9235,14 +9235,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        4,
-        85,
-        -7
+        3.9636,
+        84.9636,
+        -7.0364
       ],
       "to": [
-        6,
-        89,
-        -4
+        6.0364,
+        89.0364,
+        -3.9636
       ],
       "origin": [
         5,
@@ -9310,7 +9310,7 @@
     },
     {
       "name": "right_horn_0",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         128
@@ -9321,14 +9321,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -8,
-        64,
-        -10
+        -8.0366,
+        63.9634,
+        -10.0366
       ],
       "to": [
-        -3,
-        70,
-        -3
+        -2.9634,
+        70.0366,
+        -2.9634
       ],
       "origin": [
         -5,
@@ -9396,7 +9396,7 @@
     },
     {
       "name": "right_horn_1",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         128
@@ -9407,14 +9407,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -9,
-        70,
-        -10
+        -9.0368,
+        69.9632,
+        -10.0368
       ],
       "to": [
-        -4,
-        75,
-        -3
+        -3.9632,
+        75.0368,
+        -2.9632
       ],
       "origin": [
         -5,
@@ -9482,7 +9482,7 @@
     },
     {
       "name": "right_horn_2",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         128
@@ -9493,14 +9493,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -9,
-        75,
-        -9
+        -9.037,
+        74.963,
+        -9.037
       ],
       "to": [
-        -5,
-        80,
-        -3
+        -4.963,
+        80.037,
+        -2.963
       ],
       "origin": [
         -5,
@@ -9568,7 +9568,7 @@
     },
     {
       "name": "right_horn_3",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         128
@@ -9579,14 +9579,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -8,
-        80,
-        -8
+        -8.0372,
+        79.9628,
+        -8.0372
       ],
       "to": [
-        -5,
-        85,
-        -4
+        -4.9628,
+        85.0372,
+        -3.9628
       ],
       "origin": [
         -5,
@@ -9654,7 +9654,7 @@
     },
     {
       "name": "right_horn_4",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         128
@@ -9665,14 +9665,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -6,
-        85,
-        -7
+        -6.0374,
+        84.9626,
+        -7.0374
       ],
       "to": [
-        -4,
-        89,
-        -4
+        -3.9626,
+        89.0374,
+        -3.9626
       ],
       "origin": [
         -5,
@@ -9740,7 +9740,7 @@
     },
     {
       "name": "skirt_0",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         256
@@ -9751,14 +9751,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -9,
-        22,
-        -7
+        -9.0376,
+        21.9624,
+        -7.0376
       ],
       "to": [
-        9,
-        25,
-        8
+        9.0376,
+        25.0376,
+        8.0376
       ],
       "origin": [
         0,
@@ -9826,7 +9826,7 @@
     },
     {
       "name": "skirt_1",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         128
@@ -9837,14 +9837,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -3,
-        22,
-        -8
+        -3.0378,
+        21.9622,
+        -8.0378
       ],
       "to": [
-        3,
-        26,
-        -5
+        3.0378,
+        26.0378,
+        -4.9622
       ],
       "origin": [
         0,
@@ -9912,7 +9912,7 @@
     },
     {
       "name": "skirt_2",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         256
@@ -9923,14 +9923,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -8,
-        14,
-        -8
+        -8.038,
+        13.962,
+        -8.038
       ],
       "to": [
-        -1,
-        22,
-        -4
+        -0.962,
+        22.038,
+        -3.962
       ],
       "origin": [
         0,
@@ -9998,7 +9998,7 @@
     },
     {
       "name": "skirt_3",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         256
@@ -10009,14 +10009,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        1,
-        14,
-        -8
+        0.9618,
+        13.9618,
+        -8.0382
       ],
       "to": [
-        8,
-        22,
-        -4
+        8.0382,
+        22.0382,
+        -3.9618
       ],
       "origin": [
         0,
@@ -10084,7 +10084,7 @@
     },
     {
       "name": "skirt_4",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         256
@@ -10095,14 +10095,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -11,
-        13,
-        -4
+        -11.0384,
+        12.9616,
+        -4.0384
       ],
       "to": [
-        -8,
-        22,
-        7
+        -7.9616,
+        22.0384,
+        7.0384
       ],
       "origin": [
         0,
@@ -10170,7 +10170,7 @@
     },
     {
       "name": "skirt_5",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         256
@@ -10181,14 +10181,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        8,
-        13,
-        -4
+        7.9614,
+        12.9614,
+        -4.0386
       ],
       "to": [
-        11,
-        22,
-        7
+        11.0386,
+        22.0386,
+        7.0386
       ],
       "origin": [
         0,
@@ -10256,7 +10256,7 @@
     },
     {
       "name": "skirt_6",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         256
@@ -10267,14 +10267,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -8,
-        13,
-        4
+        -8.0388,
+        12.9612,
+        3.9612
       ],
       "to": [
-        8,
-        22,
-        8
+        8.0388,
+        22.0388,
+        8.0388
       ],
       "origin": [
         0,
@@ -10342,7 +10342,7 @@
     },
     {
       "name": "skirt_7",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         128
@@ -10353,14 +10353,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -8,
-        13,
-        -8
+        -8.039,
+        12.961,
+        -8.039
       ],
       "to": [
-        -1,
-        15,
-        -4
+        -0.961,
+        15.039,
+        -3.961
       ],
       "origin": [
         0,
@@ -10428,7 +10428,7 @@
     },
     {
       "name": "skirt_8",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         128
@@ -10439,14 +10439,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        1,
-        13,
-        -8
+        0.9608,
+        12.9608,
+        -8.0392
       ],
       "to": [
-        8,
-        15,
-        -4
+        8.0392,
+        15.0392,
+        -3.9608
       ],
       "origin": [
         0,
@@ -10514,7 +10514,7 @@
     },
     {
       "name": "skirt_9",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         256
@@ -10525,14 +10525,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -9,
-        11,
-        -7
+        -9.0394,
+        10.9606,
+        -7.0394
       ],
       "to": [
-        -5,
-        14,
-        -3
+        -4.9606,
+        14.0394,
+        -2.9606
       ],
       "origin": [
         0,
@@ -10600,7 +10600,7 @@
     },
     {
       "name": "skirt_10",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         256
@@ -10611,14 +10611,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -4,
-        12,
-        -7
+        -4.0396,
+        11.9604,
+        -7.0396
       ],
       "to": [
-        -1,
-        14,
-        -3
+        -0.9604,
+        14.0396,
+        -2.9604
       ],
       "origin": [
         0,
@@ -10686,7 +10686,7 @@
     },
     {
       "name": "skirt_11",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         256
@@ -10697,14 +10697,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        0,
-        11,
-        -7
+        -0.0398,
+        10.9602,
+        -7.0398
       ],
       "to": [
-        4,
-        14,
-        -3
+        4.0398,
+        14.0398,
+        -2.9602
       ],
       "origin": [
         0,
@@ -10772,7 +10772,7 @@
     },
     {
       "name": "skirt_12",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         256
@@ -10783,14 +10783,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        5,
-        12,
-        -7
+        4.96,
+        11.96,
+        -7.04
       ],
       "to": [
-        9,
-        14,
-        -3
+        9.04,
+        14.04,
+        -2.96
       ],
       "origin": [
         0,
@@ -10858,7 +10858,7 @@
     },
     {
       "name": "skirt_13",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         256
@@ -10869,14 +10869,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -8,
-        11,
-        4
+        -8.0402,
+        10.9598,
+        3.9598
       ],
       "to": [
-        -3,
-        13,
-        7
+        -2.9598,
+        13.0402,
+        7.0402
       ],
       "origin": [
         0,
@@ -10944,7 +10944,7 @@
     },
     {
       "name": "skirt_14",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         256
@@ -10955,14 +10955,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        2,
-        11,
-        4
+        1.9596,
+        10.9596,
+        3.9596
       ],
       "to": [
-        7,
-        13,
-        7
+        7.0404,
+        13.0404,
+        7.0404
       ],
       "origin": [
         0,
@@ -11030,7 +11030,7 @@
     },
     {
       "name": "left_arm_0",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -11041,14 +11041,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        13,
-        42,
-        -10
+        12.9594,
+        41.9594,
+        -10.0406
       ],
       "to": [
-        25,
-        58,
-        10
+        25.0406,
+        58.0406,
+        10.0406
       ],
       "origin": [
         12,
@@ -11116,7 +11116,7 @@
     },
     {
       "name": "left_arm_1",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -11127,14 +11127,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        14,
-        34,
-        -8
+        13.9592,
+        33.9592,
+        -8.0408
       ],
       "to": [
-        24,
-        49,
-        7
+        24.0408,
+        49.0408,
+        7.0408
       ],
       "origin": [
         12,
@@ -11202,7 +11202,7 @@
     },
     {
       "name": "left_arm_14",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -11213,14 +11213,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        15,
-        42,
-        -9
+        14.959,
+        41.959,
+        -9.041
       ],
       "to": [
-        22,
-        49,
-        8
+        22.041,
+        49.041,
+        8.041
       ],
       "origin": [
         12,
@@ -11288,7 +11288,7 @@
     },
     {
       "name": "left_arm_16",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -11299,14 +11299,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        15,
-        42,
-        -7
+        14.9588,
+        41.9588,
+        -7.0412
       ],
       "to": [
-        22,
-        43,
-        -6
+        22.0412,
+        43.0412,
+        -5.9588
       ],
       "origin": [
         12,
@@ -11374,7 +11374,7 @@
     },
     {
       "name": "left_arm_17",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -11385,14 +11385,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        15,
-        42,
-        -1
+        14.9586,
+        41.9586,
+        -1.0414
       ],
       "to": [
-        22,
-        43,
-        0
+        22.0414,
+        43.0414,
+        0.0414
       ],
       "origin": [
         12,
@@ -11460,7 +11460,7 @@
     },
     {
       "name": "left_arm_18",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -11471,14 +11471,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        15,
-        42,
-        5
+        14.9584,
+        41.9584,
+        4.9584
       ],
       "to": [
-        22,
-        43,
-        6
+        22.0416,
+        43.0416,
+        6.0416
       ],
       "origin": [
         12,
@@ -11546,7 +11546,7 @@
     },
     {
       "name": "left_arm_2",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -11557,14 +11557,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        14,
-        32,
-        -9
+        13.9582,
+        31.9582,
+        -9.0418
       ],
       "to": [
-        23,
-        36,
-        9
+        23.0418,
+        36.0418,
+        9.0418
       ],
       "origin": [
         18,
@@ -11632,7 +11632,7 @@
     },
     {
       "name": "left_arm_3",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -11643,14 +11643,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        14,
-        17,
-        -8
+        13.958,
+        16.958,
+        -8.042
       ],
       "to": [
-        23,
-        34,
-        7
+        23.042,
+        34.042,
+        7.042
       ],
       "origin": [
         18,
@@ -11718,7 +11718,7 @@
     },
     {
       "name": "left_arm_4",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         128
@@ -11729,14 +11729,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        13,
-        17,
-        -9
+        12.9578,
+        16.9578,
+        -9.0422
       ],
       "to": [
-        24,
-        21,
-        8
+        24.0422,
+        21.0422,
+        8.0422
       ],
       "origin": [
         18,
@@ -11804,7 +11804,7 @@
     },
     {
       "name": "left_arm_15",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -11815,14 +11815,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        12,
-        19,
-        -8
+        11.9576,
+        18.9576,
+        -8.0424
       ],
       "to": [
-        14,
-        31,
-        6
+        14.0424,
+        31.0424,
+        6.0424
       ],
       "origin": [
         18,
@@ -11890,7 +11890,7 @@
     },
     {
       "name": "left_arm_19",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         128
@@ -11901,14 +11901,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        12,
-        20,
-        -11
+        11.9574,
+        19.9574,
+        -11.0426
       ],
       "to": [
-        26,
-        29,
-        8
+        26.0426,
+        29.0426,
+        8.0426
       ],
       "origin": [
         18,
@@ -11976,7 +11976,7 @@
     },
     {
       "name": "left_arm_20",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -11987,14 +11987,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        12,
-        28,
-        -12
+        11.9572,
+        27.9572,
+        -12.0428
       ],
       "to": [
-        26,
-        30,
-        9
+        26.0428,
+        30.0428,
+        9.0428
       ],
       "origin": [
         18,
@@ -12062,7 +12062,7 @@
     },
     {
       "name": "left_arm_5",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -12073,14 +12073,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        12,
-        5,
-        -10
+        11.957,
+        4.957,
+        -10.043
       ],
       "to": [
-        25,
-        18,
-        9
+        25.043,
+        18.043,
+        9.043
       ],
       "origin": [
         18,
@@ -12148,7 +12148,7 @@
     },
     {
       "name": "left_arm_6",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -12159,14 +12159,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        13,
-        7,
-        -9
+        12.9568,
+        6.9568,
+        -9.0432
       ],
       "to": [
-        27,
-        12,
-        8
+        27.0432,
+        12.0432,
+        8.0432
       ],
       "origin": [
         18,
@@ -12234,7 +12234,7 @@
     },
     {
       "name": "left_arm_7",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         384
@@ -12245,14 +12245,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        11,
-        5,
-        -14
+        10.9566,
+        4.9566,
+        -14.0434
       ],
       "to": [
-        14,
-        9,
-        -10
+        14.0434,
+        9.0434,
+        -9.9566
       ],
       "origin": [
         18,
@@ -12320,7 +12320,7 @@
     },
     {
       "name": "left_arm_8",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         384
@@ -12331,14 +12331,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        15,
-        5,
-        -14
+        14.9564,
+        4.9564,
+        -14.0436
       ],
       "to": [
-        18,
-        9,
-        -10
+        18.0436,
+        9.0436,
+        -9.9564
       ],
       "origin": [
         18,
@@ -12406,7 +12406,7 @@
     },
     {
       "name": "left_arm_9",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         384
@@ -12417,14 +12417,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        19,
-        5,
-        -14
+        18.9562,
+        4.9562,
+        -14.0438
       ],
       "to": [
-        22,
-        9,
-        -10
+        22.0438,
+        9.0438,
+        -9.9562
       ],
       "origin": [
         18,
@@ -12492,7 +12492,7 @@
     },
     {
       "name": "left_arm_10",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         384
@@ -12503,14 +12503,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        12,
-        3,
-        -15
+        11.956,
+        2.956,
+        -15.044
       ],
       "to": [
-        14,
-        6,
-        -12
+        14.044,
+        6.044,
+        -11.956
       ],
       "origin": [
         18,
@@ -12578,7 +12578,7 @@
     },
     {
       "name": "left_arm_11",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         384
@@ -12589,14 +12589,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        16,
-        3,
-        -15
+        15.9558,
+        2.9558,
+        -15.0442
       ],
       "to": [
-        18,
-        6,
-        -12
+        18.0442,
+        6.0442,
+        -11.9558
       ],
       "origin": [
         18,
@@ -12664,7 +12664,7 @@
     },
     {
       "name": "left_arm_12",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         384
@@ -12675,14 +12675,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        20,
-        3,
-        -15
+        19.9556,
+        2.9556,
+        -15.0444
       ],
       "to": [
-        22,
-        6,
-        -12
+        22.0444,
+        6.0444,
+        -11.9556
       ],
       "origin": [
         18,
@@ -12750,7 +12750,7 @@
     },
     {
       "name": "left_arm_13",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -12761,14 +12761,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        8,
-        11,
-        -9
+        7.9554,
+        10.9554,
+        -9.0446
       ],
       "to": [
-        12,
-        17,
-        -3
+        12.0446,
+        17.0446,
+        -2.9554
       ],
       "origin": [
         18,
@@ -12836,7 +12836,7 @@
     },
     {
       "name": "left_leg_0",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -12847,14 +12847,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        3,
-        11,
-        -6
+        2.9552,
+        10.9552,
+        -6.0448
       ],
       "to": [
-        13,
-        22,
-        8
+        13.0448,
+        22.0448,
+        8.0448
       ],
       "origin": [
         8,
@@ -12922,7 +12922,7 @@
     },
     {
       "name": "left_leg_1",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -12933,14 +12933,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        3,
-        7,
-        -7
+        2.955,
+        6.955,
+        -7.045
       ],
       "to": [
-        13,
-        11,
-        9
+        13.045,
+        11.045,
+        9.045
       ],
       "origin": [
         8,
@@ -13008,7 +13008,7 @@
     },
     {
       "name": "left_leg_2",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -13019,14 +13019,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        4,
-        5,
-        -5
+        3.9548,
+        4.9548,
+        -5.0452
       ],
       "to": [
-        12,
-        7,
-        8
+        12.0452,
+        7.0452,
+        8.0452
       ],
       "origin": [
         8,
@@ -13094,7 +13094,7 @@
     },
     {
       "name": "left_leg_3",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -13105,14 +13105,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        2,
-        0,
-        -8
+        1.9546000000000001,
+        -0.045399999999999996,
+        -8.0454
       ],
       "to": [
-        14,
-        5,
-        10
+        14.0454,
+        5.0454,
+        10.0454
       ],
       "origin": [
         8,
@@ -13180,7 +13180,7 @@
     },
     {
       "name": "left_leg_4",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         384
@@ -13191,14 +13191,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        3,
-        0,
-        -12
+        2.9544,
+        -0.0456,
+        -12.0456
       ],
       "to": [
-        13,
-        2,
-        -8
+        13.0456,
+        2.0456,
+        -7.9544
       ],
       "origin": [
         8,
@@ -13266,7 +13266,7 @@
     },
     {
       "name": "left_leg_5",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         384
@@ -13277,14 +13277,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        2,
-        0,
-        -15
+        1.9542,
+        -0.0458,
+        -15.0458
       ],
       "to": [
-        6,
-        3,
-        -12
+        6.0458,
+        3.0458,
+        -11.9542
       ],
       "origin": [
         8,
@@ -13352,7 +13352,7 @@
     },
     {
       "name": "left_leg_6",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         384
@@ -13363,14 +13363,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        6,
-        0,
-        -15
+        5.954,
+        -0.046,
+        -15.046
       ],
       "to": [
-        10,
-        3,
-        -12
+        10.046,
+        3.046,
+        -11.954
       ],
       "origin": [
         8,
@@ -13438,7 +13438,7 @@
     },
     {
       "name": "left_leg_7",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         384
@@ -13449,14 +13449,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        10,
-        0,
-        -15
+        9.9538,
+        -0.046200000000000005,
+        -15.0462
       ],
       "to": [
-        14,
-        3,
-        -12
+        14.0462,
+        3.0462,
+        -11.9538
       ],
       "origin": [
         8,
@@ -13524,7 +13524,7 @@
     },
     {
       "name": "left_leg_8",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         128
@@ -13535,14 +13535,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        2,
-        4,
-        -6
+        1.9536,
+        3.9536,
+        -6.0464
       ],
       "to": [
-        14,
-        6,
-        8
+        14.0464,
+        6.0464,
+        8.0464
       ],
       "origin": [
         8,
@@ -13610,7 +13610,7 @@
     },
     {
       "name": "right_arm_0",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -13621,14 +13621,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -25,
-        42,
-        -10
+        -25.0466,
+        41.9534,
+        -10.0466
       ],
       "to": [
-        -13,
-        58,
-        10
+        -12.9534,
+        58.0466,
+        10.0466
       ],
       "origin": [
         -12,
@@ -13696,7 +13696,7 @@
     },
     {
       "name": "right_arm_1",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -13707,14 +13707,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -24,
-        34,
-        -8
+        -24.0468,
+        33.9532,
+        -8.0468
       ],
       "to": [
-        -14,
-        49,
-        7
+        -13.9532,
+        49.0468,
+        7.0468
       ],
       "origin": [
         -12,
@@ -13782,7 +13782,7 @@
     },
     {
       "name": "right_arm_14",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -13793,14 +13793,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -22,
-        42,
-        -9
+        -22.047,
+        41.953,
+        -9.047
       ],
       "to": [
-        -15,
-        49,
-        8
+        -14.953,
+        49.047,
+        8.047
       ],
       "origin": [
         -12,
@@ -13868,7 +13868,7 @@
     },
     {
       "name": "right_arm_16",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -13879,14 +13879,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -22,
-        42,
-        -7
+        -22.0472,
+        41.9528,
+        -7.0472
       ],
       "to": [
-        -15,
-        43,
-        -6
+        -14.9528,
+        43.0472,
+        -5.9528
       ],
       "origin": [
         -12,
@@ -13954,7 +13954,7 @@
     },
     {
       "name": "right_arm_17",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -13965,14 +13965,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -22,
-        42,
-        -1
+        -22.0474,
+        41.9526,
+        -1.0474
       ],
       "to": [
-        -15,
-        43,
-        0
+        -14.9526,
+        43.0474,
+        0.0474
       ],
       "origin": [
         -12,
@@ -14040,7 +14040,7 @@
     },
     {
       "name": "right_arm_18",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -14051,14 +14051,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -22,
-        42,
-        5
+        -22.0476,
+        41.9524,
+        4.9524
       ],
       "to": [
-        -15,
-        43,
-        6
+        -14.9524,
+        43.0476,
+        6.0476
       ],
       "origin": [
         -12,
@@ -14126,7 +14126,7 @@
     },
     {
       "name": "right_arm_2",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -14137,14 +14137,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -23,
-        32,
-        -9
+        -23.0478,
+        31.9522,
+        -9.0478
       ],
       "to": [
-        -14,
-        36,
-        9
+        -13.9522,
+        36.0478,
+        9.0478
       ],
       "origin": [
         -18,
@@ -14212,7 +14212,7 @@
     },
     {
       "name": "right_arm_3",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -14223,14 +14223,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -23,
-        17,
-        -8
+        -23.048,
+        16.952,
+        -8.048
       ],
       "to": [
-        -14,
-        34,
-        7
+        -13.952,
+        34.048,
+        7.048
       ],
       "origin": [
         -18,
@@ -14298,7 +14298,7 @@
     },
     {
       "name": "right_arm_4",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         128
@@ -14309,14 +14309,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -24,
-        17,
-        -9
+        -24.0482,
+        16.9518,
+        -9.0482
       ],
       "to": [
-        -13,
-        21,
-        8
+        -12.9518,
+        21.0482,
+        8.0482
       ],
       "origin": [
         -18,
@@ -14384,7 +14384,7 @@
     },
     {
       "name": "right_arm_15",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -14395,14 +14395,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -14,
-        19,
-        -8
+        -14.0484,
+        18.9516,
+        -8.0484
       ],
       "to": [
-        -12,
-        31,
-        6
+        -11.9516,
+        31.0484,
+        6.0484
       ],
       "origin": [
         -18,
@@ -14470,7 +14470,7 @@
     },
     {
       "name": "right_arm_19",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         128
@@ -14481,14 +14481,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -26,
-        20,
-        -11
+        -26.0486,
+        19.9514,
+        -11.0486
       ],
       "to": [
-        -12,
-        29,
-        8
+        -11.9514,
+        29.0486,
+        8.0486
       ],
       "origin": [
         -18,
@@ -14556,7 +14556,7 @@
     },
     {
       "name": "right_arm_20",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -14567,14 +14567,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -26,
-        28,
-        -12
+        -26.0488,
+        27.9512,
+        -12.0488
       ],
       "to": [
-        -12,
-        30,
-        9
+        -11.9512,
+        30.0488,
+        9.0488
       ],
       "origin": [
         -18,
@@ -14642,7 +14642,7 @@
     },
     {
       "name": "right_arm_5",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -14653,14 +14653,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -25,
-        5,
-        -10
+        -25.049,
+        4.951,
+        -10.049
       ],
       "to": [
-        -12,
-        18,
-        9
+        -11.951,
+        18.049,
+        9.049
       ],
       "origin": [
         -18,
@@ -14728,7 +14728,7 @@
     },
     {
       "name": "right_arm_6",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -14739,14 +14739,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -27,
-        7,
-        -9
+        -27.0492,
+        6.9508,
+        -9.0492
       ],
       "to": [
-        -13,
-        12,
-        8
+        -12.9508,
+        12.0492,
+        8.0492
       ],
       "origin": [
         -18,
@@ -14814,7 +14814,7 @@
     },
     {
       "name": "right_arm_7",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         384
@@ -14825,14 +14825,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -14,
-        5,
-        -14
+        -14.0494,
+        4.9506,
+        -14.0494
       ],
       "to": [
-        -11,
-        9,
-        -10
+        -10.9506,
+        9.0494,
+        -9.9506
       ],
       "origin": [
         -18,
@@ -14900,7 +14900,7 @@
     },
     {
       "name": "right_arm_8",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         384
@@ -14911,14 +14911,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -18,
-        5,
-        -14
+        -18.0496,
+        4.9504,
+        -14.0496
       ],
       "to": [
-        -15,
-        9,
-        -10
+        -14.9504,
+        9.0496,
+        -9.9504
       ],
       "origin": [
         -18,
@@ -14986,7 +14986,7 @@
     },
     {
       "name": "right_arm_9",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         384
@@ -14997,14 +14997,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -22,
-        5,
-        -14
+        -22.0498,
+        4.9502,
+        -14.0498
       ],
       "to": [
-        -19,
-        9,
-        -10
+        -18.9502,
+        9.0498,
+        -9.9502
       ],
       "origin": [
         -18,
@@ -15072,7 +15072,7 @@
     },
     {
       "name": "right_arm_10",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         384
@@ -15083,14 +15083,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -14,
-        3,
-        -15
+        -14.05,
+        2.95,
+        -15.05
       ],
       "to": [
-        -12,
-        6,
-        -12
+        -11.95,
+        6.05,
+        -11.95
       ],
       "origin": [
         -18,
@@ -15158,7 +15158,7 @@
     },
     {
       "name": "right_arm_11",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         384
@@ -15169,14 +15169,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -18,
-        3,
-        -15
+        -18.0502,
+        2.9498,
+        -15.0502
       ],
       "to": [
-        -16,
-        6,
-        -12
+        -15.9498,
+        6.0502,
+        -11.9498
       ],
       "origin": [
         -18,
@@ -15244,7 +15244,7 @@
     },
     {
       "name": "right_arm_12",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         384
@@ -15255,14 +15255,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -22,
-        3,
-        -15
+        -22.0504,
+        2.9496,
+        -15.0504
       ],
       "to": [
-        -20,
-        6,
-        -12
+        -19.9496,
+        6.0504,
+        -11.9496
       ],
       "origin": [
         -18,
@@ -15330,7 +15330,7 @@
     },
     {
       "name": "right_arm_13",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -15341,14 +15341,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -12,
-        11,
-        -9
+        -12.0506,
+        10.9494,
+        -9.0506
       ],
       "to": [
-        -8,
-        17,
-        -3
+        -7.9494,
+        17.0506,
+        -2.9494
       ],
       "origin": [
         -18,
@@ -15416,7 +15416,7 @@
     },
     {
       "name": "right_leg_0",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -15427,14 +15427,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -13,
-        11,
-        -6
+        -13.0508,
+        10.9492,
+        -6.0508
       ],
       "to": [
-        -3,
-        22,
-        8
+        -2.9492,
+        22.0508,
+        8.0508
       ],
       "origin": [
         -8,
@@ -15502,7 +15502,7 @@
     },
     {
       "name": "right_leg_1",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         0
@@ -15513,14 +15513,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -13,
-        7,
-        -7
+        -13.051,
+        6.949,
+        -7.051
       ],
       "to": [
-        -3,
-        11,
-        9
+        -2.949,
+        11.051,
+        9.051
       ],
       "origin": [
         -8,
@@ -15588,7 +15588,7 @@
     },
     {
       "name": "right_leg_2",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         128,
         0
@@ -15599,14 +15599,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -12,
-        5,
-        -5
+        -12.0512,
+        4.9488,
+        -5.0512
       ],
       "to": [
-        -4,
-        7,
-        8
+        -3.9488,
+        7.0512,
+        8.0512
       ],
       "origin": [
         -8,
@@ -15674,7 +15674,7 @@
     },
     {
       "name": "right_leg_3",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         0,
         0
@@ -15685,14 +15685,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -14,
-        0,
-        -8
+        -14.0514,
+        -0.0514,
+        -8.0514
       ],
       "to": [
-        -2,
-        5,
-        10
+        -1.9485999999999999,
+        5.0514,
+        10.0514
       ],
       "origin": [
         -8,
@@ -15760,7 +15760,7 @@
     },
     {
       "name": "right_leg_4",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         256,
         384
@@ -15771,14 +15771,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -13,
-        0,
-        -12
+        -13.0516,
+        -0.0516,
+        -12.0516
       ],
       "to": [
-        -3,
-        2,
-        -8
+        -2.9484,
+        2.0516,
+        -7.9484
       ],
       "origin": [
         -8,
@@ -15846,7 +15846,7 @@
     },
     {
       "name": "right_leg_5",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         384
@@ -15857,14 +15857,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -14,
-        0,
-        -15
+        -14.0518,
+        -0.0518,
+        -15.0518
       ],
       "to": [
-        -10,
-        3,
-        -12
+        -9.9482,
+        3.0518,
+        -11.9482
       ],
       "origin": [
         -8,
@@ -15932,7 +15932,7 @@
     },
     {
       "name": "right_leg_6",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         384
@@ -15943,14 +15943,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -10,
-        0,
-        -15
+        -10.052,
+        -0.052000000000000005,
+        -15.052
       ],
       "to": [
-        -6,
-        3,
-        -12
+        -5.948,
+        3.052,
+        -11.948
       ],
       "origin": [
         -8,
@@ -16018,7 +16018,7 @@
     },
     {
       "name": "right_leg_7",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         384
@@ -16029,14 +16029,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -6,
-        0,
-        -15
+        -6.0522,
+        -0.0522,
+        -15.0522
       ],
       "to": [
-        -2,
-        3,
-        -12
+        -1.9478,
+        3.0522,
+        -11.9478
       ],
       "origin": [
         -8,
@@ -16104,7 +16104,7 @@
     },
     {
       "name": "right_leg_8",
-      "box_uv": true,
+      "box_uv": false,
       "uv_offset": [
         384,
         128
@@ -16115,14 +16115,14 @@
       "render_order": "default",
       "allow_mirror_modeling": true,
       "from": [
-        -14,
-        4,
-        -6
+        -14.0524,
+        3.9476,
+        -6.0524000000000004
       ],
       "to": [
-        -2,
-        6,
-        8
+        -1.9476,
+        6.0524000000000004,
+        8.0524
       ],
       "origin": [
         -8,
@@ -17047,6 +17047,1210 @@
       },
       "type": "cube",
       "uuid": "b73f87b1-2838-50eb-a534-c49266ea283d"
+    },
+    {
+      "name": "seam_mouth_inner",
+      "box_uv": false,
+      "uv_offset": [
+        128,
+        384
+      ],
+      "rescale": false,
+      "locked": false,
+      "light_emission": 0,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        -4.2,
+        54.8,
+        -24.1
+      ],
+      "to": [
+        4.2,
+        60.5,
+        -16.5
+      ],
+      "origin": [
+        0,
+        63,
+        -12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            129,
+            385,
+            135,
+            389
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            135,
+            385,
+            136,
+            389
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            136,
+            385,
+            142,
+            389
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            128,
+            385,
+            129,
+            389
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            129,
+            384,
+            135,
+            385
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            129,
+            389,
+            135,
+            390
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d0dfa859-36aa-5b1c-9ae9-ae7d054513a7"
+    },
+    {
+      "name": "seam_neck_inner",
+      "box_uv": false,
+      "uv_offset": [
+        256,
+        256
+      ],
+      "rescale": false,
+      "locked": false,
+      "light_emission": 0,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        -6.5,
+        56.2,
+        -11.8
+      ],
+      "to": [
+        6.5,
+        65.2,
+        -0.2
+      ],
+      "origin": [
+        0,
+        40,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            266,
+            266,
+            284,
+            282
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            284,
+            266,
+            294,
+            282
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            294,
+            266,
+            312,
+            282
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            256,
+            266,
+            266,
+            282
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            266,
+            256,
+            284,
+            266
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            266,
+            282,
+            284,
+            292
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "86235cf4-210b-5d7d-95a1-8a8b19d7e8ac"
+    },
+    {
+      "name": "left_seam_shoulder",
+      "box_uv": false,
+      "uv_offset": [
+        0,
+        0
+      ],
+      "rescale": false,
+      "locked": false,
+      "light_emission": 0,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        8.5,
+        49.2,
+        -4.6
+      ],
+      "to": [
+        15.5,
+        57.2,
+        3.4
+      ],
+      "origin": [
+        12,
+        53,
+        -1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            20,
+            32,
+            36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            20,
+            52,
+            36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            52,
+            20,
+            64,
+            36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            20,
+            20,
+            36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            0,
+            32,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            36,
+            32,
+            56
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "9961059d-3b6b-51b3-9c91-04f325cfd049"
+    },
+    {
+      "name": "left_seam_elbow",
+      "box_uv": false,
+      "uv_offset": [
+        0,
+        0
+      ],
+      "rescale": false,
+      "locked": false,
+      "light_emission": 0,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        14.1,
+        30.2,
+        -4.1
+      ],
+      "to": [
+        21.9,
+        38.2,
+        4.1
+      ],
+      "origin": [
+        18,
+        34,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            15,
+            24,
+            32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            15,
+            39,
+            32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            39,
+            15,
+            48,
+            32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            15,
+            15,
+            32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            15,
+            0,
+            24,
+            15
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            15,
+            32,
+            24,
+            47
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f7bed881-c22e-50e1-88cb-a25711fbc75d"
+    },
+    {
+      "name": "left_seam_wrist",
+      "box_uv": false,
+      "uv_offset": [
+        0,
+        0
+      ],
+      "rescale": false,
+      "locked": false,
+      "light_emission": 0,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        15.1,
+        14.2,
+        -4.1
+      ],
+      "to": [
+        21.1,
+        21.2,
+        2.1
+      ],
+      "origin": [
+        18,
+        18,
+        -1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            19,
+            19,
+            32,
+            32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            19,
+            51,
+            32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            19,
+            64,
+            32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            19,
+            19,
+            32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            19,
+            0,
+            32,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            32,
+            32,
+            51
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "beefc091-f5e7-586c-b480-f846b72cc2b7"
+    },
+    {
+      "name": "left_seam_hip",
+      "box_uv": false,
+      "uv_offset": [
+        0,
+        0
+      ],
+      "rescale": false,
+      "locked": false,
+      "light_emission": 0,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        5.1,
+        20.2,
+        -3.1
+      ],
+      "to": [
+        11.1,
+        27.2,
+        5.1
+      ],
+      "origin": [
+        8,
+        24,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            14,
+            24,
+            25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            14,
+            38,
+            25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            14,
+            48,
+            25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            14,
+            25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            14,
+            0,
+            24,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            14,
+            25,
+            24,
+            39
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "9a0d7a4a-d6c7-5fbd-bf84-04948c226014"
+    },
+    {
+      "name": "left_seam_knee",
+      "box_uv": false,
+      "uv_offset": [
+        256,
+        0
+      ],
+      "rescale": false,
+      "locked": false,
+      "light_emission": 0,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        4.1,
+        9.2,
+        -3.1
+      ],
+      "to": [
+        11.9,
+        16.2,
+        5.1
+      ],
+      "origin": [
+        8,
+        13,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            272,
+            16,
+            282,
+            20
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            282,
+            16,
+            298,
+            20
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            298,
+            16,
+            308,
+            20
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            256,
+            16,
+            272,
+            20
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            272,
+            0,
+            282,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            272,
+            20,
+            282,
+            36
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "a02ab9fd-d839-514f-bc62-993f650a294c"
+    },
+    {
+      "name": "left_seam_ankle",
+      "box_uv": false,
+      "uv_offset": [
+        0,
+        0
+      ],
+      "rescale": false,
+      "locked": false,
+      "light_emission": 0,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        5.1,
+        3.2,
+        -5.1
+      ],
+      "to": [
+        11.1,
+        7.8,
+        1.1
+      ],
+      "origin": [
+        8,
+        5,
+        -2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            18,
+            30,
+            23
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            30,
+            18,
+            48,
+            23
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            48,
+            18,
+            60,
+            23
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            18,
+            18,
+            23
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            0,
+            30,
+            18
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            23,
+            30,
+            41
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "70b21121-8c80-5f96-9915-7482d3a065f8"
+    },
+    {
+      "name": "right_seam_shoulder",
+      "box_uv": false,
+      "uv_offset": [
+        0,
+        0
+      ],
+      "rescale": false,
+      "locked": false,
+      "light_emission": 0,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        -15.5,
+        49.2,
+        -4.6
+      ],
+      "to": [
+        -8.5,
+        57.2,
+        3.4
+      ],
+      "origin": [
+        -12,
+        53,
+        -1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            20,
+            32,
+            36
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            20,
+            52,
+            36
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            52,
+            20,
+            64,
+            36
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            20,
+            20,
+            36
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            0,
+            32,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            36,
+            32,
+            56
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "c5d2864b-efdd-579d-9198-009ac1314fc5"
+    },
+    {
+      "name": "right_seam_elbow",
+      "box_uv": false,
+      "uv_offset": [
+        0,
+        0
+      ],
+      "rescale": false,
+      "locked": false,
+      "light_emission": 0,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        -21.9,
+        30.2,
+        -4.1
+      ],
+      "to": [
+        -14.1,
+        38.2,
+        4.1
+      ],
+      "origin": [
+        -18,
+        34,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            15,
+            24,
+            32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            15,
+            39,
+            32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            39,
+            15,
+            48,
+            32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            15,
+            15,
+            32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            15,
+            0,
+            24,
+            15
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            15,
+            32,
+            24,
+            47
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "440883f3-a95d-5e9e-92fe-7850a2f4f1d6"
+    },
+    {
+      "name": "right_seam_wrist",
+      "box_uv": false,
+      "uv_offset": [
+        0,
+        0
+      ],
+      "rescale": false,
+      "locked": false,
+      "light_emission": 0,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        -21.1,
+        14.2,
+        -4.1
+      ],
+      "to": [
+        -15.1,
+        21.2,
+        2.1
+      ],
+      "origin": [
+        -18,
+        18,
+        -1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            19,
+            19,
+            32,
+            32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            19,
+            51,
+            32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            19,
+            64,
+            32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            19,
+            19,
+            32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            19,
+            0,
+            32,
+            19
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            32,
+            32,
+            51
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d54fcc56-0884-5131-83b8-58592c476e23"
+    },
+    {
+      "name": "right_seam_hip",
+      "box_uv": false,
+      "uv_offset": [
+        0,
+        0
+      ],
+      "rescale": false,
+      "locked": false,
+      "light_emission": 0,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        -11.1,
+        20.2,
+        -3.1
+      ],
+      "to": [
+        -5.1,
+        27.2,
+        5.1
+      ],
+      "origin": [
+        -8,
+        24,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            14,
+            24,
+            25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            14,
+            38,
+            25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            14,
+            48,
+            25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            14,
+            25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            14,
+            0,
+            24,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            14,
+            25,
+            24,
+            39
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "fef88d45-1c5e-5581-96e8-8c3c89a156da"
+    },
+    {
+      "name": "right_seam_knee",
+      "box_uv": false,
+      "uv_offset": [
+        256,
+        0
+      ],
+      "rescale": false,
+      "locked": false,
+      "light_emission": 0,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        -11.9,
+        9.2,
+        -3.1
+      ],
+      "to": [
+        -4.1,
+        16.2,
+        5.1
+      ],
+      "origin": [
+        -8,
+        13,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            272,
+            16,
+            282,
+            20
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            282,
+            16,
+            298,
+            20
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            298,
+            16,
+            308,
+            20
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            256,
+            16,
+            272,
+            20
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            272,
+            0,
+            282,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            272,
+            20,
+            282,
+            36
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "c058f22b-a599-5359-a014-a694222c78b0"
+    },
+    {
+      "name": "right_seam_ankle",
+      "box_uv": false,
+      "uv_offset": [
+        0,
+        0
+      ],
+      "rescale": false,
+      "locked": false,
+      "light_emission": 0,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        -11.1,
+        3.2,
+        -5.1
+      ],
+      "to": [
+        -5.1,
+        7.8,
+        1.1
+      ],
+      "origin": [
+        -8,
+        5,
+        -2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            18,
+            30,
+            23
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            30,
+            18,
+            48,
+            23
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            48,
+            18,
+            60,
+            23
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            18,
+            18,
+            23
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            0,
+            30,
+            18
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            23,
+            30,
+            41
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f0fbdaa7-48ad-5a9c-8ec5-fb6fceb94521"
     }
   ],
   "outliner": [
@@ -17234,7 +18438,8 @@
                         "47b87e4a-e972-535c-b179-198640516597"
                       ],
                       "export": true
-                    }
+                    },
+                    "d0dfa859-36aa-5b1c-9ae9-ae7d054513a7"
                   ],
                   "export": true
                 },
@@ -17285,13 +18490,16 @@
                             "f715643c-d3f9-5dda-a783-a6510529f53f",
                             "3e751746-5264-5ef8-87f6-397c54fd48bc",
                             "0104102a-9a72-5c33-9ce4-12dce35901b1",
-                            "5a707fb7-266c-5bc2-b6fc-564dfd405788"
+                            "5a707fb7-266c-5bc2-b6fc-564dfd405788",
+                            "beefc091-f5e7-586c-b480-f846b72cc2b7"
                           ],
                           "export": true
-                        }
+                        },
+                        "f7bed881-c22e-50e1-88cb-a25711fbc75d"
                       ],
                       "export": true
-                    }
+                    },
+                    "9961059d-3b6b-51b3-9c91-04f325cfd049"
                   ],
                   "export": true
                 },
@@ -17342,16 +18550,20 @@
                             "32d4b24b-be62-5809-9edb-71dc8da01d41",
                             "a47c8ba4-fe82-5b33-8322-7fced7d3a6c4",
                             "e2733ea5-d492-5c73-a00f-5d5f293efe20",
-                            "10f9c408-2266-598b-b0cd-680b6fe14f29"
+                            "10f9c408-2266-598b-b0cd-680b6fe14f29",
+                            "d54fcc56-0884-5131-83b8-58592c476e23"
                           ],
                           "export": true
-                        }
+                        },
+                        "440883f3-a95d-5e9e-92fe-7850a2f4f1d6"
                       ],
                       "export": true
-                    }
+                    },
+                    "c5d2864b-efdd-579d-9198-009ac1314fc5"
                   ],
                   "export": true
-                }
+                },
+                "86235cf4-210b-5d7d-95a1-8a8b19d7e8ac"
               ],
               "export": true
             },
@@ -17417,13 +18629,16 @@
                         "b992aa9d-ffe6-53d3-b5ca-9dcbd7885450",
                         "42bc963b-eb01-5922-ab29-804f74a9f19b",
                         "576e27cd-46ff-5f46-85d3-7fca6c1f0c01",
-                        "7470a403-82d3-503d-8520-81aaa6bd3fa9"
+                        "7470a403-82d3-503d-8520-81aaa6bd3fa9",
+                        "70b21121-8c80-5f96-9915-7482d3a065f8"
                       ],
                       "export": true
-                    }
+                    },
+                    "a02ab9fd-d839-514f-bc62-993f650a294c"
                   ],
                   "export": true
-                }
+                },
+                "9a0d7a4a-d6c7-5fbd-bf84-04948c226014"
               ],
               "export": true
             },
@@ -17462,13 +18677,16 @@
                         "cfc7bd10-9e49-5faf-80a9-fda584cfd890",
                         "fc497741-bd03-54c8-8903-dc31e4e9924a",
                         "5c9bdd21-8426-5322-b930-b372be9a2101",
-                        "270c2a3e-bbf7-5630-a3d5-83203ee186a5"
+                        "270c2a3e-bbf7-5630-a3d5-83203ee186a5",
+                        "f0fbdaa7-48ad-5a9c-8ec5-fb6fceb94521"
                       ],
                       "export": true
-                    }
+                    },
+                    "c058f22b-a599-5359-a014-a694222c78b0"
                   ],
                   "export": true
-                }
+                },
+                "fef88d45-1c5e-5581-96e8-8c3c89a156da"
               ],
               "export": true
             }

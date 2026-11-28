@@ -245,7 +245,8 @@ public final class KunArenaManager {
         boss.setSummonSource(a.id,a.encounter);
         if(!level.noCollision(boss,boss.getBoundingBox())) {a.phase=SUSPENDED;dirty(level);return;}
         // SPAWNING is reached on a separate tick after the reservation was saved in memory.
-        if(level.addFreshEntity(boss)){a.phase=ACTIVE;a.ticks=0;} else a.phase=SUSPENDED;
+        if(level.addFreshEntity(boss)){a.phase=ACTIVE;a.ticks=0;
+            com.adventure_long.DemonAdvancements.summoned(level,a.playerUuid,"dai_gui");} else a.phase=SUSPENDED;
         dirty(level);
     }
     private static void reset(ServerLevel level,KunArenaRecord a) {

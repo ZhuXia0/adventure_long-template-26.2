@@ -1,0 +1,8 @@
+{
+  "po_kong_ambient": { "sounds": [{ "name": "adventure_long:po_kong_ambient" }] },
+  "po_kong_roar": { "sounds": [{ "name": "adventure_long:po_kong_roar" }] },
+  "po_kong_hurt": { "sounds": [{ "name": "adventure_long:po_kong_hurt" }] },
+  "po_kong_step": { "sounds": [{ "name": "adventure_long:po_kong_step" }] },
+  "po_kong_attack": { "sounds": [{ "name": "adventure_long:po_kong_attack" }] },
+  "po_kong_death": { "sounds": [{ "name": "adventure_long:po_kong_death" }] }
+}

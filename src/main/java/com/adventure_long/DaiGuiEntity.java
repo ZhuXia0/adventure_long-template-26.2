@@ -51,6 +51,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 /** One server-owned attack state at a time; no terrain is actually destroyed. */
 public final class DaiGuiEntity extends Monster implements GeoEntity {
 	public static final float MAX_HEALTH = 1000, MELEE_DAMAGE = 20, SKILL_DAMAGE = 14;
+	public static final float EMERGE_DAMAGE = 25;
 	private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(DaiGuiEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Long> STATE_AGE = SynchedEntityData.defineId(DaiGuiEntity.class, EntityDataSerializers.LONG);
 	private static final EntityDataAccessor<Boolean> ENRAGED = SynchedEntityData.defineId(DaiGuiEntity.class, EntityDataSerializers.BOOLEAN);
@@ -487,7 +488,7 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 		playSound(SoundEvents.RAVAGER_ROAR, 2.5f, 0.55f);
 		level.sendParticles(ParticleTypes.CLOUD, getX(), getY(), getZ(), 30, 1.3, 0.4, 1.3, 0.1);
 		for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(2),
-			e -> e != this && (e instanceof Player || threat.containsKey(e)))) strike(level, entity, SKILL_DAMAGE, true);
+			e -> e != this && (e instanceof Player || threat.containsKey(e)))) strike(level, entity, EMERGE_DAMAGE, true);
 	}
 	private void finishBurrow(ServerLevel level) {
 

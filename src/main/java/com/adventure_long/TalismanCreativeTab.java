@@ -32,11 +32,16 @@ public final class TalismanCreativeTab {
 				output.accept(BandolierItem.ITEM);
 				output.accept(PankuBoxItem.ITEM);
 				output.accept(KunSummoningBlocks.KUN_STONE_ITEM);
+				output.accept(PoKongContent.GEN_STONE_ITEM);
+				output.accept(PoKongContent.MOUNTAIN_SHARD);
+				output.accept(PoKongContent.PO_KONG_CORE);
+				output.accept(PoKongContent.GEN_STONE_SHARD);
 				output.accept(DaiGuiContent.HORN);
 				output.accept(DaiGuiContent.KUN_FRAGMENT);
 				output.accept(DaiGuiContent.EARTH_CORE_CRYSTAL);
 				output.accept(DaiGuiContent.CORE);
 				output.accept(DaiGuiContent.FLOWER_DEMON_CHI);
+				output.accept(DrumDemonChiItem.ITEM);
 				output.accept(ImmortalArmor.HELMET);
 				output.accept(ImmortalArmor.CHESTPLATE);
 				output.accept(ImmortalArmor.LEGGINGS);

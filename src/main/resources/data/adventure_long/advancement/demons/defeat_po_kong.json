@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "adventure_long:po_kong_core"
+    },
+    "title": {
+      "translate": "advancement.adventure_long.demons.defeat_po_kong.title"
+    },
+    "description": {
+      "translate": "advancement.adventure_long.demons.defeat_po_kong.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "defeated": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "minecraft:entity_type": "adventure_long:po_kong"
+        }
+      }
+    }
+  },
+  "parent": "adventure_long:demons/summon_po_kong"
+}

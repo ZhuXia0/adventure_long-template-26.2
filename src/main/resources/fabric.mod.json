@@ -3,14 +3,10 @@
 	"id": "adventure_long",
 	"version": "${version}",
 	"name": "成龙历险记",
-	"description": "1.1 · 地魁出世：探索沙漠坤位地宫，以潘库宝盒开启坤门，挑战地魁，打造花之魔气与不死神明装备，寻找十二枚符咒。",
+	"description": "1.2 · 波刚与艮之神社：探索樱花林与森林神社，使用潘库宝盒和艮之石召唤山之恶魔波刚，收集材料制作鼓之魔气，以混乱效果驱使敌对生物互相攻击。保留地魁、坤位地宫与十二符咒冒险。",
 	"authors": [
 		"ZhuXia0"
 	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
 	"license": "CC0-1.0",
 	"icon": "assets/adventure_long/icon.png",
 	"environment": "*",

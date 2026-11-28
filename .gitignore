@@ -38,3 +38,9 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# Local verification output and Python caches
+run-client-smoke/
+logs/
+__pycache__/
+*.pyc

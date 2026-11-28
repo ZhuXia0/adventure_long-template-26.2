@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "adventure_long:kun_stone"
+    },
+    "title": {
+      "translate": "advancement.adventure_long.demons.summon_dai_gui.title"
+    },
+    "description": {
+      "translate": "advancement.adventure_long.demons.summon_dai_gui.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "summoned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "adventure_long:demons/root"
+}

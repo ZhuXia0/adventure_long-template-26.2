@@ -3,7 +3,10 @@
 	"package": "com.adventure_long.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"MaxHealthAttributeAccessor",
 		"ImmortalEffectAccessor",
+		"ConfusionMixin",
+		"ConfusionMixin$Immunity",
 		"OxMiningProgressMixin",
 		"OxBreakDropsMixin",
 		"OxBreakDropsMixin$Spawn",
