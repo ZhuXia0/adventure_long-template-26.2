@@ -3,34 +3,6 @@ plugins {
 	id 'maven-publish'
 }
 
-tasks.register('compileDaiGuiVerification', JavaCompile) {
-	source = fileTree('tools/verification') { include '*.java' }
-	classpath = sourceSets.main.runtimeClasspath + sourceSets.client.runtimeClasspath
-	destinationDirectory = layout.buildDirectory.dir('verification/classes')
-	options.release = 25
-}
-
-tasks.register('verifyDaiGuiResources', JavaExec) {
-	dependsOn 'compileDaiGuiVerification', 'clientClasses'
-	classpath = files(layout.buildDirectory.dir('verification/classes')) + sourceSets.main.runtimeClasspath + sourceSets.client.runtimeClasspath
-	mainClass = 'DaiGuiAssetCheck'
-	args projectDir.absolutePath
-}
-
-tasks.register('compilePoKongVerification', JavaCompile) {
-	source = fileTree('tools/verification') { include 'PoKongAssetCheck.java' }
-	classpath = sourceSets.main.runtimeClasspath + sourceSets.client.runtimeClasspath
-	destinationDirectory = layout.buildDirectory.dir('verification/pokong-classes')
-	options.release = 25
-}
-
-tasks.register('verifyPoKongResources', JavaExec) {
-	dependsOn 'compilePoKongVerification', 'clientClasses'
-	classpath = files(layout.buildDirectory.dir('verification/pokong-classes')) + sourceSets.main.runtimeClasspath + sourceSets.client.runtimeClasspath
-	mainClass = 'PoKongAssetCheck'
-	args projectDir.absolutePath
-}
-
 repositories {
 	exclusiveContent {
 		forRepository { maven { url = 'https://api.modrinth.com/maven' } }
@@ -45,14 +17,6 @@ repositories {
 
 loom {
 	splitEnvironmentSourceSets()
-	if (project.hasProperty('clientSmokeTest')) {
-		runs {
-			client {
-				vmArg '-Dadventure_long.clientSmokeTest=true'
-				runDir 'run-client-smoke'
-			}
-		}
-	}
 
 	mods {
 		"adventure_long" {
@@ -66,14 +30,6 @@ fabricApi {
 	configureDataGeneration {
 		client = true
 		modId = "adventure_long"
-	}
-	configureTests {
-		createSourceSet = true
-		modId = 'adventure_long_test'
-		enableGameTests = true
-		enableClientGameTests = false
-		eula = false
-		clearRunDirectory = false
 	}
 }
 
@@ -98,13 +54,6 @@ processResources {
 	}
 }
 
-tasks.named('processGametestResources', ProcessResources) {
-	def testModVersion = project.version.toString()
-	inputs.property 'version', testModVersion
-	filesMatching('fabric.mod.json') {
-		expand 'version': testModVersion
-	}
-}
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25

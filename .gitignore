@@ -30,7 +30,8 @@ bin/
 
 # fabric
 
-run/
+/run/
+/run-*/
 
 # java
 
@@ -39,8 +40,9 @@ replay_*.log
 *.hprof
 *.jfr
 
-# Local verification output and Python caches
-run-client-smoke/
-logs/
+# Local output and Python caches
+/logs/
+/output/
+*.log
 __pycache__/
 *.pyc

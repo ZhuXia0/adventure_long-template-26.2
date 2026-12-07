@@ -16,7 +16,6 @@ import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -50,6 +49,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 /** One server-owned attack state at a time; no terrain is actually destroyed. */
 public final class DaiGuiEntity extends Monster implements GeoEntity {
+    private final BossPursuit pursuit = new BossPursuit();
+
 	public static final float MAX_HEALTH = 1000, MELEE_DAMAGE = 20, SKILL_DAMAGE = 14;
 	public static final float EMERGE_DAMAGE = 25;
 	private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(DaiGuiEntity.class, EntityDataSerializers.INT);
@@ -60,7 +61,7 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 		ROCK_TELEGRAPH, BURROW_TELEGRAPH, CRACK_EXECUTE, PILLAR_EXECUTE, ROCK_EXECUTE,
 		BURROW_ENTER, BURROW_MOVE, EMERGE, STAGGER, DEATH, ENRAGE }
 	private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
-	private static final int[] COOLDOWNS = {100, 120, 75, 180};
+	private static final int[] COOLDOWNS = {75, 90, 56, 135};
 	private final int[] readyAt = new int[4];
 	private final Map<LivingEntity, Threat> threat = new HashMap<>();
 	private final Map<LivingEntity, Integer> rootedUntil = new HashMap<>();
@@ -94,6 +95,7 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 	}
 	@Override protected void readAdditionalSaveData(ValueInput in) {
 		super.readAdditionalSaveData(in);
+        getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(BossPursuit.RANGE);
 		freshSpawn=false;
 		pendingDeathDrops.clear();pendingDeathDrops.addAll(in.read("KunPendingDrops",ItemStack.CODEC.listOf()).orElse(List.of()));
 		arenaId=null;encounterId=null;
@@ -114,7 +116,7 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 	public static AttributeSupplier.Builder attributes() {
 		return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, MAX_HEALTH)
 			.add(Attributes.ATTACK_DAMAGE, MELEE_DAMAGE).add(Attributes.MOVEMENT_SPEED, 0.27)
-			.add(Attributes.FOLLOW_RANGE, 40);
+			.add(Attributes.FOLLOW_RANGE, BossPursuit.RANGE);
 	}
 	@Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
@@ -129,6 +131,11 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 		entityData.set(STATE, state.ordinal());
 		entityData.set(STATE_AGE, level().getGameTime());
 		stateStart = tickCount;
+		if(!level().isClientSide()){
+			if(state==State.ALERT)playSound(DaiGuiSounds.ALERT,1.0f,1);
+			else if(state==State.STAGGER)playSound(DaiGuiSounds.STAGGER,.65f,1);
+			else if(state==State.BURROW_ENTER)playSound(DaiGuiSounds.BURROW_ENTER,1.1f,1);
+		}
 		if (state != State.IDLE && state != State.CHASE && state != State.BURROW_MOVE) {
 			getNavigation().stop();
 			setDeltaMovement(0, getDeltaMovement().y, 0);
@@ -230,7 +237,7 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 		if (tickCount == 1 && freshSpawn) {
 			enter(State.SPAWN);
 			level.sendParticles(ParticleTypes.CLOUD, getX(), getY(), getZ(), 18, 0.7, 0.1, 0.7, 0.04);
-			playSound(SoundEvents.GRAVEL_BREAK, 1.4f, 0.7f);
+			playSound(DaiGuiSounds.SPAWN,1.2f,1);
 		}
 		updateRock(level);
 		rootedUntil.entrySet().removeIf(entry -> {
@@ -242,8 +249,8 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 		});
 		bossBar.setProgress(getHealth() / MAX_HEALTH);
 		if (getHealth() < MAX_HEALTH / 2 && !enraged()) enragePending = true;
-		if (getTarget() != null && tickCount % 12 == 0 && getDeltaMovement().horizontalDistanceSqr() > 0.003)
-			playSound(SoundEvents.GRAVEL_STEP, 1.7f, 0.55f);
+		if ((state()==State.IDLE||state()==State.CHASE)&&onGround()&&tickCount%12==0&&getDeltaMovement().horizontalDistanceSqr()>.003)
+			playSound(DaiGuiSounds.STEP,.8f,.94f+getRandom().nextFloat()*.12f);
 		if (tickCount >= nextTargetScan) {
 			nextTargetScan = tickCount + 15;
 			chooseTarget(level);
@@ -253,7 +260,7 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 			enragePending = false;
 			entityData.set(ENRAGED, true);
 			enter(State.ENRAGE);
-			playSound(SoundEvents.RAVAGER_ROAR, 2.5f, 0.62f);
+			playSound(DaiGuiSounds.ENRAGE,1.35f,1);
 		}
 		int elapsed = tickCount - stateStart;
 		if (state() != State.IDLE && state() != State.CHASE && state() != State.BURROW_MOVE) {
@@ -264,10 +271,10 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 		}
 		switch (state()) {
 			case SPAWN -> { if (elapsed >= SPAWN_LENGTH) enter(target == null ? State.IDLE : State.ALERT); }
-			case IDLE -> { if (target != null) { enter(State.ALERT); playSound(SoundEvents.RAVAGER_AMBIENT, 1.5f, 0.7f); } }
+			case IDLE -> { if (target != null) enter(State.ALERT); }
 			case ALERT -> { if (elapsed >= ALERT_LENGTH) finishAction(); }
 			case STAGGER -> { if (elapsed >= STAGGER_LENGTH) finishAction(); }
-			case ENRAGE -> { if (elapsed == 16) groundImpact(level, 1.8); if (elapsed >= ENRAGE_LENGTH) finishAction(); }
+			case ENRAGE -> { if (elapsed == 16) {groundImpact(level,1.8);playSound(DaiGuiSounds.STOMP,1.2f,1);} if (elapsed >= ENRAGE_LENGTH) finishAction(); }
 			case MELEE_SWING -> tickMelee(level, target, elapsed);
 			case CRACK_TELEGRAPH -> { telegraph(level, elapsed); if (elapsed >= CRACK_WINDUP) enter(State.CRACK_EXECUTE); }
 			case PILLAR_TELEGRAPH -> { telegraph(level, elapsed); if (elapsed >= PILLAR_WINDUP) enter(State.PILLAR_EXECUTE); }
@@ -285,7 +292,7 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 					net.minecraft.core.BlockPos.containing(getX() + step.x, getY(), getZ() + step.z));
 				setPos(getX() + step.x, surface.getY(), getZ() + step.z);
 				level.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 0.15, getZ(), 8, 0.7, 0, 0.7, 0.04);
-				if (elapsed % 6 == 0) playSound(SoundEvents.GRAVEL_STEP, 1.1f, 0.6f);
+				if (elapsed%10==0)playSound(DaiGuiSounds.BURROW_MOVE,.72f,.96f+getRandom().nextFloat()*.08f);
 				if (to.horizontalDistanceSqr() < 5 || elapsed > 35) finishBurrow(level);
 			}
 			case EMERGE -> { if (elapsed == EMERGE_HIT) executeEmerge(level); if (elapsed >= EMERGE_LENGTH) finishAction(); }
@@ -339,7 +346,7 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 		if (elapsed == hit - 2) {
 			double radians = Math.toRadians(attackYaw);
 			setDeltaMovement(-Math.sin(radians) * 0.38, getDeltaMovement().y, Math.cos(radians) * 0.38);
-			playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.5f, 0.7f);
+			playSound(DaiGuiSounds.SWING,.8f,swingVariant()==2?.9f:1);
 		}
 		if (elapsed == hit) {
 			if (target != null && inRange(target, 4) && hasLineOfSight(target)) {
@@ -349,7 +356,7 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 				Vec3 flat = new Vec3(to.x, 0, to.z).normalize();
 				if (flat.dot(forward) > 0.15 || to.horizontalDistanceSqr() < 0.3) strike(level, target, MELEE_DAMAGE, swingVariant() == 2);
 			}
-			playSound(swingVariant() == 2 ? SoundEvents.STONE_HIT : SoundEvents.PLAYER_ATTACK_STRONG, 1.8f, 0.65f);
+			playSound(swingVariant()==2?DaiGuiSounds.HORN_HIT:DaiGuiSounds.MELEE_HIT,1.1f,1);
 		}
 		int chain = swingVariant() == 0 ? RIGHT_CHAIN : LEFT_CHAIN;
 		if (swingVariant() < 2 && elapsed == chain && target != null && inRange(target, 5)
@@ -361,7 +368,7 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 			return;
 		}
 		if (elapsed >= meleeLength()) {
-			nextMelee = tickCount + (enraged() ? 7 : 14);
+			nextMelee = tickCount + (enraged() ? 5 : 10);
 			finishAction();
 		}
 	}
@@ -390,10 +397,10 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 		threat.entrySet().removeIf(e -> !e.getKey().isAlive() || e.getKey().level() != level || tickCount - e.getValue().lastHit > 200);
 		LivingEntity best = null;
 		double score = -1;
-		for (LivingEntity candidate : level.getEntitiesOfClass(LivingEntity.class, new AABB(blockPosition()).inflate(40),
-			e -> e instanceof Player && !e.isSpectator() && e.isAlive() || threat.containsKey(e))) {
+		for (LivingEntity candidate : level.getEntitiesOfClass(LivingEntity.class, new AABB(blockPosition()).inflate(BossPursuit.RANGE),
+			e -> e.isAlive() && (e instanceof Player p ? !p.isCreative() && !p.isSpectator() : threat.containsKey(e)))) {
 			double distance = distanceToSqr(candidate);
-			if (distance > 40 * 40 || !hasLineOfSight(candidate) && !threat.containsKey(candidate)) continue;
+			if (distance > BossPursuit.RANGE * BossPursuit.RANGE) continue;
 			Threat record = threat.get(candidate);
 			double rating = 50 / (distance + 4) + (record == null ? 0 : record.damage * 2)
 				+ (record != null && (distance > 20 || candidate.getY() > getY() + 3) ? 15 : 0);
@@ -404,6 +411,7 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 	private void combatChoice(ServerLevel level, LivingEntity target) {
 		double distance = distanceToSqr(target);
 		boolean blocked = !hasLineOfSight(target), high = target.getY() > getY() + 3;
+        if (blocked || distance > 24*24) { pursuit.move(this,target.position(),1.15); return; }
 		int nearby = level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(6), Player::isAlive).size();
 		if (distance < 18 && tickCount >= readyAt[0]) { prepare(State.CRACK_TELEGRAPH, 0, target); return; }
 		if ((blocked || high || distance > 100) && tickCount >= readyAt[2]) { prepare(State.ROCK_TELEGRAPH, 2, target); return; }
@@ -417,15 +425,17 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 			return;
 		}
 		getLookControl().setLookAt(target, 20, 15);
-		getNavigation().moveTo(target, 1.15);
+		pursuit.move(this,target.position(),1.15);
 	}
 	private void prepare(State state, int index, LivingEntity target) {
-		readyAt[index] = tickCount + (index == 3 && enraged() ? 115 : COOLDOWNS[index]);
+		readyAt[index] = tickCount + (index == 3 && enraged() ? 86 : COOLDOWNS[index]);
 		attackTarget = target;
 		attackPoint = target.position();
 		getNavigation().stop();
 		enter(state);
-		playSound(SoundEvents.RAVAGER_ROAR, 1.5f, 0.85f);
+		playSound(switch(state){
+			case CRACK_TELEGRAPH->DaiGuiSounds.CRACK_CHARGE;case PILLAR_TELEGRAPH->DaiGuiSounds.PILLAR_CHARGE;
+			case ROCK_TELEGRAPH->DaiGuiSounds.ROCK_LIFT;default->DaiGuiSounds.BURROW_CHARGE;},.9f,1);
 	}
 	private boolean inRange(LivingEntity target, double radius) { return target.isAlive() && distanceToSqr(target) <= radius * radius; }
 	private void strike(ServerLevel level, LivingEntity target, float damage, boolean knock) {
@@ -435,7 +445,7 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 		}
 	}
 	private void executeCrack(ServerLevel level) {
-		playSound(SoundEvents.GRAVEL_BREAK, 2.5f, 0.65f);
+		soundAt(level,DaiGuiSounds.CRACK,attackPoint,1.3f);
 		level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, attackPoint.x, attackPoint.y, attackPoint.z, 18, 2, 0.1, 2, 0.03);
 		for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, new AABB(attackPoint, attackPoint).inflate(2.5, 1, 2.5),
 			e -> e != this && (e instanceof Player || threat.containsKey(e)))) {
@@ -444,7 +454,7 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 		}
 	}
 	private void executePillar(ServerLevel level) {
-		playSound(SoundEvents.STONE_BREAK, 2.3f, 0.65f);
+		soundAt(level,DaiGuiSounds.PILLAR,attackPoint,1.25f);
 		for (int y = 0; y < 4; y++) level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState()),
 			attackPoint.x, attackPoint.y + y * 0.55, attackPoint.z, 15, 0.65, 0.12, 0.65, 0.03);
 		for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, new AABB(attackPoint, attackPoint).inflate(1.5, 2, 1.5),
@@ -460,7 +470,7 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 		Vec3 aim = attackPoint.add(0, attackTarget.getBbHeight() * 0.5, 0).subtract(rockPosition);
 		rockVelocity = aim.normalize().scale(1.35);
 		rockTicks = Math.min(45, (int)Math.ceil(aim.length() / 1.35) + 4);
-		playSound(SoundEvents.STONE_BREAK, 1.6f, 0.55f);
+		soundAt(level,DaiGuiSounds.ROCK_THROW,rockPosition,1.05f);
 	}
 	private void updateRock(ServerLevel level) {
 		if (rockTicks <= 0) return;
@@ -482,10 +492,10 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 		rockTicks = 0;
 		level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState()),
 			rockPosition.x, rockPosition.y, rockPosition.z, 35, 0.65, 0.5, 0.65, 0.1);
-		playSound(SoundEvents.STONE_BREAK, 2.0f, 0.65f);
+		soundAt(level,DaiGuiSounds.ROCK_IMPACT,rockPosition,1.25f);
 	}
 	private void executeEmerge(ServerLevel level) {
-		playSound(SoundEvents.RAVAGER_ROAR, 2.5f, 0.55f);
+		playSound(DaiGuiSounds.EMERGE,1.3f,1);
 		level.sendParticles(ParticleTypes.CLOUD, getX(), getY(), getZ(), 30, 1.3, 0.4, 1.3, 0.1);
 		for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(2),
 			e -> e != this && (e instanceof Player || threat.containsKey(e)))) strike(level, entity, EMERGE_DAMAGE, true);
@@ -531,7 +541,7 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 			if (deathTime == DEATH_IMPACT) {
 				server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DIRT.defaultBlockState()),
 					getX(), getY() + 0.2, getZ(), 90, 1.1, 0.25, 1.1, 0.16);
-				playSound(SoundEvents.GRAVEL_BREAK, 2.5f, 0.5f);
+				playSound(DaiGuiSounds.DEATH_IMPACT,1.3f,1);
 				for (ItemStack stack : pendingDeathDrops) spawnAtLocation(server, stack);
 				pendingDeathDrops.clear();
 			}
@@ -542,7 +552,10 @@ public final class DaiGuiEntity extends Monster implements GeoEntity {
 			}
 		}
 	}
-	@Override protected SoundEvent getAmbientSound() { return SoundEvents.RAVAGER_AMBIENT; }
-	@Override protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.RAVAGER_HURT; }
-	@Override protected SoundEvent getDeathSound() { return SoundEvents.STONE_BREAK; }
+	private void soundAt(ServerLevel level,SoundEvent sound,Vec3 pos,float volume){level.playSound(null,pos.x,pos.y,pos.z,sound,getSoundSource(),volume,1);}
+	@Override protected void playStepSound(BlockPos pos,net.minecraft.world.level.block.state.BlockState block){}
+	@Override public int getAmbientSoundInterval(){return 240;}
+	@Override protected SoundEvent getAmbientSound() { return state()==State.IDLE&&getTarget()==null?DaiGuiSounds.AMBIENT:null; }
+	@Override protected SoundEvent getHurtSound(DamageSource source) { return DaiGuiSounds.HURT; }
+	@Override protected SoundEvent getDeathSound() { return DaiGuiSounds.DEATH; }
 }

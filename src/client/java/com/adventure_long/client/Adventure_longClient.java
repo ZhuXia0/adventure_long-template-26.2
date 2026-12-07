@@ -24,8 +24,11 @@ public class Adventure_longClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		AbilityEffectsClient.register();
+		GourdMiningClient.register();
 		DrumDemonChiRenderer.register();
-		if(Boolean.getBoolean("adventure_long.clientSmokeTest"))DrumClientSmokeTest.register();
+		FanDemonChiRenderer.register();
+		HsiWuEquipmentRenderer.register();
+		HsiWuWingInput.register();
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(
             com.adventure_long.PankuMechanismBlock.TYPE,PankuMechanismRenderer::new);
 		KeyMapping.Category talismanKeys = KeyMapping.Category.register(Adventure_long.id("adventure_long"));
@@ -38,6 +41,12 @@ public class Adventure_longClient implements ClientModInitializer {
 		MenuScreens.register(TalismanWorkbenchMenu.TYPE, TalismanWorkbenchScreen::new);
 		EntityRenderers.register(DaiGuiContent.DAI_GUI, DaiGuiRenderer::new);
 		EntityRenderers.register(com.adventure_long.PoKongContent.PO_KONG, PoKongRenderer::new);
+		EntityRenderers.register(com.adventure_long.XiaoFungContent.XIAO_FUNG, XiaoFungRenderer::new);
+		EntityRenderers.register(com.adventure_long.BaiTzaContent.BAI_TZA, BaiTzaRenderer::new);
+		EntityRenderers.register(com.adventure_long.ZhongSuContent.ZHONG_SU, ZhongSuRenderer::new);
+		EntityRenderers.register(com.adventure_long.HsiWuContent.HSI_WU, HsiWuRenderer::new);
+		EntityRenderers.register(com.adventure_long.ShadowNinjaContent.NINJA, ShadowNinjaRenderer::new);
+		EntityRenderers.register(com.adventure_long.ShadowNinjaContent.SHURIKEN_ENTITY, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
 		KeyMapping key = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 			"key.adventure_long.open_bandolier", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B,
 			talismanKeys));

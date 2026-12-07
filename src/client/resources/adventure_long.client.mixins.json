@@ -1,28 +1,37 @@
 {
-	"required": true,
-	"package": "com.adventure_long.client.mixin",
-	"compatibilityLevel": "JAVA_25",
-	"client": [
-		"TalismanSelectionMixin",
-		"BandolierUseMixin",
-		"ExampleClientMixin",
-		"TalismanCooldownMixin",
-		"PigUseInputMixin",
-		"SnakeRenderStateMixin",
-		"SnakeRenderMixin",
-		"SnakeRenderMixin$Hands",
-		"GoatCameraMixin",
-		"GoatCameraMixin$View",
-		"GoatCameraMixin$Keyboard",
-		"GoatCameraMixin$Game",
-		"GoatCameraMixin$Hands",
-		"MonkeyRendererMixin",
-		"MonkeyInventoryMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	}
+  "required": true,
+  "package": "com.adventure_long.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "TalismanSelectionMixin",
+    "BandolierUseMixin",
+    "ExampleClientMixin",
+    "LaserRenderTypeInvoker",
+    "XiaoFungBossBarMixin",
+    "TalismanCooldownMixin",
+    "PigUseInputMixin",
+    "FanAttackInputMixin",
+    "GourdMiningHandsMixin",
+    "DragonHandsMixin",
+    "DragonRecoilMixin",
+    "SnakeRenderStateMixin",
+    "SnakeRenderMixin",
+    "SnakeRenderMixin$Hands",
+    "GoatCameraMixin",
+    "GoatCameraMixin$View",
+    "GoatCameraMixin$Keyboard",
+    "GoatCameraMixin$Game",
+    "GoatCameraMixin$Hands",
+    "MonkeyRendererMixin",
+    "MonkeyInventoryMixin",
+    "ZhongSuBossBarMixin",
+    "UncleRayHandsMixin",
+    "UncleRayHandsMixin$Layer"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
 }

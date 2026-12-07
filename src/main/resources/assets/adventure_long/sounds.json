@@ -1,8 +1,609 @@
 {
-  "po_kong_ambient": { "sounds": [{ "name": "adventure_long:po_kong_ambient" }] },
-  "po_kong_roar": { "sounds": [{ "name": "adventure_long:po_kong_roar" }] },
-  "po_kong_hurt": { "sounds": [{ "name": "adventure_long:po_kong_hurt" }] },
-  "po_kong_step": { "sounds": [{ "name": "adventure_long:po_kong_step" }] },
-  "po_kong_attack": { "sounds": [{ "name": "adventure_long:po_kong_attack" }] },
-  "po_kong_death": { "sounds": [{ "name": "adventure_long:po_kong_death" }] }
+  "po_kong_ambient": {
+    "subtitle": "subtitles.adventure_long.po_kong_ambient",
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_ambient",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "po_kong_roar": {
+    "subtitle": "subtitles.adventure_long.po_kong_roar",
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_roar",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "po_kong_hurt": {
+    "subtitle": "subtitles.adventure_long.po_kong_hurt",
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_hurt",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "po_kong_step": {
+    "subtitle": "subtitles.adventure_long.po_kong_step",
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_step",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "po_kong_attack": {
+    "subtitle": "subtitles.adventure_long.po_kong_attack",
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_attack",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "po_kong_death": {
+    "subtitle": "subtitles.adventure_long.po_kong_death",
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_death",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "xiao_fung_ambient": {
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_ambient",
+        "pitch": 1.25
+      }
+    ]
+  },
+  "xiao_fung_inhale": {
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_ambient",
+        "pitch": 1.5
+      }
+    ]
+  },
+  "xiao_fung_exhale": {
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_attack",
+        "pitch": 1.35
+      }
+    ]
+  },
+  "xiao_fung_vent": {
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_step",
+        "pitch": 1.7
+      }
+    ]
+  },
+  "xiao_fung_vortex": {
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_roar",
+        "pitch": 1.4
+      }
+    ]
+  },
+  "xiao_fung_hurt": {
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_hurt",
+        "pitch": 1.35
+      }
+    ]
+  },
+  "xiao_fung_death": {
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_death",
+        "pitch": 1.25
+      }
+    ]
+  },
+  "bai_tza_ambient": {
+    "subtitle": "subtitles.adventure_long.bai_tza_ambient",
+    "sounds": [
+      {
+        "name": "adventure_long:bai_tza/ambient_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:bai_tza/ambient_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:bai_tza/ambient_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bai_tza_draw": {
+    "subtitle": "subtitles.adventure_long.bai_tza_draw",
+    "sounds": [
+      {
+        "name": "adventure_long:bai_tza/draw",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bai_tza_surge": {
+    "subtitle": "subtitles.adventure_long.bai_tza_surge",
+    "sounds": [
+      {
+        "name": "adventure_long:bai_tza/surge",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bai_tza_liquefy": {
+    "subtitle": "subtitles.adventure_long.bai_tza_liquefy",
+    "sounds": [
+      {
+        "name": "adventure_long:bai_tza/liquefy",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bai_tza_orb": {
+    "subtitle": "subtitles.adventure_long.bai_tza_orb",
+    "sounds": [
+      {
+        "name": "adventure_long:bai_tza/orb",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bai_tza_hurt": {
+    "subtitle": "subtitles.adventure_long.bai_tza_hurt",
+    "sounds": [
+      {
+        "name": "adventure_long:bai_tza/hurt_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:bai_tza/hurt_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:bai_tza/hurt_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bai_tza_death": {
+    "subtitle": "subtitles.adventure_long.bai_tza_death",
+    "sounds": [
+      {
+        "name": "adventure_long:bai_tza/death",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "shadow_ninja_hurt": {
+    "subtitle": "subtitles.adventure_long.shadow_ninja_hurt",
+    "sounds": [
+      {
+        "name": "adventure_long:shadow_ninja/hurt_1"
+      },
+      {
+        "name": "adventure_long:shadow_ninja/hurt_2"
+      },
+      {
+        "name": "adventure_long:shadow_ninja/hurt_3"
+      }
+    ]
+  },
+  "shadow_ninja_dissolve": {
+    "subtitle": "subtitles.adventure_long.shadow_ninja_dissolve",
+    "sounds": [
+      {
+        "name": "adventure_long:shadow_ninja/dissolve"
+      }
+    ]
+  },
+  "shadow_ninja_death": {
+    "subtitle": "subtitles.adventure_long.shadow_ninja_death",
+    "sounds": [
+      {
+        "name": "adventure_long:shadow_ninja/death"
+      }
+    ]
+  },
+  "bai_tza_spawn": {
+    "subtitle": "subtitles.adventure_long.bai_tza_spawn",
+    "sounds": [
+      {
+        "name": "adventure_long:bai_tza/spawn",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "bai_tza_alert": {
+    "subtitle": "subtitles.adventure_long.bai_tza_alert",
+    "sounds": [
+      {
+        "name": "adventure_long:bai_tza/alert",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bai_tza_enrage": {
+    "subtitle": "subtitles.adventure_long.bai_tza_enrage",
+    "sounds": [
+      {
+        "name": "adventure_long:bai_tza/enrage",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "bai_tza_charge": {
+    "subtitle": "subtitles.adventure_long.bai_tza_charge",
+    "sounds": [
+      {
+        "name": "adventure_long:bai_tza/charge",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bai_tza_tether": {
+    "subtitle": "subtitles.adventure_long.bai_tza_tether",
+    "sounds": [
+      {
+        "name": "adventure_long:bai_tza/tether",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bai_tza_ritual": {
+    "subtitle": "subtitles.adventure_long.bai_tza_ritual",
+    "sounds": [
+      {
+        "name": "adventure_long:bai_tza/ritual",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "bai_tza_ritual_pulse": {
+    "subtitle": "subtitles.adventure_long.bai_tza_ritual_pulse",
+    "sounds": [
+      {
+        "name": "adventure_long:bai_tza/ritual_pulse",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "bai_tza_feed": {
+    "subtitle": "subtitles.adventure_long.bai_tza_feed",
+    "sounds": [
+      {
+        "name": "adventure_long:bai_tza/feed",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_ambient": {
+    "subtitle": "subtitles.adventure_long.dai_gui_ambient",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/ambient_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:dai_gui/ambient_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:dai_gui/ambient_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_spawn": {
+    "subtitle": "subtitles.adventure_long.dai_gui_spawn",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/spawn",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "dai_gui_alert": {
+    "subtitle": "subtitles.adventure_long.dai_gui_alert",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/alert",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_step": {
+    "subtitle": "subtitles.adventure_long.dai_gui_step",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/step_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:dai_gui/step_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:dai_gui/step_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_enrage": {
+    "subtitle": "subtitles.adventure_long.dai_gui_enrage",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/enrage",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "dai_gui_stomp": {
+    "subtitle": "subtitles.adventure_long.dai_gui_stomp",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/stomp",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_swing": {
+    "subtitle": "subtitles.adventure_long.dai_gui_swing",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/swing_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:dai_gui/swing_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_melee_hit": {
+    "subtitle": "subtitles.adventure_long.dai_gui_melee_hit",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/melee_hit_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:dai_gui/melee_hit_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_horn_hit": {
+    "subtitle": "subtitles.adventure_long.dai_gui_horn_hit",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/horn_hit",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_crack_charge": {
+    "subtitle": "subtitles.adventure_long.dai_gui_crack_charge",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/crack_charge",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_crack": {
+    "subtitle": "subtitles.adventure_long.dai_gui_crack",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/crack_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "adventure_long:dai_gui/crack_2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "dai_gui_pillar_charge": {
+    "subtitle": "subtitles.adventure_long.dai_gui_pillar_charge",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/pillar_charge",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_pillar": {
+    "subtitle": "subtitles.adventure_long.dai_gui_pillar",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/pillar",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "dai_gui_rock_lift": {
+    "subtitle": "subtitles.adventure_long.dai_gui_rock_lift",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/rock_lift_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:dai_gui/rock_lift_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_rock_throw": {
+    "subtitle": "subtitles.adventure_long.dai_gui_rock_throw",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/rock_throw_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:dai_gui/rock_throw_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_rock_impact": {
+    "subtitle": "subtitles.adventure_long.dai_gui_rock_impact",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/rock_impact_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:dai_gui/rock_impact_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:dai_gui/rock_impact_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_burrow_charge": {
+    "subtitle": "subtitles.adventure_long.dai_gui_burrow_charge",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/burrow_charge",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_burrow_enter": {
+    "subtitle": "subtitles.adventure_long.dai_gui_burrow_enter",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/burrow_enter",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_burrow_move": {
+    "subtitle": "subtitles.adventure_long.dai_gui_burrow_move",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/burrow_move_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:dai_gui/burrow_move_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:dai_gui/burrow_move_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_emerge": {
+    "subtitle": "subtitles.adventure_long.dai_gui_emerge",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/emerge_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "adventure_long:dai_gui/emerge_2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "dai_gui_hurt": {
+    "subtitle": "subtitles.adventure_long.dai_gui_hurt",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/hurt_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:dai_gui/hurt_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "adventure_long:dai_gui/hurt_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_stagger": {
+    "subtitle": "subtitles.adventure_long.dai_gui_stagger",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/stagger",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_death": {
+    "subtitle": "subtitles.adventure_long.dai_gui_death",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/death",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dai_gui_death_impact": {
+    "subtitle": "subtitles.adventure_long.dai_gui_death_impact",
+    "sounds": [
+      {
+        "name": "adventure_long:dai_gui/death_impact",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "po_kong_charge": {
+    "subtitle": "subtitles.adventure_long.po_kong_charge",
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_charge",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "po_kong_bounce": {
+    "subtitle": "subtitles.adventure_long.po_kong_bounce",
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_bounce",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "po_kong_rock_throw": {
+    "subtitle": "subtitles.adventure_long.po_kong_rock_throw",
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_rock_throw",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "po_kong_crash": {
+    "subtitle": "subtitles.adventure_long.po_kong_crash",
+    "sounds": [
+      {
+        "name": "adventure_long:po_kong_crash",
+        "attenuation_distance": 24
+      }
+    ]
+  }
 }

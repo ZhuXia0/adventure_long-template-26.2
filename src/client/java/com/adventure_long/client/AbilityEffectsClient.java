@@ -7,26 +7,28 @@ import net.minecraft.world.phys.Vec3;
 
 public final class AbilityEffectsClient {
 	private AbilityEffectsClient() { }
-	private static final net.minecraft.core.particles.DustParticleOptions YELLOW_BEAM =
-		new net.minecraft.core.particles.DustParticleOptions(0xFFE44D, 0.8f);
 	public static void register() {
+		PigLaserRenderer.register();
+		UncleRayRenderer.register();
+		ShadowPortalEffects.register();
+		ZhongSuLightningEffects.register();
+		DragonFlameRenderer.register();
 		ClientPlayNetworking.registerGlobalReceiver(AbilityEffects.Effect.TYPE, (p, context) -> {
 			var client = context.client();
 			client.execute(() -> {
 				if (client.level == null) return;
 				Vec3 start = new Vec3(p.sx(), p.sy(), p.sz());
 				Vec3 end = new Vec3(p.ex(), p.ey(), p.ez());
-				if (p.kind() == AbilityEffects.LASER) {
-					Vec3 direction = end.subtract(start).normalize();
-					Vec3 side = new Vec3(-direction.z, 0, direction.x).normalize().scale(0.12);
-					int steps = Math.min(100, Math.max(2, (int) (start.distanceTo(end) * 3)));
-					for (int i = 0; i <= steps; i++) {
-						Vec3 point = start.lerp(end, i / (double) steps);
-						for (int beam : new int[] {-1, 1}) {
-							Vec3 at = point.add(side.scale(beam));
-							client.level.addParticle(YELLOW_BEAM, at.x, at.y, at.z, 0, 0, 0);
-						}
-					}
+				if(p.kind()==AbilityEffects.SHADOW_PORTAL){ShadowPortalEffects.receive(client.level,start);
+				} else if(p.kind()==AbilityEffects.UNCLE_RAY){UncleRayRenderer.receive(client.level,p.sourceId(),(int)p.radius(),start,end);
+				} else if (p.kind()>=AbilityEffects.ZHONG_CHARGE && p.kind()<=AbilityEffects.ZHONG_IMPACT) {
+					ZhongSuLightningEffects.receive(client.level,p);
+				} else if (p.kind() >= AbilityEffects.WATER_CHARGE && p.kind() <= AbilityEffects.WATER_CAGE) {
+					BaiTzaWaterEffects.receive(client.level,p.kind(),start,end);
+				} else if (p.kind() == AbilityEffects.DRAGON_BREATH) {
+					DragonFlameRenderer.receive(client.level,p.sourceId(),start,end,p.radius());
+				} else if (p.kind() == AbilityEffects.LASER) {
+					PigLaserRenderer.receive(client.level,p.sourceId(),start,end);
 				} else {
 					var particle = p.kind() == AbilityEffects.SNOW ? ParticleTypes.SNOWFLAKE
 						: switch (p.kind()) {
@@ -52,4 +54,5 @@ public final class AbilityEffectsClient {
 			});
 		});
 	}
+
 }

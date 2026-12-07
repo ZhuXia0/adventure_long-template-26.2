@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "adventure_long:item/gourd_demon_chi"
+  }
+}

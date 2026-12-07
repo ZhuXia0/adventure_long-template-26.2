@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"adventure_long:xun_stone"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]}

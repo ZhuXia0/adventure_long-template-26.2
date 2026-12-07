@@ -29,6 +29,7 @@ public final class DaiGuiContent {
 		return Registry.register(BuiltInRegistries.ITEM, id, new Item(properties));
 	}
 	public static void register() {
+		DaiGuiSounds.register();
 		FabricDefaultAttributeRegistry.register(DAI_GUI, DaiGuiEntity.attributes());
 	}
 }

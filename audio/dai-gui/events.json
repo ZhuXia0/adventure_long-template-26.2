@@ -1,0 +1,175 @@
+{
+  "dur": 22.8,
+  "events": [
+    {
+      "t": 0,
+      "type": "grind",
+      "args": {
+        "kind": "crack_charge"
+      },
+      "gain": 0.46,
+      "name": "Crack warning",
+      "bus": "sfx"
+    },
+    {
+      "t": 1.2,
+      "type": "rock",
+      "args": {
+        "kind": "crack"
+      },
+      "gain": 0.71,
+      "name": "Ground fractures",
+      "bus": "sfx"
+    },
+    {
+      "t": 3.3,
+      "type": "grind",
+      "args": {
+        "kind": "pillar_charge"
+      },
+      "gain": 0.47,
+      "name": "Pillar warning",
+      "bus": "sfx"
+    },
+    {
+      "t": 4.6,
+      "type": "rock",
+      "args": {
+        "kind": "pillar"
+      },
+      "gain": 0.69,
+      "name": "Pillar erupts",
+      "bus": "sfx"
+    },
+    {
+      "t": 6.7,
+      "type": "grind",
+      "args": {
+        "kind": "rock_lift"
+      },
+      "gain": 0.52,
+      "name": "Boulder lift",
+      "bus": "sfx"
+    },
+    {
+      "t": 8.2,
+      "type": "stone_motion",
+      "args": {
+        "kind": "rock_throw"
+      },
+      "gain": 0.6,
+      "name": "Boulder release",
+      "bus": "sfx"
+    },
+    {
+      "t": 8.4963,
+      "type": "rock",
+      "args": {
+        "kind": "rock_impact"
+      },
+      "gain": 0.71,
+      "name": "Boulder impact at 8 blocks",
+      "bus": "sfx"
+    },
+    {
+      "t": 10.8,
+      "type": "grind",
+      "args": {
+        "kind": "burrow_charge"
+      },
+      "gain": 0.46,
+      "name": "Burrow warning",
+      "bus": "sfx"
+    },
+    {
+      "t": 11.5,
+      "type": "grind",
+      "args": {
+        "kind": "burrow_enter"
+      },
+      "gain": 0.6,
+      "name": "Entering ground",
+      "bus": "sfx"
+    },
+    {
+      "t": 12.2,
+      "type": "grind",
+      "args": {
+        "kind": "burrow_move"
+      },
+      "gain": 0.48,
+      "name": "Underground movement",
+      "bus": "sfx"
+    },
+    {
+      "t": 12.7,
+      "type": "grind",
+      "args": {
+        "kind": "burrow_move"
+      },
+      "gain": 0.48,
+      "name": "Underground movement",
+      "bus": "sfx"
+    },
+    {
+      "t": 13.2,
+      "type": "grind",
+      "args": {
+        "kind": "burrow_move"
+      },
+      "gain": 0.48,
+      "name": "Underground movement",
+      "bus": "sfx"
+    },
+    {
+      "t": 14.3,
+      "type": "rock",
+      "args": {
+        "kind": "emerge"
+      },
+      "gain": 0.71,
+      "name": "Emergence impact",
+      "bus": "sfx"
+    },
+    {
+      "t": 16.5,
+      "type": "stone_stress",
+      "args": {
+        "kind": "enrage"
+      },
+      "gain": 0.66,
+      "name": "Enrage",
+      "bus": "sfx"
+    },
+    {
+      "t": 17.3,
+      "type": "rock",
+      "args": {
+        "kind": "stomp"
+      },
+      "gain": 0.68,
+      "name": "Enrage stomp",
+      "bus": "sfx"
+    },
+    {
+      "t": 19,
+      "type": "stone_stress",
+      "args": {
+        "kind": "death"
+      },
+      "gain": 0.63,
+      "name": "Death fractures",
+      "bus": "sfx"
+    },
+    {
+      "t": 20.6,
+      "type": "rock",
+      "args": {
+        "kind": "death_impact"
+      },
+      "gain": 0.72,
+      "name": "Death collapse",
+      "bus": "sfx"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "dur": 13.29,
+  "events": [
+    {
+      "t": 0,
+      "type": "pokong",
+      "args": {
+        "kind": "ambient"
+      },
+      "name": "Deep belly rumble",
+      "gain": 0.34,
+      "bus": "sfx"
+    },
+    {
+      "t": 2.05,
+      "type": "pokong",
+      "args": {
+        "kind": "roar"
+      },
+      "name": "Deep heavy roar",
+      "gain": 0.62,
+      "bus": "sfx"
+    },
+    {
+      "t": 3.75,
+      "type": "pokong",
+      "args": {
+        "kind": "hurt"
+      },
+      "name": "Muffled heavy hurt",
+      "gain": 0.53,
+      "bus": "sfx"
+    },
+    {
+      "t": 4.54,
+      "type": "pokong",
+      "args": {
+        "kind": "step"
+      },
+      "name": "Massive footfall",
+      "gain": 0.58,
+      "bus": "sfx"
+    },
+    {
+      "t": 5.51,
+      "type": "pokong",
+      "args": {
+        "kind": "attack"
+      },
+      "name": "Heavy body impact",
+      "gain": 0.62,
+      "bus": "sfx"
+    },
+    {
+      "t": 6.36,
+      "type": "pokong",
+      "args": {
+        "kind": "death"
+      },
+      "name": "Mass collapses",
+      "gain": 0.62,
+      "bus": "sfx"
+    },
+    {
+      "t": 8.06,
+      "type": "pokong",
+      "args": {
+        "kind": "charge"
+      },
+      "name": "Pressure gathers",
+      "gain": 0.48,
+      "bus": "sfx"
+    },
+    {
+      "t": 9.81,
+      "type": "pokong",
+      "args": {
+        "kind": "bounce"
+      },
+      "name": "Heavy belly rebound",
+      "gain": 0.65,
+      "bus": "sfx"
+    },
+    {
+      "t": 10.86,
+      "type": "pokong",
+      "args": {
+        "kind": "rock_throw"
+      },
+      "name": "Heavy boulder thrown",
+      "gain": 0.57,
+      "bus": "sfx"
+    },
+    {
+      "t": 11.79,
+      "type": "pokong",
+      "args": {
+        "kind": "crash"
+      },
+      "name": "Mountain slams down",
+      "gain": 0.72,
+      "bus": "sfx"
+    }
+  ]
+}

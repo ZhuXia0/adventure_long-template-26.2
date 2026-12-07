@@ -1,0 +1,7 @@
+{
+  "type": "adventure_long:qian_house",
+  "biomes": "#adventure_long:has_structure/qian_house",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

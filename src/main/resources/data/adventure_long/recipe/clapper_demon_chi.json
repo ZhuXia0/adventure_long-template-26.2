@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " C ",
+    "ASA",
+    "ASA"
+  ],
+  "key": {
+    "C": "adventure_long:zhong_su_core",
+    "A": "adventure_long:zhong_su_conductive_armor",
+    "S": "adventure_long:zhen_stone_shard"
+  },
+  "result": {
+    "id": "adventure_long:clapper_demon_chi",
+    "count": 1
+  }
+}

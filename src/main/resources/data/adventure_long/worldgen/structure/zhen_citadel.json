@@ -1,0 +1,7 @@
+{
+  "type": "adventure_long:zhen_citadel",
+  "biomes": "#adventure_long:has_structure/zhen_citadel",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

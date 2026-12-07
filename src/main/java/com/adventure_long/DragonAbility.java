@@ -25,19 +25,25 @@ final class DragonAbility implements TalismanAbility {
 			|| hostile >= TalismanConfig.dragon.enrageHostileCount();
 		float radius = (float) Math.min(8.0, TalismanConfig.dragon.radius()
 			* (enraged ? TalismanConfig.dragon.enragedMultiplier() : 1.0));
-		var calculator = new net.minecraft.world.level.ExplosionDamageCalculator() {
-			@Override public boolean shouldDamageEntity(net.minecraft.world.level.Explosion explosion,
-				net.minecraft.world.entity.Entity entity) {
-				return !(entity instanceof net.minecraft.world.entity.player.Player) || TalismanConfig.pvpEnabled;
-			}
-		};
+		var calculator = blastCalculator();
 		level.explode(player, level.damageSources().source(BLAST, player), calculator, at.x, at.y, at.z,
-			radius, TalismanConfig.dragon.fire() && TalismanConfig.griefing,
+			radius, false, // Visual dragon fire must not ignite blocks and burn dropped loot afterward.
 			TalismanConfig.griefing && TalismanConfig.dragon.breakBlocks()
 				? Level.ExplosionInteraction.BLOCK : Level.ExplosionInteraction.NONE);
-		AbilityEffects.send(level, AbilityEffects.BLAST, hit.start(), at);
+		// Keep vanilla damage immunity: overlapping blast and breath do not add two full hits.
+		DragonBreath.damage(level, player, hit.start(), at, radius, enraged ? 15.0f : 10.0f);
+		AbilityEffects.sendDragon(player, hit.start(), at, radius);
 		level.playSound(null, at.x, at.y, at.z, SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.PLAYERS, 0.8f, 1.0f);
 		// TODO: Phase 4 组合技。
 		return InteractionResult.SUCCESS_SERVER;
+	}
+	static net.minecraft.world.level.ExplosionDamageCalculator blastCalculator() {
+		return new net.minecraft.world.level.ExplosionDamageCalculator() {
+			@Override public boolean shouldDamageEntity(net.minecraft.world.level.Explosion explosion,
+				net.minecraft.world.entity.Entity entity) {
+				return !(entity instanceof net.minecraft.world.entity.item.ItemEntity)
+					&& (!(entity instanceof net.minecraft.world.entity.player.Player) || TalismanConfig.pvpEnabled);
+			}
+		};
 	}
 }

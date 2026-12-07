@@ -34,6 +34,26 @@ public final class PankuBoxItem extends Item {
                 ? InteractionResult.SUCCESS : InteractionResult.FAIL;
             return InteractionResult.SUCCESS;
         }
+        if (level.getBlockState(hit.getBlockPos()).is(XiaoFungContent.XUN_STONE)) {
+            if (level instanceof ServerLevel server) return XiaoFungSummoning.activate(server, hit.getBlockPos(), player)
+                ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+            return InteractionResult.SUCCESS;
+        }
+        if (level.getBlockState(hit.getBlockPos()).is(DuiStoneContent.DUI_STONE)) {
+            if (level instanceof ServerLevel server) return BaiTzaSummoning.activate(server,hit.getBlockPos(),player)
+                ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+            return InteractionResult.SUCCESS;
+        }
+        if (level.getBlockState(hit.getBlockPos()).is(ZhenQianStoneContent.ZHEN_STONE)) {
+            if (level instanceof ServerLevel server) return ZhongSuSummoning.activate(server,hit.getBlockPos(),player)
+                ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+            return InteractionResult.SUCCESS;
+        }
+        if (level.getBlockState(hit.getBlockPos()).is(ZhenQianStoneContent.QIAN_STONE)) {
+            if (level instanceof ServerLevel server) return HsiWuSummoning.activate(server, hit.getBlockPos(), player)
+                    ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+            return InteractionResult.SUCCESS;
+        }
         if(!isCore(level,hit.getBlockPos())) return InteractionResult.PASS;
         if(level instanceof ServerLevel server)
             return KunArenaManager.activate(server,hit.getBlockPos(),player)?InteractionResult.SUCCESS:InteractionResult.FAIL;
@@ -42,7 +62,8 @@ public final class PankuBoxItem extends Item {
     @Override public InteractionResult useOn(UseOnContext context) {
         if(context.getPlayer()==null)return InteractionResult.PASS;
         if(context.getHand()==InteractionHand.MAIN_HAND && context.getPlayer().isShiftKeyDown()
-                && !isCore(context.getLevel(),context.getClickedPos())){
+                && !isCore(context.getLevel(),context.getClickedPos())
+                && !context.getLevel().getBlockState(context.getClickedPos()).is(ZhenQianStoneContent.QIAN_STONE)){
             var pos=context.getClickedPos().relative(context.getClickedFace());
             if(context.getLevel().getBlockState(pos).canBeReplaced()){
                 if(context.getLevel() instanceof ServerLevel server){

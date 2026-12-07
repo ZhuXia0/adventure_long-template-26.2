@@ -24,7 +24,8 @@ final class PigAbility implements TalismanAbility {
 		if (hit.entity() instanceof LivingEntity living && (!(living instanceof Player) || TalismanConfig.pvpEnabled)) {
 			living.hurtServer(level, level.damageSources().source(
 				TalismanConfig.pig.armorPierce() ? PIERCING_LASER : LASER, player), TalismanConfig.pig.damage());
-			if (TalismanConfig.pig.ignite()) living.igniteForSeconds(3);
+			if (TalismanConfig.pig.ignite() && (!(living instanceof HsiWuEntity boss) || boss.tailSevered()))
+				living.igniteForSeconds(3);
 		} else if (hit.entity() == null && hit.block().getType() == HitResult.Type.BLOCK) {
 			BlockPos target = hit.block().getBlockPos().relative(hit.block().getDirection());
 			if (TalismanConfig.griefing && TalismanConfig.pig.breakBlocks()
@@ -36,7 +37,7 @@ final class PigAbility implements TalismanAbility {
 				level.setBlock(target, Blocks.FIRE.defaultBlockState(), 3);
 			}
 		}
-		AbilityEffects.send(level, AbilityEffects.LASER, hit.start(), hit.end());
+		AbilityEffects.sendLaser(player, hit.start(), hit.end());
 		level.playSound(null, player.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.5f, 1.8f);
 		// TODO: Phase 4 龙+猪组合技。
 		return InteractionResult.SUCCESS_SERVER;

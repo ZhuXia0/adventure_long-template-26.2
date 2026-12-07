@@ -49,15 +49,20 @@ import net.minecraft.util.Mth;
 
 /** Server-authoritative Po Kong combat state machine. */
 public final class PoKongEntity extends Monster implements GeoEntity {
+    private final BossPursuit pursuit = new BossPursuit();
+
     // The shared attribute range is extended during mod initialization on both sides.
-    public static final float MAX_HEALTH=1500.0f, MELEE_DAMAGE=10.0f, SKILL_DAMAGE=6.0f;
+    public static final float MAX_HEALTH=1500.0f, MELEE_DAMAGE=10.0f, SKILL_DAMAGE=10.0f;
     public static final float ROCKSLIDE_DAMAGE=30.0f;
+    public static final float MOUNTAIN_CRASH_DAMAGE=25.0f, SEISMIC_SLAM_DAMAGE=32.0f;
     public static final int ARENA_RADIUS=18, DESTROY_RADIUS=14, ENRAGE_THRESHOLD=750;
     public static final int CHASE_RADIUS=200;
     private static final int ROCK_RANGE=32;
+    private static final int SEISMIC_RADIUS=18;
+    private static final double SEISMIC_STEP=0.9;
     public enum State { SPAWN, IDLE, ALERT, CHASE, MELEE_SWING, SKILL_TELEGRAPH, SKILL_EXECUTE,
-        INFLATE_HOLD, CRASH_LAND, STAGGER, DEATH }
-    public enum Skill { NONE, DEVOUR, MOUNTAIN_CRASH, ROCKSLIDE, BELLOW_BLAST }
+        INFLATE_HOLD, CRASH_LAND, STAGGER, DEATH, SEISMIC_SLAM }
+    public enum Skill { NONE, DEVOUR, MOUNTAIN_CRASH, ROCKSLIDE, BELLOW_BLAST, SEISMIC_SLAM }
     private record Threat(LivingEntity entity,long lastHit) { }
     private static final EntityDataAccessor<Integer> STATE=SynchedEntityData.defineId(PoKongEntity.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Long> STATE_AGE=SynchedEntityData.defineId(PoKongEntity.class,EntityDataSerializers.LONG);
@@ -66,7 +71,8 @@ public final class PoKongEntity extends Monster implements GeoEntity {
     private static final EntityDataAccessor<Integer> MELEE_VARIANT=SynchedEntityData.defineId(PoKongEntity.class,EntityDataSerializers.INT);
     private final AnimatableInstanceCache animationCache=GeckoLibUtil.createInstanceCache(this);
     private final ServerBossEvent bossBar=new ServerBossEvent(getUUID(),getDisplayName(),BossEvent.BossBarColor.GREEN,BossEvent.BossBarOverlay.PROGRESS);
-    private final long[] skillReadyAt=new long[4];
+    private final long[] skillReadyAt=new long[Skill.values().length-1];
+    private Vec3 seismicOrigin=Vec3.ZERO;
     private final Map<UUID,Threat> threats=new HashMap<>();
     private final Set<UUID> hitVictims=new HashSet<>();
     private int actionStart;
@@ -174,7 +180,6 @@ public final class PoKongEntity extends Monster implements GeoEntity {
         if(amount>=7&&state()!=State.INFLATE_HOLD&&state()!=State.DEATH&&tickCount>=staggerReadyAt
             &&consecutiveInterrupts<2&&getRandom().nextFloat()<0.18f) {
             consecutiveInterrupts++;staggerReadyAt=tickCount+100;enter(State.STAGGER);
-            playSound(PoKongSounds.HURT,2.0f,0.48f);
         }
         return true;
     }
@@ -203,13 +208,14 @@ public final class PoKongEntity extends Monster implements GeoEntity {
             case SKILL_TELEGRAPH -> "telegraph_"+skill().name().toLowerCase(java.util.Locale.ROOT);
             case SKILL_EXECUTE -> skill().name().toLowerCase(java.util.Locale.ROOT);
             case INFLATE_HOLD -> "bellow_blast";case CRASH_LAND -> "mountain_crash";
-            case STAGGER -> "stagger";case DEATH -> "death";
+            case STAGGER -> "stagger";case DEATH -> "death";case SEISMIC_SLAM -> "seismic_slam";
         };
     }
 
     private void enter(State state) {
         if(state!=State.IDLE)idleDestination=null;
         entityData.set(STATE,state.ordinal());entityData.set(STATE_AGE,level().getGameTime());actionStart=tickCount;
+        if(state==State.ALERT&&!level().isClientSide())playSound(PoKongSounds.ROAR,.85f,1.1f);
         if(state!=State.IDLE&&state!=State.CHASE){getNavigation().stop();Vec3 motion=getDeltaMovement();setDeltaMovement(motion.x*0.2,motion.y,motion.z*0.2);}
     }
     private int elapsed(){return tickCount-actionStart;}
@@ -218,13 +224,13 @@ public final class PoKongEntity extends Monster implements GeoEntity {
         super.customServerAiStep(level);
         if(firstServerTick){firstServerTick=false;if(center==null){center=GlobalPos.of(level.dimension(),blockPosition().below());wells=PoKongSummoning.wells(center.pos(),level.dimension());}
             enter(State.SPAWN);level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.TUFF.defaultBlockState()),
-            getX(),getY(),getZ(),48,1.2,0.15,1.2,0.08);playSound(PoKongSounds.ATTACK,2.1f,0.48f);}
+            getX(),getY(),getZ(),48,1.2,0.15,1.2,0.08);playSound(PoKongSounds.CRASH,1.15f,1.08f);}
         threats.entrySet().removeIf(entry->!entry.getValue().entity().isAlive()||!insideArena(entry.getValue().entity().position())
             ||level.getGameTime()-entry.getValue().lastHit()>300);
         updateBoulder(level);
         bossBar.setProgress(getHealth()/MAX_HEALTH);
         if(getHealth()<MAX_HEALTH*0.5f&&!enraged()) {
-            entityData.set(ENRAGED,true);playSound(PoKongSounds.ROAR,2.4f,0.42f);
+            entityData.set(ENRAGED,true);playSound(PoKongSounds.ROAR,1.3f,.93f);
             level.sendParticles(ParticleTypes.ANGRY_VILLAGER,getX(),getY()+5.5,getZ(),16,1.5,1,1.5,0.03);
         }
         if(tickCount>=nextTargetScan){nextTargetScan=tickCount+10;chooseTarget(level);}
@@ -234,7 +240,7 @@ public final class PoKongEntity extends Monster implements GeoEntity {
         switch(state()) {
             case SPAWN -> {if(age>=PoKongTimings.SPAWN)enter(target==null?State.IDLE:State.ALERT);}
             case IDLE -> {
-                if(target!=null){lockedPoint=target.position();enter(State.ALERT);playSound(PoKongSounds.ROAR,1.5f,0.45f);}
+                if(target!=null){lockedPoint=target.position();enter(State.ALERT);}
                 else tickIdleBehaviour(level);
             }
             case ALERT -> {if(age>=PoKongTimings.ALERT)enter(target==null?State.IDLE:State.CHASE);}
@@ -248,11 +254,12 @@ public final class PoKongEntity extends Monster implements GeoEntity {
             case SKILL_EXECUTE -> tickExecute(level,target,age);
             case INFLATE_HOLD -> tickBellow(level,target,age);
             case CRASH_LAND -> tickCrash(level,target,age);
+            case SEISMIC_SLAM -> tickSeismicSlam(level,target,age);
             case DEATH -> { }
         }
         if(getTarget()==null&&state()==State.CHASE)enter(State.IDLE);
-        if(tickCount%15==0&&getDeltaMovement().horizontalDistanceSqr()>0.002)
-        playSound(PoKongSounds.STEP,1.5f,enraged()?0.48f:0.38f);
+        if(onGround()&&(state()==State.IDLE||state()==State.CHASE)&&tickCount%15==0&&getDeltaMovement().horizontalDistanceSqr()>0.002)
+        playSound(PoKongSounds.STEP,.9f,.96f+getRandom().nextFloat()*.08f);
     }
 
     private void chooseTarget(ServerLevel level) {
@@ -263,7 +270,7 @@ public final class PoKongEntity extends Monster implements GeoEntity {
         LivingEntity best=null;double score=Double.NEGATIVE_INFINITY;
         for(LivingEntity candidate:level.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(CHASE_RADIUS),e->eligible(e)&&insideArena(e.position()))) {
             boolean remembered=threats.containsKey(candidate.getUUID());
-            if(!remembered&&!hasLineOfSight(candidate))continue;
+
             double distance=distanceToSqr(candidate);double threat=remembered?(level.getGameTime()-threats.get(candidate.getUUID()).lastHit())*0.02:0;
             double rating=(remembered?100:0)-distance*0.08-threat;
             if(rating>score){score=rating;best=candidate;}
@@ -318,6 +325,9 @@ public final class PoKongEntity extends Monster implements GeoEntity {
         faceTarget(target);double distance=distanceToSqr(target);
         long now=level.getGameTime();boolean nearWell=nearWell(target.position(),4.0);
         boolean blocked=!hasLineOfSight(target);boolean high=target.getY()>getY()+2.3;
+        if(blocked||distance>ROCK_RANGE*ROCK_RANGE){pursueTarget(level,target);return;}
+        if(enraged()&&onGround()&&distance<169&&Math.abs(target.getY()-getY())<=3
+                &&ready(Skill.SEISMIC_SLAM,now)){prepare(Skill.SEISMIC_SLAM,target);return;}
         if((nearWell||enraged()&&distance<100)&&distance<196&&ready(Skill.BELLOW_BLAST,now)){
             prepare(Skill.BELLOW_BLAST,target);enter(State.INFLATE_HOLD);return;
         }
@@ -337,7 +347,7 @@ public final class PoKongEntity extends Monster implements GeoEntity {
             chaseStalledTicks=position().subtract(lastChasePosition).horizontalDistanceSqr()<0.04
                 ?chaseStalledTicks+10:0;
             lastChasePosition=position();nextPathUpdate=tickCount+10;
-            getNavigation().moveTo(target,speed);
+            pursuit.move(this,target.position(),speed);
         }
         if(getNavigation().isDone()||getNavigation().isStuck()||chaseStalledTicks>=20){
             clearObstructingBlocks(level,target);
@@ -367,12 +377,18 @@ public final class PoKongEntity extends Monster implements GeoEntity {
     }
 
     private boolean ready(Skill skill,long time){return time>=skillReadyAt[skill.ordinal()-1];}
-    private int cooldown(Skill skill){return switch(skill){case DEVOUR->PoKongTimings.DEVOUR_COOLDOWN;case MOUNTAIN_CRASH->PoKongTimings.CRASH_COOLDOWN;case ROCKSLIDE->PoKongTimings.ROCK_COOLDOWN;case BELLOW_BLAST->PoKongTimings.BELLOW_COOLDOWN;default->0;};}
+    private int cooldown(Skill skill){return switch(skill){case DEVOUR->PoKongTimings.DEVOUR_COOLDOWN;case MOUNTAIN_CRASH->PoKongTimings.CRASH_COOLDOWN;case ROCKSLIDE->PoKongTimings.ROCK_COOLDOWN;case BELLOW_BLAST->PoKongTimings.BELLOW_COOLDOWN;case SEISMIC_SLAM->PoKongTimings.SEISMIC_COOLDOWN;default->0;};}
     private void prepare(Skill skill,LivingEntity target) {
         hitVictims.clear();entityData.set(ACTION,skill.ordinal());actionTarget=target;lockedPoint=target.position();
         skillReadyAt[skill.ordinal()-1]=level().getGameTime()+cooldown(skill);
+        if(skill==Skill.SEISMIC_SLAM){
+            seismicOrigin=position();
+            enter(State.SEISMIC_SLAM);
+            playSound(PoKongSounds.ROAR,1.35f,.65f);
+            return;
+        }
         if(skill==Skill.BELLOW_BLAST){enter(State.INFLATE_HOLD);}else enter(State.SKILL_TELEGRAPH);
-        playSound(skill==Skill.BELLOW_BLAST?PoKongSounds.ROAR:PoKongSounds.ATTACK,1.7f,0.42f);
+        playSound(PoKongSounds.CHARGE,.8f,skill==Skill.DEVOUR?1.5f:skill==Skill.BELLOW_BLAST?.85f:1.05f);
     }
 
     private void tickMelee(ServerLevel level,LivingEntity target,int age) {
@@ -383,7 +399,7 @@ public final class PoKongEntity extends Monster implements GeoEntity {
             double angle=Math.toRadians(getYRot());Vec3 flat=target.position().subtract(position());
             if(new Vec3(-Math.sin(angle),0,Math.cos(angle)).dot(new Vec3(flat.x,0,flat.z).normalize())>0.05)
                 hitOnce(level,target,MELEE_DAMAGE,false);
-            playSound(PoKongSounds.ATTACK,1.8f,meleeVariant()==2?0.35f:0.45f);
+            playSound(meleeVariant()==1?PoKongSounds.BOUNCE:PoKongSounds.ATTACK,1.05f,meleeVariant()==2?1.12f:1);
         }
         if(age>=PoKongTimings.MELEE){nextMelee=tickCount+(enraged()?6:11);enter(target==null?State.IDLE:State.CHASE);}
     }
@@ -407,12 +423,40 @@ public final class PoKongEntity extends Monster implements GeoEntity {
         if(target!=null&&target.isAlive()&&distanceToSqr(target)<25){hitOnce(level,target,SKILL_DAMAGE,false);}
         BlockPos under=BlockPos.containing(lockedPoint).below();
         if(canEditArena(under)&&isEdible(level.getBlockState(under)))changeBlock(level,under,Blocks.AIR.defaultBlockState());
+        raiseDevourPillar(level, under);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.DIRT.defaultBlockState()),getX(),getY()+0.1,getZ(),35,1.1,0.15,1.1,0.1);
-        level.playSound(null,blockPosition(),PoKongSounds.ATTACK,SoundSource.HOSTILE,2.2f,0.4f);
+        level.playSound(null,blockPosition(),PoKongSounds.ATTACK,SoundSource.HOSTILE,.9f,.9f);
     }
 
     private boolean isEdible(BlockState state){return state.is(Blocks.DIRT)||state.is(Blocks.GRASS_BLOCK)||state.is(Blocks.COARSE_DIRT)
         ||state.is(Blocks.SAND)||state.is(Blocks.GRAVEL)||state.is(Blocks.STONE)||state.is(Blocks.ANDESITE)||state.is(Blocks.TUFF);}
+
+    private void raiseDevourPillar(ServerLevel level, BlockPos biteGround) {
+        for (int radius = 2; radius <= 4; radius++) {
+            for (var direction : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                BlockPos column = biteGround.relative(direction, radius);
+                if (!level.hasChunkAt(column)) continue;
+                for (int dy = 1; dy >= -3; dy--) {
+                    BlockPos base = column.offset(0, dy, 0);
+                    if (!level.getBlockState(base).isFaceSturdy(level, base, net.minecraft.core.Direction.UP)
+                            || !level.getBlockState(base.above()).isAir()) continue;
+                    var space = new AABB(base.above()).expandTowards(0, 5, 0);
+                    if (space.intersects(getBoundingBox())
+                            || !level.getEntitiesOfClass(LivingEntity.class, space).isEmpty()) continue;
+                    int height = activateObsidianPillar(level, base);
+                    if (height > 0) {
+                        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.OBSIDIAN.defaultBlockState()),
+                                base.getX()+.5, base.getY()+height+.5, base.getZ()+.5, 35, .35, .8, .35, .12);
+                        return;
+                    }
+                }
+            }
+        }
+        for (GlobalPos well : wells) {
+            if (!well.dimension().equals(level.dimension()) || !level.hasChunkAt(well.pos())) continue;
+            if (activateObsidianPillar(level, well.pos()) > 0) return;
+        }
+    }
 
     private void tickCrash(ServerLevel level,LivingEntity target,int age) {
         if(age==PoKongTimings.CRASH_HIT-PoKongTimings.CRASH_WINDUP)executeMountainCrash(level);
@@ -421,12 +465,122 @@ public final class PoKongEntity extends Monster implements GeoEntity {
 
     private void executeMountainCrash(ServerLevel level) {
         var victims=level.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(5.2,2.2,5.2),e->e!=this&&eligible(e)&&insideArena(e.position()));
-        hitAreaOnce(level,victims,SKILL_DAMAGE);
+        hitAreaOnce(level,victims,MOUNTAIN_CRASH_DAMAGE);
         for(var victim:victims)victim.push((victim.getX()-getX())*0.28,0.72,(victim.getZ()-getZ())*0.28);
         BlockPos step=stepToCollapse(level);
         if(step!=null&&canEditArena(step))changeBlock(level,step,Blocks.AIR.defaultBlockState());
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.TUFF.defaultBlockState()),getX(),getY()+0.2,getZ(),90,3.3,0.25,3.3,0.17);
-        level.playSound(null,blockPosition(),PoKongSounds.ATTACK,SoundSource.HOSTILE,2.0f,0.48f);
+        level.playSound(null,blockPosition(),PoKongSounds.CRASH,SoundSource.HOSTILE,1.25f,1);
+        if(!victims.isEmpty())playSound(PoKongSounds.BOUNCE,.8f,.92f);
+    }
+
+    private void tickSeismicSlam(ServerLevel level, LivingEntity target, int age) {
+        int waveTick=age-PoKongTimings.SEISMIC_HIT;
+        if(waveTick<0){
+            // Growing cracks and a marked outer edge give players time to jump or retreat.
+            if(age%6==0){
+                for(int ray=0;ray<8;ray++){
+                    double angle=ray*Math.PI/4;
+                    for(int step=1;step<=5;step++){
+                        double r=step*(1+0.07*age);
+                        double branch=angle+((step&1)==0?.06:-.06);
+                        seismicParticles(level,branch,r);
+                    }
+                }
+                for(int i=0;i<32;i++)seismicParticles(level,i*Math.PI/16,SEISMIC_RADIUS);
+            }
+        }else if(waveTick*SEISMIC_STEP<SEISMIC_RADIUS){
+            double inner=waveTick*SEISMIC_STEP;
+            double outer=Math.min(SEISMIC_RADIUS,inner+SEISMIC_STEP);
+            if(waveTick==0){
+                playSound(PoKongSounds.CRASH,2.3f,.5f);
+                double facing=Math.toRadians(getYRot())+Math.PI/2;
+                for(int side:new int[]{-1,1}){
+                    double angle=facing+side*.48;
+                    for(double radius=3.5;radius<=5;radius+=.5)seismicParticles(level,angle,radius);
+                }
+            }else if(waveTick==7||waveTick==14){
+                playSound(PoKongSounds.CRASH,1.25f,.76f+waveTick*.009f);
+            }
+            breakSeismicRing(level,inner,outer);
+            if(waveTick%2==0||outer==SEISMIC_RADIUS)throwSeismicRim(level,outer);
+            var targets=level.getEntitiesOfClass(LivingEntity.class,
+                    AABB.ofSize(seismicOrigin,outer*2,6,outer*2),
+                    e->eligible(e)&&insideArena(e.position())&&e.onGround()&&!hitAlready(e.getUUID()));
+            for(var victim:targets){
+                Vec3 away=victim.position().subtract(seismicOrigin).multiply(1,0,1);
+                double distance=away.horizontalDistanceSqr();
+                if(distance>=inner*inner&&distance<=outer*outer&&hitOnce(level,victim,SEISMIC_SLAM_DAMAGE,false)){
+                    Vec3 push=away.normalize().scale(1.15);
+                    victim.push(push.x,.86,push.z);
+                }
+            }
+        }
+        if(age>=PoKongTimings.SEISMIC_LENGTH)enter(target==null?State.IDLE:State.CHASE);
+    }
+
+    private void breakSeismicRing(ServerLevel level,double inner,double outer) {
+        int minX=BlockPos.containing(seismicOrigin.x-SEISMIC_RADIUS-.5,0,seismicOrigin.z).getX();
+        int maxX=BlockPos.containing(seismicOrigin.x+SEISMIC_RADIUS+.5,0,seismicOrigin.z).getX();
+        int minZ=BlockPos.containing(seismicOrigin.x,0,seismicOrigin.z-SEISMIC_RADIUS-.5).getZ();
+        int maxZ=BlockPos.containing(seismicOrigin.x,0,seismicOrigin.z+SEISMIC_RADIUS+.5).getZ();
+        double innerSquared=inner*inner,outerSquared=outer*outer+.01;
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++) {
+            double dx=x+.5-seismicOrigin.x,dz=z+.5-seismicOrigin.z;
+            double distance=dx*dx+dz*dz;
+            if(distance<=innerSquared||distance>outerSquared)continue;
+            BlockPos column=new BlockPos(x,BlockPos.containing(seismicOrigin).getY(),z);
+            if(!level.hasChunkAt(column))continue;
+            BlockPos floor=level.getHeightmapPos(
+                    net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,column).below();
+            for(int depth=0;depth<2;depth++) {
+                BlockPos at=floor.below(depth);
+                if(!canBreakSeismicBlock(level,at))continue;
+                BlockState before=level.getBlockState(at);
+                BlockState air=Blocks.AIR.defaultBlockState();
+                if(canEditArena(at))recordBlockChange(level,at,air);
+                else level.setBlock(at,air,3);
+                level.levelEvent(2001,at,Block.getId(before));
+            }
+        }
+    }
+
+    private boolean canBreakSeismicBlock(ServerLevel level,BlockPos pos) {
+        BlockPos origin=centerPos();
+        int dx=pos.getX()-BlockPos.containing(seismicOrigin).getX();
+        int dz=pos.getZ()-BlockPos.containing(seismicOrigin).getZ();
+        if(dx*dx+dz*dz>SEISMIC_RADIUS*SEISMIC_RADIUS
+                ||Math.max(Math.abs(pos.getX()-origin.getX()),Math.abs(pos.getZ()-origin.getZ()))>SEISMIC_RADIUS
+                ||pos.getY()<origin.getY()-1||pos.getY()>origin.getY()+12
+                ||pos.getX()==origin.getX()&&pos.getZ()==origin.getZ()
+                ||pos.getZ()==origin.getZ()&&(pos.getX()-origin.getX()==16||pos.getX()-origin.getX()==17)
+                ||!level.hasChunkAt(pos)||level.getBlockEntity(pos)!=null
+                ||!level.getFluidState(pos).isEmpty())return false;
+        BlockState state=level.getBlockState(pos);
+        return !state.isAir()&&!state.is(PoKongContent.GEN_STONE)
+                &&!state.getCollisionShape(level,pos).isEmpty()
+                &&state.getDestroySpeed(level,pos)>=0;
+    }
+
+    private void throwSeismicRim(ServerLevel level,double radius) {
+        int points=Math.min(96,Math.max(24,(int)(radius*8)));
+        for(int i=0;i<points;i++)seismicParticles(level,i*2*Math.PI/points,radius);
+    }
+
+    private void seismicParticles(ServerLevel level,double angle,double radius) {
+        double x=seismicOrigin.x+Math.cos(angle)*radius,z=seismicOrigin.z+Math.sin(angle)*radius;
+        BlockPos at=BlockPos.containing(x,seismicOrigin.y+2,z);
+        if(!level.hasChunkAt(at))return;
+        // Find the local floor, including in underground arenas.
+        for(int i=0;i<6;i++,at=at.below()){
+            BlockState ground=level.getBlockState(at);
+            var shape=ground.getCollisionShape(level,at);
+            if(shape.isEmpty()||!level.getBlockState(at.above()).getCollisionShape(level,at.above()).isEmpty())continue;
+            double y=at.getY()+shape.max(net.minecraft.core.Direction.Axis.Y)+.08;
+            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,ground),x,y+.12,z,
+                    5,.18,.12,.18,.09);
+            return;
+        }
     }
 
     private BlockPos stepToCollapse(ServerLevel level) {
@@ -450,7 +604,7 @@ public final class PoKongEntity extends Monster implements GeoEntity {
         commands.performPrefixedCommand(source,"kill @e[type=minecraft:block_display,tag="+tag+"]");
         commands.performPrefixedCommand(source,"summon minecraft:block_display "+pos+
             " {Tags:[\""+tag+"\"],block_state:{Name:\""+net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(boulderState.getBlock())+"\"},brightness:{block:15,sky:15},view_range:1.0f,transformation:{scale:[1.0f,1.0f,1.0f],left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[-0.5f,0.0f,-0.5f]}}");
-        playSound(PoKongSounds.ATTACK,1.8f,0.43f);
+        playSound(PoKongSounds.ROCK_THROW,1.0f,1);
     }
 
     private void updateBoulder(ServerLevel level) {
@@ -475,7 +629,7 @@ public final class PoKongEntity extends Monster implements GeoEntity {
         BlockPos landing=BlockPos.containing(boulderPosition.x,boulderPosition.y,boulderPosition.z).below();
         if(canEditArena(landing)&&level.getBlockState(landing).isAir())changeBlock(level,landing,boulderState);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,boulderState),boulderPosition.x,boulderPosition.y,boulderPosition.z,40,0.8,0.55,0.8,0.12);
-        level.playSound(null,BlockPos.containing(boulderPosition),PoKongSounds.ATTACK,SoundSource.HOSTILE,2.1f,0.42f);
+        level.playSound(null,boulderPosition.x,boulderPosition.y,boulderPosition.z,PoKongSounds.CRASH,SoundSource.HOSTILE,1.0f,1.15f);
     }
 
     private void tickBellow(ServerLevel level,LivingEntity target,int age) {
@@ -485,6 +639,7 @@ public final class PoKongEntity extends Monster implements GeoEntity {
     }
 
     private void executeBellow(ServerLevel level) {
+        boolean bounced=false;
         List<GlobalPos> active=new ArrayList<>(wells);
         if(enraged()) {
             BlockPos origin=centerPos();
@@ -500,6 +655,7 @@ public final class PoKongEntity extends Monster implements GeoEntity {
             hitOnce(level,victim,SKILL_DAMAGE,false);
             Vec3 push=victim.position().subtract(position()).multiply(1,0,1).normalize().scale(0.95);
             victim.push(push.x,0.68,push.z);
+            bounced=true;
         }
         for(GlobalPos well:active) {
             if(!well.dimension().equals(level.dimension()))continue;
@@ -514,11 +670,13 @@ public final class PoKongEntity extends Monster implements GeoEntity {
                     pos.getX(),pos.getY()+1,pos.getZ(),pos.getX()+1,pos.getY()+pillarHeight+1,pos.getZ()+1)))
                     victim.setPos(victim.getX(),pos.getY()+pillarHeight+1.01,victim.getZ());
                 victim.stopUsingItem();victim.push((victim.getX()-getX())*0.08,0.82,(victim.getZ()-getZ())*0.08);
+                bounced=true;
             }
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.OBSIDIAN.defaultBlockState()),
                 pos.getX()+0.5,pos.getY()+3.2,pos.getZ()+0.5,35,0.35,2.0,0.35,0.12);
         }
-        level.playSound(null,blockPosition(),PoKongSounds.ROAR,SoundSource.HOSTILE,2.0f,0.55f);
+        level.playSound(null,blockPosition(),PoKongSounds.ROAR,SoundSource.HOSTILE,1.15f,1);
+        if(bounced)playSound(PoKongSounds.BOUNCE,.9f,1);
     }
 
     int activateObsidianPillar(ServerLevel level,BlockPos base) {
@@ -537,11 +695,10 @@ public final class PoKongEntity extends Monster implements GeoEntity {
         return false;
     }
 
-    private boolean insideArena(Vec3 pos) {return insideArena(pos.x,pos.z)&&center!=null&&Math.abs(pos.y-center.pos().getY())<=CHASE_RADIUS;}
+    private boolean insideArena(Vec3 pos) {return position().distanceToSqr(pos)<=CHASE_RADIUS*CHASE_RADIUS;}
     private boolean insideArena(double x,double z) {
-        if(center==null)return Math.max(Math.abs(x-getX()),Math.abs(z-getZ()))<=CHASE_RADIUS;
-        double dx=x-(center.pos().getX()+0.5),dz=z-(center.pos().getZ()+0.5);
-        return Math.max(Math.abs(dx),Math.abs(dz))<=CHASE_RADIUS;
+        double dx=x-getX(),dz=z-getZ();
+        return dx*dx+dz*dz<=CHASE_RADIUS*CHASE_RADIUS;
     }
     private BlockPos centerPos(){return center==null?BlockPos.containing(getX(),getY(),getZ()):center.pos();}
     private boolean canEditArena(BlockPos pos) {
@@ -611,7 +768,7 @@ public final class PoKongEntity extends Monster implements GeoEntity {
         if(deathAge%4==0)level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.TUFF.defaultBlockState()),getX(),getY()+4.2-deathAge*0.075,getZ(),32,2.4,1.5,2.4,0.1);
         if(deathAge==PoKongTimings.DEATH_DROP){
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.STONE.defaultBlockState()),getX(),getY()+0.2,getZ(),120,2.1,0.4,2.1,0.18);
-            playSound(PoKongSounds.DEATH,2.6f,0.36f);
+            playSound(PoKongSounds.CRASH,1.25f,.9f);
             int count=3+getRandom().nextInt(4);spawnAtLocation(level,new ItemStack(PoKongContent.MOUNTAIN_SHARD,count));
             spawnAtLocation(level,new ItemStack(PoKongContent.PO_KONG_CORE));
             int genShards=2+getRandom().nextInt(3);
@@ -642,7 +799,8 @@ public final class PoKongEntity extends Monster implements GeoEntity {
         out.putInt("PoKongAction",skill().ordinal());out.putBoolean("PoKongEnraged",enraged());
     }
     @Override protected void readAdditionalSaveData(ValueInput in) {
-        super.readAdditionalSaveData(in);firstServerTick=in.getBooleanOr("PoKongFirstTick",false);deathDropped=in.getBooleanOr("PoKongDeathDropped",false);
+        super.readAdditionalSaveData(in);
+        getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(BossPursuit.RANGE);firstServerTick=in.getBooleanOr("PoKongFirstTick",false);deathDropped=in.getBooleanOr("PoKongDeathDropped",false);
         // Migrate the old 1024-health boss without healing an injured boss to full.
         var maxHealth = getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth != null && maxHealth.getBaseValue() == 1024.0) {
@@ -658,7 +816,9 @@ public final class PoKongEntity extends Monster implements GeoEntity {
         wells=in.read("PoKongWells",GlobalPos.CODEC.listOf()).orElse(List.of());
         enter(isDeadOrDying()?State.DEATH:State.IDLE);
     }
-    @Override protected SoundEvent getAmbientSound(){return PoKongSounds.AMBIENT;}
+    @Override protected void playStepSound(BlockPos pos,BlockState state){}
+    @Override public int getAmbientSoundInterval(){return 240;}
+    @Override protected SoundEvent getAmbientSound(){return state()==State.IDLE&&getTarget()==null?PoKongSounds.AMBIENT:null;}
     @Override protected SoundEvent getHurtSound(DamageSource source){return PoKongSounds.HURT;}
     @Override protected SoundEvent getDeathSound(){return PoKongSounds.DEATH;}
 }

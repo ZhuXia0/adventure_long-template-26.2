@@ -27,25 +27,58 @@ public final class TalismanCreativeTab {
 				output.accept(TalismanItems.ROOSTER_TALISMAN);
 				output.accept(TalismanItems.DOG_TALISMAN);
 				output.accept(TalismanItems.PIG_TALISMAN);
-				output.accept(LudwigShieldItem.ITEM);
-				output.accept(TalismanWorkbenchBlock.ITEM);
+				// Utility and crafting
 				output.accept(BandolierItem.ITEM);
+				output.accept(LudwigShieldItem.ITEM);
 				output.accept(PankuBoxItem.ITEM);
-				output.accept(KunSummoningBlocks.KUN_STONE_ITEM);
-				output.accept(PoKongContent.GEN_STONE_ITEM);
-				output.accept(PoKongContent.MOUNTAIN_SHARD);
-				output.accept(PoKongContent.PO_KONG_CORE);
-				output.accept(PoKongContent.GEN_STONE_SHARD);
-				output.accept(DaiGuiContent.HORN);
-				output.accept(DaiGuiContent.KUN_FRAGMENT);
-				output.accept(DaiGuiContent.EARTH_CORE_CRYSTAL);
-				output.accept(DaiGuiContent.CORE);
+				output.accept(TalismanWorkbenchBlock.ITEM);
+				output.accept(DriedPufferfishItem.ITEM);
+				output.accept(HsiWuContent.COLLECTION);
+				output.accept(HsiWuContent.SEVERED_TAIL);
+				output.accept(HsiWuContent.WINGS);
+				output.accept(HsiWuContent.SKY_CORE);
+				output.accept(HsiWuContent.QIAN_STONE_SHARD);
+				output.accept(FluteDemonChiItem.ITEM);
+				// Demon chi: earth, mountain, wind, water, thunder
 				output.accept(DaiGuiContent.FLOWER_DEMON_CHI);
 				output.accept(DrumDemonChiItem.ITEM);
+				output.accept(FanDemonChiItem.ITEM);
+				output.accept(GourdDemonChiItem.ITEM);
+				output.accept(ClapperDemonChiItem.ITEM);
+				// Immortal armor
 				output.accept(ImmortalArmor.HELMET);
 				output.accept(ImmortalArmor.CHESTPLATE);
 				output.accept(ImmortalArmor.LEGGINGS);
 				output.accept(ImmortalArmor.BOOTS);
+				// Summoning stones in matching boss order
+				output.accept(KunSummoningBlocks.KUN_STONE_ITEM);
+				output.accept(PoKongContent.GEN_STONE_ITEM);
+				output.accept(XiaoFungContent.XUN_STONE_ITEM);
+				output.accept(DuiStoneContent.DUI_STONE_ITEM);
+				output.accept(ZhenQianStoneContent.ZHEN_STONE_ITEM);
+				output.accept(ZhenQianStoneContent.QIAN_STONE_ITEM);
+				// Boss materials: core, body materials, trigram fragment
+				output.accept(DaiGuiContent.CORE);
+				output.accept(DaiGuiContent.HORN);
+				output.accept(DaiGuiContent.EARTH_CORE_CRYSTAL);
+				output.accept(DaiGuiContent.KUN_FRAGMENT);
+				output.accept(PoKongContent.PO_KONG_CORE);
+				output.accept(PoKongContent.MOUNTAIN_SHARD);
+				output.accept(PoKongContent.GEN_STONE_SHARD);
+				output.accept(XiaoFungContent.XIAO_FUNG_CORE);
+				output.accept(XiaoFungContent.WIND_HIDE);
+				output.accept(XiaoFungContent.XUN_STONE_SHARD);
+				output.accept(BaiTzaContent.BAI_TZA_CORE);
+				output.accept(BaiTzaContent.WATER_MEMBRANE);
+				output.accept(BaiTzaContent.DUI_STONE_SHARD);
+				output.accept(ZhongSuContent.CORE);
+				output.accept(ZhongSuContent.CONDUCTIVE_ARMOR);
+				output.accept(ZhongSuContent.ZHEN_SHARD);
+				// Shadow ninja items
+				output.accept(DriedPufferfishItem.MAGIC_DUST);
+				output.accept(ShadowNinjaContent.SHURIKEN);
+				output.accept(DemonTattoo.ITEM);
+				output.accept(ShadowNinjaContent.SPAWN_EGG);
 			})
 			.build());
 

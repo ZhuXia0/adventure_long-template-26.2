@@ -23,10 +23,20 @@ public class Adventure_long implements ModInitializer {
 		((com.adventure_long.mixin.MaxHealthAttributeAccessor) health)
 			.adventureLong$setMaxValue(Math.max(health.getMaxValue(), PoKongEntity.MAX_HEALTH));
 		KunSummoningBlocks.register();
+		DuiStoneContent.register();
+		ZhenQianStoneContent.register();
 		PoKongContent.register();
+		XiaoFungContent.register();
+		BaiTzaContent.register();
+		ZhongSuContent.register();
+		HsiWuContent.register();
+		FluteDemonChiItem.register();
+		GourdDemonChiItem.register();
 		PankuBoxItem.register();
 		FlowerDemonChiItem.register();
 		DrumDemonChiItem.register();
+		FanDemonChiItem.register();
+		ClapperDemonChiItem.register();
 		ImmortalArmor.register();
 		PankuMechanismBlock.register();
 		TalismanConfig.load();
@@ -36,6 +46,9 @@ public class Adventure_long implements ModInitializer {
 		ShieldComponents.register();
 		LudwigShieldItem.register();
 		TalismanWorkbenchBlock.register();
+		DriedPufferfishItem.register();
+		ShadowNinjaContent.register();
+		DemonTattoo.register();
 		TalismanWorkbenchMenu.register();
 		HandAbilities.register();
 		FormNetworking.register();
@@ -51,6 +64,10 @@ public class Adventure_long implements ModInitializer {
 		DaiGuiContent.register();
 		com.adventure_long.worldgen.KunPalaceStructure.register();
 		com.adventure_long.worldgen.GenShrineStructure.register();
+		com.adventure_long.worldgen.XunCastleStructure.register();
+		com.adventure_long.worldgen.DuiPalaceStructure.register();
+		com.adventure_long.worldgen.ZhenCitadelStructure.register();
+		com.adventure_long.worldgen.QianHouseStructure.register();
 		com.adventure_long.arena.KunArenaManager.register();
 	}
 

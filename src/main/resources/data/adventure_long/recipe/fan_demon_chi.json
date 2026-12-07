@@ -1,0 +1,7 @@
+{
+  "type":"minecraft:crafting_shaped",
+  "category":"equipment",
+  "pattern":[" H ","HRH"," C "],
+  "key":{"H":"adventure_long:xiao_fung_wind_hide","R":"adventure_long:xun_stone_shard","C":"adventure_long:xiao_fung_core"},
+  "result":{"id":"adventure_long:fan_demon_chi","count":1}
+}

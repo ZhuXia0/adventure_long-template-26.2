@@ -1,0 +1,135 @@
+[
+  {
+    "file": "ambient_1.ogg",
+    "duration": 2.42,
+    "peak_dbfs": -7.98,
+    "rms_dbfs": -18.89,
+    "dc": 0.000106
+  },
+  {
+    "file": "ambient_2.ogg",
+    "duration": 2.42,
+    "peak_dbfs": -7.89,
+    "rms_dbfs": -18.36,
+    "dc": 0.000152
+  },
+  {
+    "file": "ambient_3.ogg",
+    "duration": 2.42,
+    "peak_dbfs": -7.83,
+    "rms_dbfs": -19.44,
+    "dc": -5.4e-05
+  },
+  {
+    "file": "draw.ogg",
+    "duration": 1.02,
+    "peak_dbfs": -4.42,
+    "rms_dbfs": -20.51,
+    "dc": 0.000169
+  },
+  {
+    "file": "surge.ogg",
+    "duration": 0.97,
+    "peak_dbfs": -2.62,
+    "rms_dbfs": -22.56,
+    "dc": 0.000206
+  },
+  {
+    "file": "liquefy.ogg",
+    "duration": 1.17,
+    "peak_dbfs": -3.77,
+    "rms_dbfs": -18.37,
+    "dc": 0.000286
+  },
+  {
+    "file": "orb.ogg",
+    "duration": 1.57,
+    "peak_dbfs": -4.67,
+    "rms_dbfs": -20.87,
+    "dc": 0.00099
+  },
+  {
+    "file": "hurt_1.ogg",
+    "duration": 0.75,
+    "peak_dbfs": -4.74,
+    "rms_dbfs": -16.96,
+    "dc": -6e-06
+  },
+  {
+    "file": "hurt_2.ogg",
+    "duration": 0.75,
+    "peak_dbfs": -4.79,
+    "rms_dbfs": -17.21,
+    "dc": 7e-06
+  },
+  {
+    "file": "hurt_3.ogg",
+    "duration": 0.75,
+    "peak_dbfs": -4.62,
+    "rms_dbfs": -17.13,
+    "dc": -7e-06
+  },
+  {
+    "file": "death.ogg",
+    "duration": 3.02,
+    "peak_dbfs": -3.0,
+    "rms_dbfs": -13.26,
+    "dc": 0.000111
+  },
+  {
+    "file": "spawn.ogg",
+    "duration": 3.12,
+    "peak_dbfs": -3.53,
+    "rms_dbfs": -15.04,
+    "dc": 0.000135
+  },
+  {
+    "file": "alert.ogg",
+    "duration": 1.12,
+    "peak_dbfs": -4.59,
+    "rms_dbfs": -14.98,
+    "dc": 0.0
+  },
+  {
+    "file": "enrage.ogg",
+    "duration": 2.72,
+    "peak_dbfs": -2.31,
+    "rms_dbfs": -13.41,
+    "dc": 1.4e-05
+  },
+  {
+    "file": "charge.ogg",
+    "duration": 1.07,
+    "peak_dbfs": -6.21,
+    "rms_dbfs": -20.51,
+    "dc": 0.000213
+  },
+  {
+    "file": "tether.ogg",
+    "duration": 0.92,
+    "peak_dbfs": -4.27,
+    "rms_dbfs": -19.47,
+    "dc": 0.000104
+  },
+  {
+    "file": "ritual.ogg",
+    "duration": 2.72,
+    "peak_dbfs": -4.14,
+    "rms_dbfs": -16.14,
+    "dc": 6.5e-05
+  },
+  {
+    "file": "ritual_pulse.ogg",
+    "duration": 1.17,
+    "peak_dbfs": -6.39,
+    "rms_dbfs": -21.46,
+    "dc": 0.000887
+  },
+  {
+    "file": "feed.ogg",
+    "duration": 0.8,
+    "peak_dbfs": -5.54,
+    "rms_dbfs": -23.79,
+    "dc": 0.000328
+  }
+]

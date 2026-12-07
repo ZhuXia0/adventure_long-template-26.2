@@ -1,0 +1,23 @@
+{
+  "parent": "adventure_long:demons/root",
+  "display": {
+    "icon": {
+      "id": "adventure_long:zhen_stone"
+    },
+    "title": {
+      "translate": "advancement.adventure_long.demons.summon_zhong_su.title"
+    },
+    "description": {
+      "translate": "advancement.adventure_long.demons.summon_zhong_su.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "summoned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

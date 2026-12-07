@@ -1,0 +1,282 @@
+[
+  {
+    "file": "enrage.ogg",
+    "duration": 0.78,
+    "true_peak_db": -3.83,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "burrow_move_1.ogg",
+    "duration": 0.43,
+    "true_peak_db": -6.85,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "burrow_move_2.ogg",
+    "duration": 0.43,
+    "true_peak_db": -6.97,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "burrow_move_3.ogg",
+    "duration": 0.43,
+    "true_peak_db": -5.88,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "burrow_enter.ogg",
+    "duration": 0.66,
+    "true_peak_db": -4.38,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "rock_throw_1.ogg",
+    "duration": 0.46,
+    "true_peak_db": -5.18,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "rock_throw_2.ogg",
+    "duration": 0.46,
+    "true_peak_db": -5.68,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "death_impact.ogg",
+    "duration": 1.15,
+    "true_peak_db": -1.71,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "step_1.ogg",
+    "duration": 0.32,
+    "true_peak_db": -6.4,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "step_2.ogg",
+    "duration": 0.32,
+    "true_peak_db": -6.06,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "step_3.ogg",
+    "duration": 0.32,
+    "true_peak_db": -6.16,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "pillar_charge.ogg",
+    "duration": 1.04,
+    "true_peak_db": -6.63,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "emerge_1.ogg",
+    "duration": 1.05,
+    "true_peak_db": -3.36,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "emerge_2.ogg",
+    "duration": 1.05,
+    "true_peak_db": -3.55,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "hurt_1.ogg",
+    "duration": 0.34,
+    "true_peak_db": -4.85,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "hurt_2.ogg",
+    "duration": 0.34,
+    "true_peak_db": -5.04,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "hurt_3.ogg",
+    "duration": 0.34,
+    "true_peak_db": -5.82,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "burrow_charge.ogg",
+    "duration": 0.64,
+    "true_peak_db": -7.0,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "swing_1.ogg",
+    "duration": 0.22,
+    "true_peak_db": -5.52,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "swing_2.ogg",
+    "duration": 0.22,
+    "true_peak_db": -6.86,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "death.ogg",
+    "duration": 1.4,
+    "true_peak_db": -4.07,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "stagger.ogg",
+    "duration": 0.44,
+    "true_peak_db": -7.36,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "spawn.ogg",
+    "duration": 1.45,
+    "true_peak_db": -4.06,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "alert.ogg",
+    "duration": 0.8,
+    "true_peak_db": -5.54,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "crack_charge.ogg",
+    "duration": 0.92,
+    "true_peak_db": -6.66,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "pillar.ogg",
+    "duration": 1.0,
+    "true_peak_db": -2.91,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "crack_1.ogg",
+    "duration": 0.9,
+    "true_peak_db": -3.37,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "crack_2.ogg",
+    "duration": 0.9,
+    "true_peak_db": -3.24,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "rock_lift_1.ogg",
+    "duration": 1.24,
+    "true_peak_db": -6.35,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "rock_lift_2.ogg",
+    "duration": 1.24,
+    "true_peak_db": -5.9,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "ambient_1.ogg",
+    "duration": 1.55,
+    "true_peak_db": -8.95,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "ambient_2.ogg",
+    "duration": 1.55,
+    "true_peak_db": -8.93,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "ambient_3.ogg",
+    "duration": 1.55,
+    "true_peak_db": -9.0,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "stomp.ogg",
+    "duration": 0.72,
+    "true_peak_db": -3.34,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "horn_hit.ogg",
+    "duration": 0.5,
+    "true_peak_db": -3.91,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "rock_impact_1.ogg",
+    "duration": 0.9,
+    "true_peak_db": -3.52,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "rock_impact_2.ogg",
+    "duration": 0.9,
+    "true_peak_db": -3.45,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "rock_impact_3.ogg",
+    "duration": 0.9,
+    "true_peak_db": -3.3,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "melee_hit_1.ogg",
+    "duration": 0.4,
+    "true_peak_db": -4.36,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  {
+    "file": "melee_hit_2.ogg",
+    "duration": 0.4,
+    "true_peak_db": -4.24,
+    "sample_rate": 48000,
+    "channels": 1
+  }
+]

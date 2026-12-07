@@ -50,22 +50,24 @@ public final class TalismanWorkbenchMenu extends AbstractContainerMenu {
 	private TalismanWorkbenchMenu(int id, Inventory inventory, BlockPos pos) {
 		super(TYPE, id);
 		this.pos = pos;
-		addSlot(new Slot(inputs, 0, 44, 35) {
-			@Override public boolean mayPlace(ItemStack stack) { return stack.is(LudwigShieldItem.ITEM); }
+		addSlot(new Slot(inputs, 0, 36, 59) {
+			@Override public boolean mayPlace(ItemStack stack) { return stack.is(LudwigShieldItem.ITEM) || mode()==0&&(stack.is(net.minecraft.world.item.Items.PUFFERFISH)||stack.is(DriedPufferfishItem.ITEM)||DemonTattoo.leggings(stack)); }
 			@Override public int getMaxStackSize() { return 1; }
 		});
-		addSlot(new Slot(inputs, 1, 80, 35) {
+		addSlot(new Slot(inputs, 1, 76, 59) {
 			@Override public boolean isActive() { return mode() == 0; }
-			@Override public boolean mayPlace(ItemStack stack) { return mode() == 0 && stack.is(BandolierItem.TALISMANS); }
+			@Override public boolean mayPlace(ItemStack stack) { return mode() == 0 && (stack.is(BandolierItem.TALISMANS)||stack.is(DriedPufferfishItem.MAGIC_DUST)||stack.is(DemonTattoo.ITEM)||stack.is(HsiWuContent.COLLECTION)); }
 			@Override public int getMaxStackSize() { return 1; }
 		});
-		addSlot(new Slot(result, 0, 134, 35) {
+		addSlot(new Slot(result, 0, 152, 59) {
 			@Override public boolean mayPlace(ItemStack stack) { return false; }
 			@Override public boolean isActive() { return mode() == 0 || mode() == 1; }
-			@Override public boolean mayPickup(Player player) { return mode() == 0 ? canCombine() : canDisassemble(); }
+			@Override public boolean mayPickup(Player player) { return mode() == 0 ? canCombine()||canCraftPufferfish()||canStrengthenPufferfish()||canApplyTattoo() : canDisassemble(); }
 			@Override public void onTake(Player player, ItemStack stack) {
 				if (player.level().isClientSide()) return;
-				if (mode() == 0 && canCombine()) {
+				if (mode()==0&&(canCraftPufferfish()||canStrengthenPufferfish()||canApplyTattoo())){
+					inputs.removeItemNoUpdate(0);inputs.removeItemNoUpdate(1);result.clearContent();slotsChanged(inputs);
+				} else if (mode() == 0 && canCombine()) {
 					ItemStack shield = inputs.removeItemNoUpdate(0);
 					ItemStack talisman = inputs.removeItemNoUpdate(1);
 					stack.set(ShieldComponents.BOUND_TALISMAN, talisman);
@@ -77,7 +79,7 @@ public final class TalismanWorkbenchMenu extends AbstractContainerMenu {
 				}
 			}
 		});
-		addSlot(new Slot(result, 1, 98, 35) {
+		addSlot(new Slot(result, 1, 116, 59) {
 			@Override public boolean mayPlace(ItemStack stack) { return false; }
 			@Override public boolean isActive() { return mode() == 1; }
 			@Override public boolean mayPickup(Player player) { return mode() == 1 && canDisassemble(); }
@@ -85,11 +87,18 @@ public final class TalismanWorkbenchMenu extends AbstractContainerMenu {
 				if (!player.level().isClientSide() && mode() == 1 && canDisassemble()) finishDisassembly(player, 1);
 			}
 		});
-		addStandardInventorySlots(inventory, 8, 84);
+		addStandardInventorySlots(inventory, 24, 126);
 		addDataSlots(state);
 	}
 	public int status() { return state.get(1); }
 	public int mode() { return state.get(0); }
+	private boolean canApplyTattoo(){return DemonTattoo.leggings(inputs.getItem(0))&&!inputs.getItem(0).getOrDefault(DemonTattoo.APPLIED,false)&&inputs.getItem(1).is(DemonTattoo.ITEM);}
+	private boolean canCraftPufferfish(){return inputs.getItem(0).is(net.minecraft.world.item.Items.PUFFERFISH)&&inputs.getItem(1).is(DriedPufferfishItem.MAGIC_DUST);}
+	private boolean canStrengthenPufferfish() {
+		ItemStack fish = inputs.getItem(0);
+		return fish.is(DriedPufferfishItem.ITEM) && !DriedPufferfishItem.strengthened(fish)
+			&& inputs.getItem(1).is(HsiWuContent.COLLECTION);
+	}
 	private boolean canCombine() {
 		ItemStack shield = inputs.getItem(0), talisman = inputs.getItem(1);
 		return shield.is(LudwigShieldItem.ITEM) && shield.get(ShieldComponents.BOUND_TALISMAN) == null
@@ -115,14 +124,18 @@ public final class TalismanWorkbenchMenu extends AbstractContainerMenu {
 		if (closing) return;
 		ItemStack shield = inputs.getItem(0), talisman = inputs.getItem(1);
 		int reason = 0;
-		if (!shield.isEmpty() && !shield.is(LudwigShieldItem.ITEM)) reason = 1;
-		else if (mode() == 0 && !talisman.isEmpty() && !talisman.is(BandolierItem.TALISMANS)) reason = 2;
+		if (!shield.isEmpty() && !getSlot(0).mayPlace(shield)) reason = 1;
+		else if (mode() == 0 && !talisman.isEmpty() && !getSlot(1).mayPlace(talisman)) reason = 2;
 		else if (mode() == 0 && !shield.isEmpty() && shield.get(ShieldComponents.BOUND_TALISMAN) != null && !talisman.isEmpty()) reason = 3;
-		else if (mode() == 0 && !talisman.isEmpty() && !LudwigShieldItem.ALLOWED_TALISMANS.contains(talisman.getItem())) reason = 4;
+		else if (mode() == 0 && talisman.is(BandolierItem.TALISMANS)&&!LudwigShieldItem.ALLOWED_TALISMANS.contains(talisman.getItem())) reason = 4;
+		else if(mode()==0&&!shield.isEmpty()&&!talisman.isEmpty()&&!canCombine()&&!canCraftPufferfish()&&!canStrengthenPufferfish()&&!canApplyTattoo())reason=6;
 		else if (mode() == 1 && !shield.isEmpty() && !canDisassemble()) reason = 5;
 		state.set(1, reason);
 		result.clearContent();
-		if (mode() == 0 && canCombine()) {
+		if(mode()==0&&canApplyTattoo())result.setItem(0,DemonTattoo.apply(shield));
+		else if(mode()==0&&canCraftPufferfish())result.setItem(0,new ItemStack(DriedPufferfishItem.ITEM));
+		else if(mode()==0&&canStrengthenPufferfish())result.setItem(0,DriedPufferfishItem.strengthen(shield));
+		else if (mode() == 0 && canCombine()) {
 			ItemStack assembled = shield.copy();
 			assembled.set(ShieldComponents.BOUND_TALISMAN, talisman.copy());
 			result.setItem(0, assembled);
