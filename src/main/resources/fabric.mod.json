@@ -7,7 +7,7 @@
 	"authors": [
 		"ZhuXia0"
 	],
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/adventure_long/icon.png",
 	"environment": "*",
 	"entrypoints": {
