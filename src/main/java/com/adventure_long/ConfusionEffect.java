@@ -5,7 +5,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.EntityType;
@@ -21,7 +20,6 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 /** A real removable status effect; attribute modifiers expire with the effect. */
 public final class ConfusionEffect extends MobEffect {
     public static final TagKey<EntityType<?>> IMMUNE=TagKey.create(Registries.ENTITY_TYPE,Adventure_long.id("immune_to_confusion"));
-    private static final TagKey<EntityType<?>> BOSSES=TagKey.create(Registries.ENTITY_TYPE,Identifier.fromNamespaceAndPath("c","bosses"));
     public static final Holder<MobEffect> TYPE=Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,
         Adventure_long.id("confusion"),new ConfusionEffect());
 
@@ -30,7 +28,7 @@ public final class ConfusionEffect extends MobEffect {
         addAttributeModifier(Attributes.ATTACK_DAMAGE,Adventure_long.id("confusion_attack"),0.5,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         addAttributeModifier(Attributes.MOVEMENT_SPEED,Adventure_long.id("confusion_speed"),0.3,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }
-    public static boolean isBoss(LivingEntity entity){return entity.getType().builtInRegistryHolder().is(IMMUNE)||entity.getType().builtInRegistryHolder().is(BOSSES);}
+    public static boolean isBoss(LivingEntity entity){return BossRules.isBoss(entity)||entity.getType().builtInRegistryHolder().is(IMMUNE);}
     public static boolean active(LivingEntity entity){return entity.hasEffect(TYPE)&&!isBoss(entity)&&!(entity instanceof Player);}
     public static void register(){
         // Includes confused creeper blasts and ranged projectiles: players must

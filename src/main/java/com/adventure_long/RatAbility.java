@@ -30,15 +30,7 @@ final class RatAbility implements TalismanAbility {
 			player.sendSystemMessage(Component.translatable("message.adventure_long.invalid_block"), true);
 			return InteractionResult.PASS;
 		}
-		int count = 0;
 		String ownerTag = OWNER_PREFIX + player.getUUID();
-		for (var dimension : level.getServer().getAllLevels())
-			for (var existing : dimension.getAllEntities())
-				if (existing.isAlive() && existing.entityTags().contains(ownerTag)) count++;
-		if (count >= TalismanConfig.rat.summonLimitPerPlayer()) {
-			player.sendSystemMessage(Component.translatable("message.adventure_long.summon_limit"), true);
-			return InteractionResult.PASS;
-		}
 		var entity = snow ? EntityTypes.SNOW_GOLEM.create(level, EntitySpawnReason.TRIGGERED)
 			: EntityTypes.IRON_GOLEM.create(level, EntitySpawnReason.TRIGGERED);
 		if (entity == null) return InteractionResult.PASS;

@@ -60,8 +60,10 @@ public final class PoKongEntity extends Monster implements GeoEntity {
     private static final int ROCK_RANGE=32;
     private static final int SEISMIC_RADIUS=18;
     private static final double SEISMIC_STEP=0.9;
+    private static final double FEED_RANGE = 5;
+    private static final float FEED_HEALING = 50;
     public enum State { SPAWN, IDLE, ALERT, CHASE, MELEE_SWING, SKILL_TELEGRAPH, SKILL_EXECUTE,
-        INFLATE_HOLD, CRASH_LAND, STAGGER, DEATH, SEISMIC_SLAM }
+        INFLATE_HOLD, CRASH_LAND, STAGGER, DEATH, SEISMIC_SLAM, SIT_DOWN, SEATED_DEVOUR, STAND_UP }
     public enum Skill { NONE, DEVOUR, MOUNTAIN_CRASH, ROCKSLIDE, BELLOW_BLAST, SEISMIC_SLAM }
     private record Threat(LivingEntity entity,long lastHit) { }
     private static final EntityDataAccessor<Integer> STATE=SynchedEntityData.defineId(PoKongEntity.class,EntityDataSerializers.INT);
@@ -87,6 +89,8 @@ public final class PoKongEntity extends Monster implements GeoEntity {
     private int consecutiveInterrupts;
     private int staggerReadyAt;
     private LivingEntity actionTarget;
+    private Mob feedingTarget;
+    private long nextFeedingScan;
     private Vec3 lockedPoint=Vec3.ZERO;
     private Vec3 boulderPosition=Vec3.ZERO;
     private Vec3 boulderVelocity=Vec3.ZERO;
@@ -117,7 +121,8 @@ public final class PoKongEntity extends Monster implements GeoEntity {
 
     @Override public void tick() {
         super.tick();
-        if(level() instanceof ServerLevel server&&tickCount%4==0&&state()!=State.DEATH)
+        if(level() instanceof ServerLevel server&&tickCount%4==0&&state()!=State.DEATH
+                && state()!=State.SIT_DOWN && state()!=State.SEATED_DEVOUR && state()!=State.STAND_UP)
             clearObstructingBlocks(server,getTarget());
     }
 
@@ -209,11 +214,15 @@ public final class PoKongEntity extends Monster implements GeoEntity {
             case SKILL_EXECUTE -> skill().name().toLowerCase(java.util.Locale.ROOT);
             case INFLATE_HOLD -> "bellow_blast";case CRASH_LAND -> "mountain_crash";
             case STAGGER -> "stagger";case DEATH -> "death";case SEISMIC_SLAM -> "seismic_slam";
+            case SIT_DOWN -> "sit_down";
+            case SEATED_DEVOUR -> "seated_devour";
+            case STAND_UP -> "stand_up";
         };
     }
 
     private void enter(State state) {
         if(state!=State.IDLE)idleDestination=null;
+        if (state != State.SIT_DOWN && state != State.SEATED_DEVOUR) feedingTarget = null;
         entityData.set(STATE,state.ordinal());entityData.set(STATE_AGE,level().getGameTime());actionStart=tickCount;
         if(state==State.ALERT&&!level().isClientSide())playSound(PoKongSounds.ROAR,.85f,1.1f);
         if(state!=State.IDLE&&state!=State.CHASE){getNavigation().stop();Vec3 motion=getDeltaMovement();setDeltaMovement(motion.x*0.2,motion.y,motion.z*0.2);}
@@ -235,6 +244,7 @@ public final class PoKongEntity extends Monster implements GeoEntity {
         }
         if(tickCount>=nextTargetScan){nextTargetScan=tickCount+10;chooseTarget(level);}
         LivingEntity target=getTarget();if(target!=null&&!insideArena(target.position())){setTarget(null);target=null;}
+        if ((state() == State.IDLE || state() == State.CHASE) && tryFeeding(level)) return;
         int age=elapsed();
         if(state()!=State.IDLE&&state()!=State.CHASE&&state()!=State.DEATH){getNavigation().stop();Vec3 motion=getDeltaMovement();setDeltaMovement(motion.x*0.48,motion.y,motion.z*0.48);}
         switch(state()) {
@@ -255,6 +265,18 @@ public final class PoKongEntity extends Monster implements GeoEntity {
             case INFLATE_HOLD -> tickBellow(level,target,age);
             case CRASH_LAND -> tickCrash(level,target,age);
             case SEISMIC_SLAM -> tickSeismicSlam(level,target,age);
+            case SIT_DOWN -> {
+                if (feedingTarget != null && feedingTarget.isAlive()) faceTarget(feedingTarget);
+                if (age >= PoKongTimings.SIT_DOWN) enter(State.SEATED_DEVOUR);
+            }
+            case SEATED_DEVOUR -> {
+                if (age < PoKongTimings.DEVOUR_HIT && feedingTarget != null && feedingTarget.isAlive()) faceTarget(feedingTarget);
+                if (age == PoKongTimings.DEVOUR_HIT) swallowMob(level);
+                if (age >= PoKongTimings.DEVOUR_LENGTH) enter(State.STAND_UP);
+            }
+            case STAND_UP -> {
+                if (age >= PoKongTimings.STAND_UP) enter(target == null ? State.IDLE : State.CHASE);
+            }
             case DEATH -> { }
         }
         if(getTarget()==null&&state()==State.CHASE)enter(State.IDLE);
@@ -421,7 +443,48 @@ public final class PoKongEntity extends Monster implements GeoEntity {
 
     private void executeDevour(ServerLevel level,LivingEntity target) {
         if(target!=null&&target.isAlive()&&distanceToSqr(target)<25){hitOnce(level,target,SKILL_DAMAGE,false);}
-        BlockPos under=BlockPos.containing(lockedPoint).below();
+        devourImpact(level, lockedPoint);
+    }
+
+    private boolean tryFeeding(ServerLevel level) {
+        long now = level.getGameTime();
+        if (!onGround() || now < nextFeedingScan) return false;
+        nextFeedingScan = now + 10;
+        Mob nearest = null;
+        double bestDistance = FEED_RANGE * FEED_RANGE;
+        for (Mob mob : level.getEntitiesOfClass(Mob.class, getBoundingBox().inflate(FEED_RANGE), this::canSwallow)) {
+            double distance = distanceToSqr(mob);
+            if (distance < bestDistance) {
+                nearest = mob;
+                bestDistance = distance;
+            }
+        }
+        if (nearest == null) return false;
+        feedingTarget = nearest;
+        lockedPoint = nearest.position();
+        faceTarget(nearest);
+        entityData.set(ACTION, Skill.DEVOUR.ordinal());
+        nextFeedingScan = now + PoKongTimings.DEVOUR_COOLDOWN;
+        enter(State.SIT_DOWN);
+        return true;
+    }
+
+    private boolean canSwallow(Mob mob) {
+        return mob != null && mob != this && mob.isAlive() && mob.level() == level() && !BossRules.isBoss(mob)
+                && distanceToSqr(mob) <= FEED_RANGE * FEED_RANGE && hasLineOfSight(mob);
+    }
+
+    private void swallowMob(ServerLevel level) {
+        if (canSwallow(feedingTarget)) {
+            lockedPoint = feedingTarget.position();
+            feedingTarget.kill(level);
+            if (!feedingTarget.isAlive()) heal(FEED_HEALING);
+        }
+        devourImpact(level, lockedPoint);
+    }
+
+    private void devourImpact(ServerLevel level, Vec3 bitePoint) {
+        BlockPos under=BlockPos.containing(bitePoint).below();
         if(canEditArena(under)&&isEdible(level.getBlockState(under)))changeBlock(level,under,Blocks.AIR.defaultBlockState());
         raiseDevourPillar(level, under);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.DIRT.defaultBlockState()),getX(),getY()+0.1,getZ(),35,1.1,0.15,1.1,0.1);

@@ -33,12 +33,12 @@ public final class ClapperDemonChiItem extends Item {
     }
     /** Damage only the selected creature; the visual bolt cannot burn loot, ignite blocks or hit bystanders. */
     static void strike(ServerLevel level,LivingEntity victim){
-        strike(level,victim,5);
+        strike(level,victim,victim.damageSources().lightningBolt(),5);
     }
-    static void strike(ServerLevel level,LivingEntity victim,float damage){
+    static void strike(ServerLevel level,LivingEntity victim,net.minecraft.world.damagesource.DamageSource source,float damage){
         var bolt=EntityTypes.LIGHTNING_BOLT.create(level,EntitySpawnReason.TRIGGERED);
         if(bolt!=null){bolt.setVisualOnly(true);bolt.setPos(victim.position());level.addFreshEntity(bolt);}
-        victim.hurtServer(level,victim.damageSources().lightningBolt(),damage);
+        victim.hurtServer(level,source,damage);
     }
     @Override public InteractionResult use(Level level,Player player,InteractionHand hand){
         var stack=player.getItemInHand(hand);

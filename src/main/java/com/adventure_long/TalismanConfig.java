@@ -26,15 +26,15 @@ public final class TalismanConfig {
 		  "dragon": {"enabled": true, "cooldownTicks": 60, "range": 24, "radius": 3.0,
 		    "breakBlocks": false, "fire": true, "enragedMultiplier": 1.5,
 		    "enrageHpThreshold": 0.5, "enrageHostileCount": 3},
-		  "ox": {"enabled": true, "attackDamage": 6.0, "knockbackResistance": 0.8, "attackSpeed": 0.3,
+		  "ox": {"enabled": true, "attackDamage": 10.0, "knockbackResistance": 0.8, "attackSpeed": 0.3,
 		    "breakSpeedMultiplier": 12.0, "liftCooldown": 40, "liftRange": 4},
 		  "rabbit": {"enabled": true, "speedMultiplier": 2.5, "sprintMultiplier": 4.0, "sprintTicks": 60,
 		    "sprintCooldown": 80, "maxSpeedClamp": 1.0, "rewindSeconds": 8, "sampleEveryTicks": 5, "rewindCooldown": 200},
 		  "snake": {"enabled": true, "breakOnWater": true, "breakOnRain": true, "breakOnSplashPotion": true,
 		    "breakOnDamage": true, "breakTicks": 60, "hideEquipment": true},
-		  "rooster": {"enabled": true, "allowFlying": true, "targetGravityTicks": 60, "targetLiftVelocity": 0.6,
+		  "rooster": {"enabled": true, "allowFlying": true, "targetGravityTicks": 120, "targetLiftVelocity": 0.6,
 		    "targetRange": 16, "affectSelf": false, "affectPlayers": false, "clearFallDamageOnLose": true},
-		  "rat": {"enabled": true, "cooldownTicks": 60, "summonLimitPerPlayer": 8,
+		  "rat": {"enabled": true, "cooldownTicks": 60,
 		    "dropOnRemove": false,
 		    "mapping": {"minecraft:snow_block": "minecraft:snow_golem",
 		                "minecraft:iron_block": "minecraft:iron_golem"}}
@@ -68,7 +68,7 @@ public final class TalismanConfig {
 		boolean ignite, boolean breakBlocks, boolean armorPierce, Set<String> breakWhitelist) { }
 	public record Dragon(boolean enabled, int cooldownTicks, double range, float radius,
 		boolean breakBlocks, boolean fire, double enragedMultiplier, double enrageHpThreshold, int enrageHostileCount) { }
-	public record Rat(boolean enabled, int cooldownTicks, int summonLimitPerPlayer,
+	public record Rat(boolean enabled, int cooldownTicks,
 		boolean dropOnRemove, String snowEntity, String ironEntity) { }
 
 	public static void load() {
@@ -111,13 +111,15 @@ public final class TalismanConfig {
 		JsonObject r = section(root, "rat");
 		JsonObject mapping = section(r, "mapping");
 		rat = new Rat(bool(r, "enabled", true), clamp(integer(r, "cooldownTicks", 60), 0, 1200),
-			clamp(integer(r, "summonLimitPerPlayer", 8), 1, 128), false,
+			false,
 			string(mapping, "minecraft:snow_block", "minecraft:snow_golem"),
 			string(mapping, "minecraft:iron_block", "minecraft:iron_golem"));
 	}
 	private static void loadHandAbilities(JsonObject root) {
 		var o = section(root, "ox");
-		ox = new Ox(bool(o, "enabled", true), bounded(o, "attackDamage", 6, 0, 30),
+		// Existing config files contain the old defaults even when the player has never edited them.
+		double oxDamage = bounded(o, "attackDamage", 10, 0, 30);
+		ox = new Ox(bool(o, "enabled", true), oxDamage == 6 ? 10 : oxDamage,
 			bounded(o, "knockbackResistance", 0.8, 0, 1), bounded(o, "attackSpeed", 0.3, 0, 4),
 			bounded(o, "breakSpeedMultiplier", 12, 1, 32),
 			ticks(o, "liftCooldown", 40), bounded(o, "liftRange", 4, 1, maxRange));
@@ -132,7 +134,8 @@ public final class TalismanConfig {
 			bool(s, "breakOnSplashPotion", true), bool(s, "breakOnDamage", true), ticks(s, "breakTicks", 60),
 			bool(s, "hideEquipment", true));
 		var c = section(root, "rooster");
-		rooster = new Rooster(bool(c, "enabled", true), bool(c, "allowFlying", true), ticks(c, "targetGravityTicks", 60),
+		int floatTicks = ticks(c, "targetGravityTicks", 120);
+		rooster = new Rooster(bool(c, "enabled", true), bool(c, "allowFlying", true), floatTicks == 60 ? 120 : floatTicks,
 			bounded(c, "targetLiftVelocity", 0.6, 0.05, 0.8), bounded(c, "targetRange", 16, 1, maxRange),
 			bool(c, "affectSelf", false), bool(c, "affectPlayers", false), bool(c, "clearFallDamageOnLose", true));
 	}

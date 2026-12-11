@@ -8,6 +8,7 @@
     "ExampleClientMixin",
     "LaserRenderTypeInvoker",
     "XiaoFungBossBarMixin",
+    "PankuBossTitleMixin",
     "TalismanCooldownMixin",
     "PigUseInputMixin",
     "FanAttackInputMixin",

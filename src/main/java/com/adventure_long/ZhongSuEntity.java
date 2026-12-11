@@ -167,7 +167,10 @@ public final class ZhongSuEntity extends Monster implements GeoEntity {
   int count=0;
   for(var other:level.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(2),e->e!=this&&e.isAlive()&&!e.isSpectator()
     &&!(e instanceof Player p&&p.isCreative())&&distanceToSqr(e)<4)){
-   if(contactStruck.add(other.getUUID())){ClapperDemonChiItem.strike(level,other,10);count++;}
+   if(contactStruck.add(other.getUUID())){
+    var lightning=new DamageSource(damageSources().lightningBolt().typeHolder(),this);
+    ClapperDemonChiItem.strike(level,other,lightning,10);count++;
+   }
   }
   return count;
  }

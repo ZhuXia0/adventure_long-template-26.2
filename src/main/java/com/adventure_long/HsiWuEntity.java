@@ -47,7 +47,7 @@ import net.minecraft.world.phys.Vec3;
 public final class HsiWuEntity extends Monster implements GeoEntity {
     private static final EntityDataAccessor<Boolean> TAIL_SEVERED =
             SynchedEntityData.defineId(HsiWuEntity.class, EntityDataSerializers.BOOLEAN);
-    private static final double RANGE = 56;
+    private static final double RANGE = 128;
     private static final float MAX_HEALTH = 360;
     private static final int CARRY_TICKS = 40;
     private static final RawAnimation FLIGHT = RawAnimation.begin().thenLoop("animation.hsi_wu.flight");
@@ -160,7 +160,7 @@ public final class HsiWuEntity extends Monster implements GeoEntity {
         }
         if (tickCount % 10 == 1) selectTarget(level);
         LivingEntity target = getTarget();
-        if (!validTarget(target) || position().distanceToSqr(Vec3.atCenterOf(home)) > RANGE * RANGE) {
+        if (!validTarget(target)) {
             setTarget(null);
             target = null;
             flight = Flight.CIRCLE;
@@ -235,7 +235,7 @@ public final class HsiWuEntity extends Monster implements GeoEntity {
     }
 
     @Override protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
-        return new Vec3(0, .15 * scale, 0);
+        return new Vec3(0, 2.7 * scale, 0);
     }
 
     private void carryPlayer(ServerLevel level) {
@@ -275,7 +275,7 @@ public final class HsiWuEntity extends Monster implements GeoEntity {
     private boolean validTarget(LivingEntity target) {
         return target != null && target.isAlive() && target.level() == level()
                 && (!(target instanceof Player player) || !player.isSpectator() && !player.isCreative())
-                && target.distanceToSqr(Vec3.atCenterOf(home)) <= RANGE * RANGE;
+                && target.distanceToSqr(this) <= RANGE * RANGE;
     }
 
     private void begin(Flight phase) {
